@@ -1,5 +1,5 @@
 import { seedDemoTimeline } from "./demo-timeline";
-import { seedExhibits } from "./demo-exhibits";
+import { seedCatalogCases, seedExhibits } from "./demo-exhibits";
 import { seedOffboarding } from "./demo-offboarding";
 import { seedComplaints } from "./demo-complaints";
 import { seedRoster } from "./demo-roster";
@@ -274,6 +274,7 @@ export function seed(m: Manual) {
   seedRoster(m);
   seedComplaints(m);
   seedOffboarding(m);
+  seedCatalogCases(s);
   seedDemoTimeline(m);
   seedExhibits(s);
 }

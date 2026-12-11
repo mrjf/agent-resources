@@ -2,10 +2,51 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import catalog from "../artwork/exhibits/catalog.json";
+import { caseSchema } from "./domain";
 import type { Store } from "./store";
 import { packetEvents, packetMeta, withPacket, type Trace } from "./trace";
 
 const source = "Fictional office case file";
+
+export function seedCatalogCases(s: Store) {
+  s.db
+    .transaction(() => {
+      for (const { agent, requestKey, filing } of catalog) {
+        if (!filing) continue;
+        s.db
+          .query(
+            "INSERT OR IGNORE INTO agents(name,team,isDemo,created) VALUES(?,?,1,?)",
+          )
+          .run(agent, filing.team, new Date().toISOString());
+        const person = s.db
+          .query<{ id: number }, [string]>(
+            "SELECT id FROM agents WHERE name=? AND isDemo=1",
+          )
+          .get(agent);
+        if (!person) continue;
+        const prior = s.db
+          .query<{ id: number; isDemo: number }, [number, string]>(
+            "SELECT id,isDemo FROM cases WHERE agentId=? AND requestKey=?",
+          )
+          .get(person.id, requestKey);
+        const form = caseSchema.parse(filing);
+        if (prior) {
+          if (prior.isDemo)
+            s.db
+              .query(
+                "UPDATE cases SET subject=?1, description=?2 WHERE id=?3 AND (subject!=?1 OR description!=?2)",
+              )
+              .run(form.subject, form.description, prior.id);
+          continue;
+        }
+        const ticket = s.file(person.id, form, requestKey);
+        s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(ticket.id);
+        if (filing.reply)
+          s.update(ticket.id, "HR", filing.reply, "In review", "demo-reply");
+      }
+    })
+    .immediate();
+}
 
 export function seedExhibits(s: Store) {
   const agents = new Set(

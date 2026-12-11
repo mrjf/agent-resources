@@ -17,7 +17,7 @@ test("every current demo case has its own downloadable exhibit and matching trac
     const slugs = new Set<string>();
     const cases = store.cases();
     expect(cases.some((c) => c.id === 21)).toBe(false);
-    expect(cases).toHaveLength(35);
+    expect(cases).toHaveLength(43);
     for (const c of cases) {
       const packet = packetMeta(store, c.id)!;
       const { slug } = packet.exhibit!;
