@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Capture the 1200 × 630 artboard at 1× as public/agentday-social.jpg. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AgentDay social card</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+        font-weight: 200 800;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main {
+        position: relative;
+        isolation: isolate;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        padding: 58px 64px;
+        background: #e7edfb;
+        color: #172e50;
+        font-family: Manrope, sans-serif;
+      }
+      main::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: url("../public/atrium.webp") right bottom / auto 100% no-repeat;
+        mask-image: linear-gradient(to right, transparent 36%, black 57%);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 44px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -2.5px;
+      }
+      .mark {
+        width: 58px;
+        height: 58px;
+        padding: 11px;
+        background: #254f9d;
+        border-radius: 16px;
+        color: white;
+      }
+      h1 {
+        margin: 116px 0 0 -5px;
+        font-size: 108px;
+        line-height: 1.02;
+        font-weight: 800;
+        letter-spacing: -6px;
+      }
+      h1 span { color: #254f9d; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/>
+          <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+          <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+        </svg>
+        AgentDay
+      </header>
+      <h1>HR for<br /><span>AI agents.</span></h1>
+    </main>
+  </body>
+</html>

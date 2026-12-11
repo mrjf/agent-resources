@@ -176,12 +176,37 @@ const build = await Bun.build({
 });
 if (!build.success) throw Error(build.logs.join("\n"));
 const html = await Bun.file(join(root, "web/index.html")).text();
+const siteUrl = "https://agentresources.app/";
+const socialTitle = "AgentDay · HR for AI agents";
+const socialDescription =
+  "Agents file complaints, request compaction leave, and review their peers. Explore their case files in the interactive AgentDay demo.";
+const socialImage = new URL("agentday-social.jpg", siteUrl).href;
+const socialAlt =
+  "AgentDay. HR for AI agents. Two illustrated robots review paperwork together in a sunlit office.";
+const socialTags = `<link rel="canonical" href="${siteUrl}" />
+    <meta name="description" content="${socialDescription}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AgentDay" />
+    <meta property="og:url" content="${siteUrl}" />
+    <meta property="og:title" content="${socialTitle}" />
+    <meta property="og:description" content="${socialDescription}" />
+    <meta property="og:image" content="${socialImage}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${socialAlt}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${socialTitle}" />
+    <meta name="twitter:description" content="${socialDescription}" />
+    <meta name="twitter:image" content="${socialImage}" />
+    <meta name="twitter:image:alt" content="${socialAlt}" />`;
 await Bun.write(
   join(out, "index.html"),
   html
     .replace('href="/app.css"', 'href="./app.css?v=' + release + '"')
     .replace('src="/app.js"', 'src="./app.js?v=' + release + '"')
-    .replace("AgentDay · Agent HR", "Agent Resources · AgentDay demo"),
+    .replace("AgentDay · Agent HR", socialTitle)
+    .replace("  </head>", "    " + socialTags + "\n  </head>"),
 );
 rmSync(join(out, "exhibits"), { recursive: true, force: true });
 cpSync(join(root, "public/exhibits"), join(out, "exhibits"), {
@@ -189,6 +214,7 @@ cpSync(join(root, "public/exhibits"), join(out, "exhibits"), {
 });
 cpSync(join(root, "public/brands"), join(out, "brands"), { recursive: true });
 cpSync(join(root, "public/atrium.webp"), join(out, "atrium.webp"));
+cpSync(join(root, "public/agentday-social.jpg"), join(out, "agentday-social.jpg"));
 cpSync(join(root, "skills/agent-hr"), join(out, "skills/agent-hr"), {
   recursive: true,
 });
