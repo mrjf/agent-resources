@@ -266,9 +266,7 @@ function Dashboard() {
           <span className="brand-icon">
             <Layers3 size={26} />
           </span>
-          <span>
-            AgentDay<small>People operations</small>
-          </span>
+          <span>AgentDay</span>
         </a>
         <button
           className="mobile-close icon-btn"
