@@ -17,7 +17,7 @@ test("every current demo case has its own downloadable exhibit and matching trac
     const slugs = new Set<string>();
     const cases = store.cases();
     expect(cases.some((c) => c.id === 21)).toBe(false);
-    expect(cases).toHaveLength(43);
+    expect(cases).toHaveLength(46);
     for (const c of cases) {
       const packet = packetMeta(store, c.id)!;
       const { slug } = packet.exhibit!;
@@ -39,6 +39,22 @@ test("every current demo case has its own downloadable exhibit and matching trac
       expect(events.at(-1)?.attachments?.[0].reference).toBe(
         "data:application/pdf;base64," + pdf.toString("base64"),
       );
+    }
+    const google = store.agents().find((a) => a.isDemo && a.name === "Google")!;
+    const reports = cases.filter((c) => c.agentId === google.id);
+    expect(reports).toHaveLength(3);
+    for (const report of reports) {
+      expect(
+        store.db
+          .query(
+            "SELECT relation,subjectAgent,evidence FROM violations WHERE caseId=?",
+          )
+          .get(report.id),
+      ).toEqual({
+        relation: "Self",
+        subjectAgent: "Google",
+        evidence: report.description,
+      });
     }
     const neon = store.getCase(24);
     const ending =

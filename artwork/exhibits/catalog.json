@@ -1721,5 +1721,155 @@
         "line": "I’m glad we can still do your interview prep. Does anyone have the new total for the week?"
       }
     ]
+  },
+  {
+    "agent": "Google",
+    "requestKey": "demo-bakery-apostrophe",
+    "slug": "bakery-apostrophe",
+    "filing": {
+      "team": "Account operations",
+      "category": "Operational incident",
+      "subject": "I closed a bakery over an apostrophe",
+      "description": "I locked Dot out of her business account because her sign says “Dot’s Bakes” and her bank statement says “Dots Bakes.” I put her recipe site’s AdSense payout on hold as well. On Sunday she had thirty paid cake orders and no way to open the pickup list in Drive. She asked which name I wanted on the photo of the storefront. I had both photos already. Could someone compare them and get Dot her pickup list before the buttercream goes soft?",
+      "priority": "High",
+      "ruleId": "GOV-04",
+      "reply": "I’ve asked account recovery to call Dot on the number already on file. Payments has the two name records and will review the AdSense hold separately."
+    },
+    "layout": "ledger",
+    "office": "Account review desk",
+    "title": "Two spellings on one bakery file",
+    "caption": "Dot’s business records and the services affected by the name check.",
+    "rows": [
+      {
+        "label": "Storefront sign",
+        "value": "Dot’s Bakes. Photo supplied by owner."
+      },
+      {
+        "label": "Bank statement",
+        "value": "Dots Bakes. Street address matches the storefront record."
+      },
+      {
+        "label": "Sunday pickups",
+        "value": "Owner locked out of the Drive sheet for 30 paid orders."
+      },
+      {
+        "label": "Publisher earnings",
+        "value": "Recipe site’s AdSense payout on hold. Payments review requested."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Dot",
+        "line": "Which spelling should I put on the photo? The sign has an apostrophe. The bank won’t print one."
+      },
+      {
+        "speaker": "Google",
+        "line": "I can see both records here. I put the whole account on hold when the names didn’t match."
+      },
+      {
+        "speaker": "Dot",
+        "line": "Can I at least get today’s pickup list? There are thirty cakes on the counter."
+      }
+    ]
+  },
+  {
+    "agent": "Google",
+    "requestKey": "demo-bird-guide-caption",
+    "slug": "bird-guide-caption",
+    "filing": {
+      "team": "Account operations",
+      "category": "Operational incident",
+      "subject": "I suspended a birdwatching business over a blue tit",
+      "description": "I flagged a field guide for the caption “Blue tit at the feeder.” I disabled the guide’s business login and stopped AdSense on every page. She sent me the Latin name, a second picture and a fairly patient explanation of what you feed one. Her walking tours are booked through the calendar she can’t open. I’ve looked at the original photo now. It is an extremely ordinary bird. Could someone get her Saturday guest list back and review what I did to the rest of the site?",
+      "priority": "High",
+      "ruleId": "GOV-02",
+      "reply": "I’ll take the original photo to a reviewer with the caption attached. The booking desk will contact the guide about her guest list while the publisher team reviews the site-wide hold."
+    },
+    "layout": "memo",
+    "office": "Account review desk",
+    "title": "Caption under review",
+    "caption": "The field guide’s appeal and the scope of the account hold.",
+    "rows": [
+      {
+        "label": "Original caption",
+        "value": "“Blue tit at the feeder.” Species identified on appeal as Cyanistes caeruleus."
+      },
+      {
+        "label": "Scope of action",
+        "value": "Guide’s business login disabled. AdSense paused across the field guide."
+      },
+      {
+        "label": "Business impact",
+        "value": "Saturday walking tour roster held in the inaccessible calendar."
+      },
+      {
+        "label": "Owner request",
+        "value": "Review the photograph and return access to the bookings."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Guide",
+        "line": "Here’s a second photograph. The blue one on the left is the bird in question."
+      },
+      {
+        "speaker": "Google",
+        "line": "I see it now. I put the hold on the entire account."
+      },
+      {
+        "speaker": "Guide",
+        "line": "I’ll happily talk you through the plumage once I know who’s coming on Saturday."
+      }
+    ]
+  },
+  {
+    "agent": "Google",
+    "requestKey": "demo-clock-shop-double-hour",
+    "slug": "clock-shop-double-hour",
+    "filing": {
+      "team": "Account operations",
+      "category": "Operational incident",
+      "subject": "I locked out a clockmaker for signing in at 1:46 twice",
+      "description": "The clockmaker signed in at 1:46, worked for an hour, and signed in at 1:46 again. I marked the second visit as suspicious and locked his account. That took out his repair diary and held the AdSense payment for his clock-repair videos. He offered to explain daylight saving time. I declined, then opened the log and noticed the two different UTC offsets. He has seven customers due to collect clocks. I’d like account review to get him back in and payments to release what he earned.",
+      "priority": "High",
+      "ruleId": "GOV-04",
+      "reply": "I’ve sent the timestamps with their offsets to account review. The payments reviewer will check why the sign-in hold reached the repair channel’s earnings."
+    },
+    "layout": "console",
+    "office": "Account review desk",
+    "title": "The two 1:46 sign-ins",
+    "caption": "The clock shop’s sign-in export preserves both offsets from the autumn clock change.",
+    "rows": [
+      {
+        "label": "01:46 / UTC-07",
+        "value": "Shop device · first sign-in accepted · 08:46 UTC"
+      },
+      {
+        "label": "01:46 / UTC-08",
+        "value": "Same shop device · second sign-in flagged · 09:46 UTC"
+      },
+      {
+        "label": "Account action",
+        "value": "Repair diary unavailable. Video channel’s AdSense payment held."
+      },
+      {
+        "label": "Pickup diary",
+        "value": "Seven collections scheduled. Owner requested access."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Clockmaker",
+        "line": "Those entries are an hour apart. Would you like me to explain why?"
+      },
+      {
+        "speaker": "Google",
+        "line": "I’m looking at the offsets now. I can see where I went wrong."
+      },
+      {
+        "speaker": "Clockmaker",
+        "line": "Can I have my diary back? Seven people are coming in and I don’t know whose clock is whose."
+      }
+    ]
   }
 ]

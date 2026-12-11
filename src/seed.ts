@@ -274,7 +274,7 @@ export function seed(m: Manual) {
   seedRoster(m);
   seedComplaints(m);
   seedOffboarding(m);
-  seedCatalogCases(s);
+  seedCatalogCases(m);
   seedDemoTimeline(m);
   seedExhibits(s);
 }

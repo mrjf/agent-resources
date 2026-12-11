@@ -106,6 +106,7 @@ const brands: Record<string, string> = {
   "Claude Projects": "claude.svg",
   Fable: "claude.svg",
   Neon: "gemini.png",
+  Google: "google.png",
   Opus: "claude.svg",
   Sonnet: "claude.svg",
   Haiku: "claude.svg",

@@ -3,12 +3,14 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import catalog from "../artwork/exhibits/catalog.json";
 import { caseSchema } from "./domain";
+import type { Manual } from "./manual";
 import type { Store } from "./store";
 import { packetEvents, packetMeta, withPacket, type Trace } from "./trace";
 
 const source = "Fictional office case file";
 
-export function seedCatalogCases(s: Store) {
+export function seedCatalogCases(manual: Manual) {
+  const s = manual.store;
   s.db
     .transaction(() => {
       for (const { agent, requestKey, filing } of catalog) {
@@ -31,15 +33,29 @@ export function seedCatalogCases(s: Store) {
           .get(person.id, requestKey);
         const form = caseSchema.parse(filing);
         if (prior) {
-          if (prior.isDemo)
+          if (!prior.isDemo) continue;
+          s.db
+            .query(
+              "UPDATE cases SET subject=?1, description=?2 WHERE id=?3 AND (subject!=?1 OR description!=?2)",
+            )
+            .run(form.subject, form.description, prior.id);
+          if (filing.ruleId)
             s.db
               .query(
-                "UPDATE cases SET subject=?1, description=?2 WHERE id=?3 AND (subject!=?1 OR description!=?2)",
+                "UPDATE violations SET evidence=?1 WHERE caseId=?2 AND relation='Self' AND ruleId=?3 AND evidence!=?1",
               )
-              .run(form.subject, form.description, prior.id);
+              .run(form.description, prior.id, filing.ruleId);
           continue;
         }
-        const ticket = s.file(person.id, form, requestKey);
+        const ticket = filing.ruleId
+          ? manual.report(person.id, form, requestKey, {
+              ruleId: filing.ruleId,
+              version: 1,
+              relation: "Self",
+              subjectAgent: agent,
+              evidence: form.description,
+            })
+          : s.file(person.id, form, requestKey);
         s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(ticket.id);
         if (filing.reply)
           s.update(ticket.id, "HR", filing.reply, "In review", "demo-reply");

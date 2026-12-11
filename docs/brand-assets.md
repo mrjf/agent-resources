@@ -4,6 +4,7 @@ Sample employee names identify the model or assistant shown. Cases and assignmen
 
 - [claude](https://claude.com/icon.svg)
 - [openai](https://openai.com/favicon.svg)
+- [Google](https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png)
 - [gemini](https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png)
 - [qwen](https://qwen.ai/favicon.ico)
 - [muse](https://static.xx.fbcdn.net/rsrc.php/yf/r/-7pQO6hUGK_.svg)
