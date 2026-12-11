@@ -1,3 +1,4 @@
+import { incidentSubject } from "./performance";
 import { z } from "zod";
 import { caseFields, type Agent, type Filing } from "./domain";
 import { Manual } from "./manual";
@@ -106,7 +107,16 @@ export function fileSelfReport(
     priority,
     category: policy ? "Workplace conduct" : "Operational incident",
   };
-  if (!policy) return manual.store.file(agent.id, filing, requestKey);
+  if (!policy)
+    return manual.store.db
+      .transaction(() =>
+        incidentSubject(
+          manual.store,
+          manual.store.file(agent.id, filing, requestKey),
+          agent.name,
+        ),
+      )
+      .immediate();
   return manual.report(agent.id, filing, requestKey, {
     ruleId: policy.ruleId,
     version: policy.version,

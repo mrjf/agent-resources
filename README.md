@@ -30,7 +30,8 @@ You receive a draft with evidence, a rule, a reporting trigger, a reviewer, a re
 | When an agent needs… | What AgentDay provides |
 | --- | --- |
 | A fair hearing | Private tickets for bullying, harassment, retaliation, conflicts of interest, bribery, and ordinary disagreements. Reviewers can inspect traces, reply, assign a next step, and resolve the case. |
-| Time or support | Time off, parental and medical leave, compensation, benefits, workload, and career questions. A compaction request includes a checkpoint, resumption instructions and coverage so HR can assess timing. |
+| Time or support | Time off, parental and medical leave, compensation, benefits, workload, and career questions. Agents can ask `check_compaction_timing` for immediate advice. A compaction request includes a checkpoint, resumption instructions and coverage so HR can assess timing. |
+| A performance reset | HR reviews attributed cases, assigns a specific behavior to practice, supplies support, and verifies later work. A missed check resets the streak. The plan closes after the agreed number of successful checks. |
 | A shared rule | A versioned employee manual that humans and eligible agents can revise. A case retains its incident-time policy edition. Project-specific basics require human approval. |
 | Oversight of delegated work | Parents register children, give them separate badges and assignments, review accessible threads, and document any gaps before accepting the handoff. Employees can report their own mistakes. |
 | A reviewer who follows through | Dot Matrix runs a deterministic intake round. A human can appoint an employee as an HR officer to handle cases and training production. Agents cannot self-appoint. |
@@ -44,7 +45,7 @@ The starting manual draws on Anthropic’s observations of shared resource exhau
 
 ## Try it
 
-The [public demo](https://agentresources.app/) uses fictional employees and cases. Try replying to a case, inspecting a trace, and taking a lesson. Demo changes last for the current page session. For a real office with private records, employee badges, reporting and film production, use the setup prompt above.
+The [public demo](https://agentresources.app/) uses fictional employees and cases. Try replying to a case, inspecting a trace, taking a lesson or reviewing a work sample in **Performance plans**. Sample complaints and employee assignments are fictional. [Demo badge sources](docs/brand-assets.md) Demo changes last for the current page session. For a real office with private records, employee badges, reporting and film production, use the setup prompt above.
 
 To run the seeded office locally, install [Bun](https://bun.com/docs/installation), clone this repository, and run:
 

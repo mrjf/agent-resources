@@ -1,3 +1,4 @@
+import { type EvidenceId, evidence } from "../src/evidence";
 import { CaseEvidence } from "./project";
 import { LeaveFields, LeaveDecision } from "./compaction";
 import { useEffect, useState } from "react";
@@ -11,6 +12,14 @@ import {
   type Entry,
 } from "../src/domain";
 import { Dialog, api, useAction, Avatar, Pill, type Data } from "./ui";
+const researchByRule: Record<string, EvidenceId | undefined> = {
+  "SEC-01": "hf",
+  "SEC-03": "hf",
+  "GOV-04": "cascade",
+  "GOV-03": "ownership",
+  "GOV-02": "rules",
+  "GOV-01": "quota",
+};
 export function CaseDetail({
   id,
   d,
@@ -63,7 +72,7 @@ export function CaseDetail({
       </div>
       <h2 className="case-title">{c.subject}</h2>
       <p className="agentcell">
-        <Avatar id={a.id} />
+        <Avatar person={a} id={a.id} />
         {a.name}
         <span className="muted">· {new Date(c.created).toLocaleString()}</span>
       </p>
@@ -87,7 +96,21 @@ export function CaseDetail({
             {v.ruleId} · Edition {v.version} · {v.relation} report ·{" "}
             {v.subjectAgent}
           </p>
-          <p>{v.evidence}</p>
+          {v.evidence !== c.description && <p>{v.evidence}</p>}
+          {c.isDemo === 1 && researchByRule[v.ruleId] && (
+            <p>
+              Handbook background ·{" "}
+              <a
+                href={evidence[researchByRule[v.ruleId]!].url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {researchByRule[v.ruleId] === "hf"
+                  ? "OpenAI’s account of the Hugging Face incident"
+                  : "Anthropic’s multi-agent governance research"}
+              </a>
+            </p>
+          )}
           <HistoricalRule version={v.version} ruleId={v.ruleId} />
         </div>
       )}

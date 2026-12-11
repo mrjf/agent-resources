@@ -1,3 +1,5 @@
+import { seedComplaints } from "./demo-complaints";
+import { seedRoster } from "./demo-roster";
 import { checkpoint } from "./checkpoints";
 import { requestLeave } from "./compaction";
 import { Manual, lesson } from "./manual";
@@ -276,4 +278,6 @@ export function seed(m: Manual) {
       s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(request.caseId);
     })
     .immediate();
+  seedRoster(m);
+  seedComplaints(m);
 }

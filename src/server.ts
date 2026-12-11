@@ -1,3 +1,5 @@
+import { planSchema, sampleSchema, reviewSchema } from "./performance-model";
+import { openImprovement, recordWork } from "./performance";
 import { officeView, lessonCatalog } from "./office-view";
 import { answerSchema } from "./checkpoints";
 import { setupPrompt, shellArgument } from "./setup-prompt";
@@ -136,6 +138,12 @@ const serve = (isAdmin: boolean, port: number) =>
           });
         if (get && /^\/(app\.(js|css)|[\w-]+\.woff2)$/.test(p))
           return new Response(Bun.file(join(dist, p.slice(1))));
+        if (get && /^\/brands\/[a-z]+\.(svg|png|ico)$/.test(p)) {
+          const asset = Bun.file(join(project, "public", p.slice(1)));
+          return (await asset.exists())
+            ? new Response(asset)
+            : new Response(null, { status: 404 });
+        }
         if (get && p === "/atrium.webp")
           return new Response(Bun.file(join(project, "public", p.slice(1))));
         if (get && p === "/office.png")
@@ -295,6 +303,30 @@ const serve = (isAdmin: boolean, port: number) =>
                 productions: films.jobs(),
               },
               (key) => films.status(key),
+            ),
+          );
+        if (post && p === "/api/performance/open")
+          return json(
+            openImprovement(
+              manual,
+              planSchema.parse(await payload()),
+              "Human administrator",
+            ),
+          );
+        if (post && p === "/api/performance/sample")
+          return json(
+            recordWork(
+              manual,
+              sampleSchema.parse(await payload()),
+              "Human administrator",
+            ),
+          );
+        if (post && p === "/api/performance/review")
+          return json(
+            recordWork(
+              manual,
+              reviewSchema.parse(await payload()),
+              "Human administrator",
             ),
           );
         if (post && p === "/api/project/review") {

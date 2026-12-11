@@ -144,7 +144,7 @@ export function Directory({ d }: { d: Data }) {
               set(a);
             }}
           >
-            <Avatar id={a.id} size={41} />
+            <Avatar person={a} id={a.id} size={41} />
             <span>
               <strong>{a.name}</strong>
               <small>
@@ -455,7 +455,7 @@ export function Head({
           .filter((a) => a.officer)
           .map((a) => (
             <p className="agentcell" key={a.id}>
-              <Avatar id={a.id} />
+              <Avatar person={a} id={a.id} />
               {a.name}
             </p>
           ))}

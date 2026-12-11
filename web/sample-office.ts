@@ -1,8 +1,9 @@
+import { buildPlan, addSample, evaluateSample } from "../src/performance-model";
 import { matches } from "../src/check-response";
 import type { ActivityKind, Answer } from "../src/checkpoints";
 import type { Case, Entry } from "../src/domain";
 import type { Data } from "./ui";
-import { sitePath } from "./site";
+import { sitePath, fixturePath } from "./site";
 
 type Packet = {
   ticket: Case;
@@ -33,7 +34,7 @@ type Stage = {
   reference: { edition: number };
 };
 async function fixture<T>(name: string): Promise<T> {
-  const response = await fetch(sitePath("/fixtures/" + name + ".json"));
+  const response = await fetch(fixturePath(name));
   if (!response.ok)
     throw Error(
       "The sample office could not load. Reload this page to try again.",
@@ -118,6 +119,26 @@ export async function sampleApi(path: string, body?: any): Promise<unknown> {
           offset: 0,
         };
       return { ...packet, trace: packet.trace.metadata };
+    }
+    case "performance": {
+      const reviewer = "Demo reviewer";
+      if (parts[3] === "open") {
+        const p = buildPlan(
+          Math.max(0, ...d.improvementPlans.map((p) => p.id)) + 1,
+          body,
+          reviewer,
+          d.performanceFindings,
+          d.improvementPlans,
+        );
+        if (!d.improvementPlans.some((plan) => plan.id === p.id))
+          d.improvementPlans.unshift(p);
+        return p;
+      }
+      const plan = d.improvementPlans.find((p) => p.id === body.planId);
+      if (!plan) throw Error("Plan not found.");
+      if (parts[3] === "sample") addSample(plan, body, reviewer);
+      else if (parts[3] === "review") evaluateSample(plan, body, reviewer);
+      return plan;
     }
     case "compaction": {
       const plan = d.compactionLeave.find((p) => p.caseId === id);

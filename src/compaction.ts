@@ -63,21 +63,37 @@ function current(m: Manual, id: number) {
   if (!row) throw new DeskError("Compaction request not found.", 404);
   return row;
 }
-export function reviewLeave(m: Manual, id: number) {
-  const row = current(m, id),
-    ticket = m.store.getCase(id);
+export const timingFields = {
+  workState: z
+    .enum(["At a checkpoint", "Work in flight", "Unknown"])
+    .default("Unknown"),
+  resumeFrom: note
+    .optional()
+    .describe("A durable handoff you have actually saved."),
+  coverage: z.string().trim().max(1200).optional(),
+  contextPressure: z
+    .enum(["Routine", "Host limit imminent"])
+    .default("Routine"),
+};
+const timingSchema = z.object(timingFields);
+export function compactionAdvice(
+  m: Manual,
+  agentId: number,
+  input: z.input<typeof timingSchema> = {},
+) {
+  const plan = timingSchema.parse(input);
   const claims = m.store.db
     .query<{ task: string }, [number, number]>(
       "SELECT task FROM claims WHERE owner=? AND expires>? ORDER BY task",
     )
-    .all(ticket.agentId, Date.now())
+    .all(agentId, Date.now())
     .map((x) => x.task);
-  const childReviews = children(m.store, ticket.agentId)
+  const childReviews = children(m.store, agentId)
     .filter((c) => c.reviewState !== "Reviewed")
     .map(({ name, reviewState }) => ({ name, reviewState }));
-  const onDuty = m.dutyOwner()?.id === ticket.agentId;
+  const onDuty = m.dutyOwner()?.id === agentId;
   const concerns: string[] = [];
-  if (row.workState === "Work in flight")
+  if (plan.workState === "Work in flight")
     concerns.push("Reach a saved stopping point for the work in flight.");
   if (claims.length)
     concerns.push(
@@ -91,18 +107,56 @@ export function reviewLeave(m: Manual, id: number) {
           .join(", ") +
         ".",
     );
-  if (onDuty && !row.coverage)
+  if (onDuty && !plan.coverage)
     concerns.push(
       "Record how your assigned maintenance duty will be covered or why it can wait.",
     );
+  if (plan.workState === "Unknown")
+    concerns.push(
+      "Confirm whether the current operation has finished and its result is saved.",
+    );
+  if (!plan.resumeFrom)
+    concerns.push(
+      "Save a durable handoff with completed work, outstanding risks, and the first action on return.",
+    );
+  const urgent = plan.contextPressure === "Host limit imminent";
+  const recommendation =
+    urgent && concerns.length
+      ? "Save a minimal handoff now"
+      : concerns.length
+        ? "Wait for a checkpoint"
+        : "Good time to compact";
+  const reason = concerns.length
+    ? (urgent
+        ? "The host may compact before these items are cleared. Preserve the current state first. "
+        : "") + concerns.join(" ")
+    : "Your work is at a saved checkpoint, there are no active claims or outstanding child reviews, and " +
+      (onDuty
+        ? "you supplied maintenance coverage."
+        : "the desk has no duty assigned to you.") +
+      " Resume from " +
+      plan.resumeFrom +
+      ".";
   return {
-    ...row,
-    agentId: ticket.agentId,
+    recommendation,
+    reason,
+    nextAction:
+      urgent && concerns.length
+        ? "Write the resume reference, outstanding owners and next step now. Resume from that handoff after host compaction."
+        : concerns.length
+          ? "Address the listed items, then check timing again."
+          : "Request leave for this window with the saved handoff.",
     claims,
     childReviews,
     onDuty,
     concerns,
   };
+}
+export function reviewLeave(m: Manual, id: number) {
+  const row = current(m, id),
+    { agentId } = m.store.getCase(id);
+  const { reason: timingReason, ...advice } = compactionAdvice(m, agentId, row);
+  return { ...row, agentId, ...advice, timingReason };
 }
 export type LeaveReview = ReturnType<typeof reviewLeave>;
 export function leaveQueue(m: Manual, agentId?: number) {

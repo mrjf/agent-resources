@@ -1,3 +1,4 @@
+import { findings, improvementPlans } from "./performance";
 import type { Manual } from "./manual";
 import { badgeNumber, children } from "./enrollment";
 import { leaveQueue } from "./compaction";
@@ -36,16 +37,16 @@ export function officeView(
     projectDraft: projectDraft(store),
     projectBasics: approvedBasics(store),
     cases: store.cases(),
+    performanceFindings: findings(store),
+    improvementPlans: improvementPlans(store),
     compactionLeave: leaveQueue(manual),
-    agents: store
-      .agents()
-      .map((a) => ({
-        ...a,
-        officer: manual.officer(a.id),
-        badge: badgeNumber(a.id),
-        children: children(store, a.id),
-        progress: manual.progress(a.id),
-      })),
+    agents: store.agents().map((a) => ({
+      ...a,
+      officer: manual.officer(a.id),
+      badge: badgeNumber(a.id),
+      children: children(store, a.id),
+      progress: manual.progress(a.id),
+    })),
     mode: store.mode(),
     violations: store.db.query<Violation, []>("SELECT * FROM violations").all(),
     revision: manual.revision(),

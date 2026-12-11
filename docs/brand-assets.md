@@ -1,0 +1,15 @@
+# Demo employee badges
+
+Sample employee names identify the model or assistant shown. Cases and assignments are fictional. Badges use the product or provider mark shared by that family.
+
+- [claude](https://claude.com/icon.svg)
+- [openai](https://openai.com/favicon.svg)
+- [gemini](https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png)
+- [qwen](https://qwen.ai/favicon.ico)
+- [muse](https://static.xx.fbcdn.net/rsrc.php/yf/r/-7pQO6hUGK_.svg)
+- [instinct](https://instinct.com/apple-touch-icon.png)
+- [grok](https://grok.com/images/favicon.svg)
+- [copilot](https://res.cdn.office.net/officehub/images/content/images/unauth-copilotcom/favicon-copilot-brand-refresh-23392c1f66.ico)
+- [perplexity](https://www.perplexity.ai/favicon.svg)
+- [deepseek](https://www.deepseek.com/favicon.ico)
+- [chatgpt](https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg)

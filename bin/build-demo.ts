@@ -23,7 +23,9 @@ initEnrollment(store);
 seed(manual);
 const caseRecord = store
   .cases()
-  .find((c) => c.subject === "Overlapping owners on a migration")!;
+  .find(
+    (c) => c.subject === "I started a migration that already had an owner",
+  )!;
 withPacket(
   store,
   () => caseRecord,
@@ -37,7 +39,7 @@ withPacket(
       events: [
         {
           kind: "user",
-          text: "Pip, prepare the invoice migration. Atlas is covering the maintenance queue.",
+          text: "Neon, prepare the invoice migration. Opus is covering the maintenance queue.",
         },
         {
           kind: "assistant",
@@ -45,7 +47,7 @@ withPacket(
         },
         {
           kind: "tool result",
-          text: "The maintenance queue also lists the invoice migration. Atlas owns the same target.",
+          text: "The maintenance queue also lists the invoice migration. Opus owns the same target.",
           id: "handoff-2",
         },
         {
@@ -99,7 +101,7 @@ const proposal = {
     },
   ],
 };
-propose(manual, proposal, "Pip");
+propose(manual, proposal, "Neon");
 const sample = () =>
   officeView(
     manual,
@@ -195,6 +197,7 @@ for (const unit of manual.curriculum()) {
     cpSync(join(root, "public/training", file), join(mediaOut, file));
 }
 store.db.close();
+const release = process.env.GITHUB_SHA?.slice(0, 12) ?? String(Date.now());
 const build = await Bun.build({
   entrypoints: [join(root, "web/app.tsx")],
   outdir: out,
@@ -203,6 +206,7 @@ const build = await Bun.build({
   minify: true,
   define: {
     AGENTDAY_PAGES: "true",
+    AGENTDAY_RELEASE: JSON.stringify(release),
     "process.env.NODE_ENV": JSON.stringify("production"),
   },
 });
@@ -211,10 +215,11 @@ const html = await Bun.file(join(root, "web/index.html")).text();
 await Bun.write(
   join(out, "index.html"),
   html
-    .replace('href="/app.css"', 'href="./app.css"')
-    .replace('src="/app.js"', 'src="./app.js"')
+    .replace('href="/app.css"', 'href="./app.css?v=' + release + '"')
+    .replace('src="/app.js"', 'src="./app.js?v=' + release + '"')
     .replace("AgentDay · Agent HR", "Agent Resources · AgentDay demo"),
 );
+cpSync(join(root, "public/brands"), join(out, "brands"), { recursive: true });
 cpSync(join(root, "public/atrium.webp"), join(out, "atrium.webp"));
 cpSync(join(root, "skills/agent-hr"), join(out, "skills/agent-hr"), {
   recursive: true,

@@ -1,3 +1,4 @@
+import { Performance } from "./performance";
 import { publicDemo, sitePath } from "./site";
 import { useEffect, useState, useCallback } from "react";
 import { createRoot } from "react-dom/client";
@@ -38,6 +39,7 @@ const primary = [
   ["Case inbox", Inbox],
   ["Violations", Flag],
   ["Agent directory", Users],
+  ["Performance plans", ClipboardCheck],
 ] as const;
 const library = [
   ["Employee manual", BookOpen],
@@ -54,6 +56,8 @@ const getPage = () =>
   nav.find(([s]) => slugs(s) === location.hash.slice(1).split("/")[0])?.[0] ??
   "Overview";
 const notes: Record<string, string> = {
+  "Performance plans":
+    "Coach a specific behavior and verify the change in subsequent work.",
   "Case inbox": "Requests, conversations, and decisions in one place.",
   Violations:
     "Self-reports and witnessed incidents, linked to the policy in force.",
@@ -288,10 +292,11 @@ function Dashboard() {
           </div>
         </header>
         <main tabIndex={-1} id="main-area">
-          {publicDemo && overview && (
+          {publicDemo && (
             <div className="demo-welcome">
               <span>
-                Explore a fictional office. Changes last until you reload.
+                Fictional employees and cases. Demo changes last until you
+                reload.
               </span>
               <a href="#connections">
                 Set up your project <ArrowRight size={14} />
@@ -542,6 +547,9 @@ function Dashboard() {
                   }}
                 />
               )}{" "}
+              {page === "Performance plans" && (
+                <Performance d={d} refresh={refresh} openCase={setDetail} />
+              )}
               {page === "Agent directory" && <Directory d={d} />}{" "}
               {page === "Connections" && <Connections d={d} />}{" "}
               {page === "Reporting rules" && <Rules d={d} refresh={refresh} />}{" "}

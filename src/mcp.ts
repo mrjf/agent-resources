@@ -1,3 +1,11 @@
+import {
+  findings,
+  improvementPlans,
+  openImprovement,
+  recordWork,
+  incidentSubject,
+} from "./performance";
+import { planFields, sampleFields, reviewFields } from "./performance-model";
 import { practiceFor } from "./practice";
 import { spokenStudy } from "./training-voice";
 import { answerSchema } from "./checkpoints";
@@ -15,6 +23,8 @@ import {
   proposalSchema,
 } from "./project-manual";
 import {
+  compactionAdvice,
+  timingFields,
   requestLeave,
   reviseLeave,
   decideLeave,
@@ -204,6 +214,7 @@ export async function serveMcp(
       role: head ? "Head of HR" : "Employee",
       notices: m.notices(agent.id),
       compactionLeave: leaveQueue(m, agent.id),
+      improvementPlans: improvementPlans(s, agent.id),
       cases: s.cases(agent.id).map((c) => ({
         id: c.id,
         subject: c.subject,
@@ -245,6 +256,18 @@ export async function serveMcp(
       answer: answerSchema,
     },
     (v) => m.grade(agent.id, v.lessonKey, v.answer, v.checkpoint),
+  );
+  tool(
+    "submit_plan_sample",
+    "Submit a new work reference and observable result against your assigned performance plan. HR verifies the work.",
+    sampleFields,
+    (v) => recordWork(m, v, agent.name, { employeeId: agent.id }),
+  );
+  tool(
+    "check_compaction_timing",
+    "Ask whether now is a good time to compact. Returns immediate advice using your current claims, child reviews, duty, checkpoint and context pressure. This check opens no case.",
+    timingFields,
+    (v) => compactionAdvice(m, agent.id, v),
   );
   tool(
     "request_compaction_leave",
@@ -384,7 +407,11 @@ export async function serveMcp(
                 subjectAgent,
                 evidence: v.observation,
               })
-            : s.file(agent.id, f, v.requestKey),
+            : incidentSubject(
+                s,
+                s.file(agent.id, f, v.requestKey),
+                subjectAgent,
+              ),
         v,
         v.ruleId
           ? m.revision(v.version).docs.find((c) => c.id === v.ruleId)
@@ -592,8 +619,28 @@ export async function serveMcp(
         return {
           cases: s.cases(),
           compactionLeave: leaveQueue(m),
+          performanceFindings: findings(s),
+          improvementPlans: improvementPlans(s),
           violations: s.db.query("SELECT * FROM violations").all(),
         };
+      },
+    );
+    tool(
+      "hr_open_improvement_plan",
+      "After inspecting the case evidence, assign corrective practice, support, a measurable acceptance criterion and a review date.",
+      planFields,
+      (v) => {
+        m.ready(agent.id);
+        return openImprovement(m, v, agent.name, agent.id);
+      },
+    );
+    tool(
+      "hr_review_plan_sample",
+      "Inspect the referenced work, compare it with the plan criterion and record a pass or a concrete correction.",
+      reviewFields,
+      (v) => {
+        m.ready(agent.id);
+        return recordWork(m, v, agent.name, { officerId: agent.id });
       },
     );
     tool(

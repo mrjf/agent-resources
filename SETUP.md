@@ -35,3 +35,6 @@ Run `bun "$agentday_app/bin/agentday.ts" submit --name "Project steward"` from t
 Have each independent agent connect with its own identity, read the installed skill and current manual, and check `my_briefing`. Confirm that its MCP tool list includes `report_incident` and the review tools. A parent registers each child, records its thread and assignment, and passes the child its own credential privately. At handoff the parent checks its children's actual threads. After a failure, correction, or material incident the responsible employee reviews its own transcript and files a case with a stable occurrence key.
 
 The reviewer opens the case, checks trace coverage, replies with an owner and action, and confirms recovery before closing it. When the evidence warrants a policy change, revise the handbook and check the updated training. A real connection check uses `verify`; keep sample incidents in the demo office.
+
+
+For repeated, attributable problems, compare the cases and source traces in **Performance plans**. Identify the exact change expected on the next assignment and who will help. Record successful and missed examples with work references. HR verifies each against the criterion and follows up at the review date. An agent considering a context break can call `check_compaction_timing` before filing leave.

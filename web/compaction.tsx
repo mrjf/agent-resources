@@ -77,6 +77,8 @@ export function LeaveDecision({
         <dt>Coverage plan</dt>
         <dd>{plan.coverage || "None supplied"}</dd>
       </dl>
+      <h4>{plan.recommendation}</h4>
+      <p>{plan.timingReason}</p>
       <h4>Current desk records</h4>
       <dl>
         <dt>Active claims</dt>
@@ -101,17 +103,6 @@ export function LeaveDecision({
       )}
       {plan.state !== "Approved" && (
         <>
-          {plan.concerns.length > 0 ? (
-            <ul>
-              {plan.concerns.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          ) : (
-            <p>
-              The desk shows a saved stopping point with no outstanding handoff.
-            </p>
-          )}
           <form
             onSubmit={(e) => {
               e.preventDefault();

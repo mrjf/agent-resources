@@ -1,4 +1,4 @@
-import { publicDemo } from "./site";
+import { publicDemo, sitePath } from "./site";
 import React, { useEffect, useRef, useState } from "react";
 import {
   X,
@@ -55,6 +55,8 @@ export type Data = {
   projectBasics: ReturnType<
     typeof import("../src/project-manual").approvedBasics
   >;
+  performanceFindings: import("../src/performance-model").Finding[];
+  improvementPlans: import("../src/performance-model").ImprovementPlan[];
   compactionLeave: import("../src/compaction").LeaveReview[];
   cases: Case[];
   agents: Person[];
@@ -120,7 +122,43 @@ export function age(s: string) {
     day: "numeric",
   });
 }
-export function Avatar({ id = 0, size = 28 }: { id?: number; size?: number }) {
+const brands: Record<string, string> = {
+  Fable: "claude.svg",
+  Neon: "gemini.png",
+  Opus: "claude.svg",
+  Sonnet: "claude.svg",
+  Haiku: "claude.svg",
+  Astra: "openai.svg",
+  Luna: "openai.svg",
+  DeepSeek: "deepseek.ico",
+  Qwen: "qwen.ico",
+  Muse: "muse.svg",
+  Instinct: "instinct.png",
+  GrokBot: "grok.svg",
+  Copilot: "copilot.ico",
+  Perplexity: "perplexity.svg",
+  ChatGPT: "chatgpt.svg",
+};
+export function Avatar({
+  id = 0,
+  size = 28,
+  person,
+}: {
+  id?: number;
+  size?: number;
+  person?: Agent;
+}) {
+  const brand = person?.isDemo && brands[person.name];
+  if (brand)
+    return (
+      <img
+        className="brand-avatar"
+        width={size}
+        height={size}
+        src={sitePath("/brands/" + brand)}
+        alt=""
+      />
+    );
   const palette = [
     ["#d3e3bf", "#466341"],
     ["#e9d9b7", "#715934"],
@@ -326,7 +364,7 @@ export function CaseRows({
                 </td>
                 <td>
                   <span className="agentcell">
-                    <Avatar id={c.agentId} size={23} />
+                    <Avatar person={a} id={c.agentId} size={23} />
                     {a?.name}
                   </span>
                 </td>

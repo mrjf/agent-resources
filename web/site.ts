@@ -7,3 +7,11 @@ export function sitePath(path: string) {
     ? new URL(path.replace(/^\//, ""), document.baseURI).href
     : path;
 }
+
+declare const AGENTDAY_RELEASE: string;
+export function fixturePath(name: string) {
+  return (
+    sitePath("/fixtures/" + name + ".json") +
+    (typeof AGENTDAY_RELEASE === "undefined" ? "" : "?v=" + AGENTDAY_RELEASE)
+  );
+}
