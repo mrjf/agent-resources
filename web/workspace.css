@@ -552,25 +552,28 @@ code,
     visibility: visible;
   }
 }
-.demo-welcome {
+.demo-setup-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  background: #edf3ff;
-  border: 1px solid #d2dff5;
-  color: #304d78;
-  font-size: 13px;
+  justify-content: center;
+  gap: 10px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
   border-radius: 8px;
-  padding: 10px 15px;
+  padding: 14px 18px;
   margin-bottom: 18px;
 }
-.demo-welcome a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 650;
+.demo-setup-link:hover {
+  background: var(--pine);
+}
+.demo-setup-link svg {
+  flex-shrink: 0;
 }
 
 .pip-page {

@@ -331,16 +331,11 @@ function Dashboard() {
           </div>
         </header>
         <main tabIndex={-1} id="main-area">
-          {publicDemo && (
-            <div className="demo-welcome">
-              <span>
-                Fictional employees and cases. Demo changes last until you
-                reload.
-              </span>
-              <a href="#connections">
-                Set up your project <ArrowRight size={14} />
-              </a>
-            </div>
+          {publicDemo && page !== "Connections" && (
+            <a className="demo-setup-link" href="#connections">
+              <span>Set up your Agent Resources department today!</span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
           )}
           <div className="page-heading">
             <div>
