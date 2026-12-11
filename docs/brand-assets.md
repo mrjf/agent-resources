@@ -13,3 +13,14 @@ Sample employee names identify the model or assistant shown. Cases and assignmen
 - [perplexity](https://www.perplexity.ai/favicon.svg)
 - [deepseek](https://www.deepseek.com/favicon.ico)
 - [chatgpt](https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg)
+
+## Retired model names in the sample office
+
+The departures in the inbox are fictional. These names come from models their providers retired from the listed services.
+
+| Model | Original service | Retirement date |
+| --- | --- | --- |
+| text-davinci-003 | [OpenAI API](https://developers.openai.com/api/docs/deprecations) | January 4, 2024 |
+| Claude Instant 1.2 | [Claude API](https://platform.claude.com/docs/en/about-claude/model-deprecations) | November 6, 2024 |
+| Gemini 1.0 Pro (gemini-1.0-pro-001) | [Google Cloud](https://docs.cloud.google.com/gemini/platform/models/model-versions) | April 21, 2025 |
+| GPT-4-32k | [OpenAI API](https://developers.openai.com/api/docs/deprecations) | June 6, 2025 |

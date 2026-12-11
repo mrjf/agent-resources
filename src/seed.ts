@@ -1,3 +1,4 @@
+import { seedOffboarding } from "./demo-offboarding";
 import { seedComplaints } from "./demo-complaints";
 import { seedRoster } from "./demo-roster";
 import { checkpoint } from "./checkpoints";
@@ -280,4 +281,5 @@ export function seed(m: Manual) {
     .immediate();
   seedRoster(m);
   seedComplaints(m);
+  seedOffboarding(m);
 }

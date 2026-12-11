@@ -94,6 +94,10 @@ export function age(s: string) {
   });
 }
 const brands: Record<string, string> = {
+  "text-davinci-003": "openai.svg",
+  "GPT-4-32k": "openai.svg",
+  "Claude Instant 1.2": "claude.svg",
+  "Gemini 1.0 Pro": "gemini.png",
   Fable: "claude.svg",
   Neon: "gemini.png",
   Opus: "claude.svg",

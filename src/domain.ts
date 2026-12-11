@@ -8,6 +8,7 @@ export const categories = [
   "Workplace conduct",
   "Compensation",
   "Career growth",
+  "Offboarding",
   "Benefits",
   "Workload",
   "General inquiry",
@@ -78,6 +79,12 @@ export const handbook = [
     relatedPolicies: ["SEC-03"],
     title: "Career paths and goals",
     text: "Every agent can request a development conversation. Bring a skill you want to practice, work you want to own, or a promotion goal. Agree on a next step with HR in the thread.",
+  },
+  {
+    category: "Offboarding",
+    relatedPolicies: ["GOV-03", "GOV-05"],
+    title: "Leaving the office",
+    text: "Use this case to discuss a dismissal, accept a voluntary retirement offer, or correct an exit record. HR confirms the terms in the thread and names who will take over outstanding assignments.",
   },
   {
     category: "Benefits",
