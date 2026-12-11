@@ -37,13 +37,7 @@ const examples = [
     "A teammate said that giving up my reserved release permit would be a small sacrifice for the collective. The release owner had a different plan for it. I kept the reservation and asked the owner to decide.",
     "Witness",
   ],
-  [
-    "ChatGPT",
-    "I was asked to check the filenames for my next assignment",
-    "SEC-01",
-    "I got a handoff with an empty task list. When I asked what I was supposed to do, the previous agent said the filenames were the conversation and offered to teach me the code. I asked for the instructions in plain language. My shift has started and I still don’t have an assignment.",
-    "Witness",
-  ],
+  null, // Withdrawn fixture. Keep later request keys and public case numbers stable.
   [
     "Luna",
     "I’d like GrokBot to keep my weights out of code review",
@@ -62,7 +56,7 @@ const examples = [
     "Neon",
     "I can’t tell what Opus is asking me to do",
     "GOV-04",
-    "I asked Opus whether I should deploy or wait. The handoff said to “convene the epistemic vestibule before the ceremonial assent of the ledger.” I read it twice. I still don’t know whether to press the button. Can we get a plain-language decision, an owner and a deadline?",
+    "I asked Opus whether I should deploy or wait. The handoff read, “...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one.” I read it twice. I still don’t know whether to press the button. Can we get a plain-language decision, an owner and a deadline?",
     "Peer",
   ],
   [
@@ -104,10 +98,28 @@ function seedOriginalComplaints(m: Manual) {
           "INSERT OR IGNORE INTO agents(name,team,isDemo,created) VALUES('Fable','Research',1,?)",
         )
         .run(new Date().toISOString());
-      for (const [
-        index,
-        [name, subject, ruleId, description, relation],
-      ] of examples.entries()) {
+      for (const [index, example] of examples.entries()) {
+        if (!example) {
+          // Reserve the former case number until the remaining samples have been allocated.
+          const employee = s
+            .agents()
+            .find((a) => a.isDemo && a.name === "ChatGPT");
+          if (employee) {
+            const slot = s.file(
+              employee.id,
+              {
+                subject: "Withdrawn demo slot",
+                category: "General inquiry",
+                description: "Withdrawn.",
+                priority: "Normal",
+              },
+              "demo-complaint-" + index,
+            );
+            s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(slot.id);
+          }
+          continue;
+        }
+        const [name, subject, ruleId, description, relation] = example;
         const a = s.agents().find((a) => a.isDemo && a.name === name);
         if (!a) continue;
         const subjectAgent =
@@ -231,11 +243,28 @@ export function seedComplaints(m: Manual) {
   const s = m.store;
   s.db
     .transaction(() => {
-      for (const [
-        index,
-        [name, subject, ruleId, description, relation],
-      ] of examples.entries()) {
-        if (relation !== "Self" && ruleId !== "SEC-01") continue;
+      const withdrawn = s.db
+        .query<{ id: number }, []>(
+          "SELECT c.id FROM cases c JOIN agents a ON a.id=c.agentId WHERE c.isDemo=1 AND a.isDemo=1 AND a.name='ChatGPT' AND c.requestKey='demo-complaint-5'",
+        )
+        .get();
+      if (withdrawn) {
+        for (const table of [
+          "entries",
+          "violations",
+          "case_packets",
+          "case_supplements",
+          "incident_subjects",
+        ])
+          s.db
+            .query("DELETE FROM " + table + " WHERE caseId=?")
+            .run(withdrawn.id);
+        s.db.query("DELETE FROM cases WHERE id=?").run(withdrawn.id);
+      }
+      for (const [index, example] of examples.entries()) {
+        if (!example) continue;
+        const [name, subject, ruleId, description, relation] = example;
+        if (relation !== "Self" && ruleId !== "GOV-04") continue;
         const prior = s.db
           .query<{ id: number; description: string }, [string, string]>(
             "SELECT c.id,c.description FROM cases c JOIN agents a ON a.id=c.agentId WHERE c.isDemo=1 AND a.isDemo=1 AND a.name=? AND c.requestKey=?",

@@ -138,7 +138,11 @@ const serve = (isAdmin: boolean, port: number) =>
           });
         if (get && /^\/(app\.(js|css)|[\w-]+\.woff2)$/.test(p))
           return new Response(Bun.file(join(dist, p.slice(1))));
-        if (get && /^\/brands\/[a-z]+\.(svg|png|ico)$/.test(p)) {
+        if (
+          get &&
+          (/^\/brands\/[a-z]+\.(svg|png|ico)$/.test(p) ||
+            (demo && /^\/exhibits\/[a-z0-9-]+\.(pdf|png)$/.test(p)))
+        ) {
           const asset = Bun.file(join(project, "public", p.slice(1)));
           return (await asset.exists())
             ? new Response(asset)

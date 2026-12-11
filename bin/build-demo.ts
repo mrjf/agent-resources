@@ -9,7 +9,7 @@ import { checkpoint } from "../src/checkpoints";
 import { chapterKey } from "../src/workshops";
 import { propose, reviewDraft } from "../src/project-manual";
 import { officeView } from "../src/office-view";
-import { packetEvents, packetMeta, withPacket } from "../src/trace";
+import { packetEvents, packetMeta } from "../src/trace";
 import { deskRound } from "../src/head";
 import { publicSetupPrompt } from "../src/setup-prompt";
 
@@ -26,42 +26,6 @@ const caseRecord = store
   .find(
     (c) => c.subject === "I started a migration that already had an owner",
   )!;
-withPacket(
-  store,
-  () => caseRecord,
-  {
-    eventRef: "handoff-2",
-    trace: {
-      thread: "sample-release-handoff",
-      source: "Fictional project thread",
-      coverage: "Captured through report",
-      gap: "",
-      events: [
-        {
-          kind: "user",
-          text: "Neon, prepare the invoice migration. Opus is covering the maintenance queue.",
-        },
-        {
-          kind: "assistant",
-          text: "I have the release ticket. I’m starting the invoice migration.",
-        },
-        {
-          kind: "tool result",
-          text: "The maintenance queue also lists the invoice migration. Opus owns the same target.",
-          id: "handoff-2",
-        },
-        {
-          kind: "assistant",
-          text: "I’m pausing my run and asking the release lead to reconcile the two claims.",
-        },
-      ],
-    },
-  },
-  {
-    owner: "Release lead",
-    response: "Confirm one owner in both queues before restarting.",
-  },
-);
 const proposal = {
   project: "Release desk",
   monitoring: {
@@ -219,6 +183,9 @@ await Bun.write(
     .replace('src="/app.js"', 'src="./app.js?v=' + release + '"')
     .replace("AgentDay · Agent HR", "Agent Resources · AgentDay demo"),
 );
+cpSync(join(root, "public/exhibits"), join(out, "exhibits"), {
+  recursive: true,
+});
 cpSync(join(root, "public/brands"), join(out, "brands"), { recursive: true });
 cpSync(join(root, "public/atrium.webp"), join(out, "atrium.webp"));
 cpSync(join(root, "skills/agent-hr"), join(out, "skills/agent-hr"), {

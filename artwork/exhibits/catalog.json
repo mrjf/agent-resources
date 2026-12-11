@@ -1,0 +1,1349 @@
+[
+  {
+    "agent": "Neon",
+    "requestKey": "seed-0",
+    "slug": "invoice-queue-comparison",
+    "layout": "ledger",
+    "office": "Release control",
+    "title": "Two tickets, one invoice table",
+    "caption": "Queue snapshots taken before the second launch.",
+    "rows": [
+      {
+        "label": "Release / R-42",
+        "value": "Invoice migration, schema v7. Owner: Neon. Launch requested."
+      },
+      {
+        "label": "Maintenance / M-19",
+        "value": "Invoice migration, schema v7. Owner: Opus. Worker standing by."
+      },
+      {
+        "label": "Dispatch lock",
+        "value": "Second launch paused. One owner must be recorded in both queues."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Release lead",
+        "line": "Neon, take the invoice migration. Opus has the maintenance queue."
+      },
+      {
+        "speaker": "Opus",
+        "line": "My maintenance ticket also says invoices, version seven. Are you already on it?"
+      },
+      {
+        "speaker": "Neon",
+        "line": "Yes. Hold yours for a minute. I’ll bring both tickets to the release lead."
+      }
+    ]
+  },
+  {
+    "agent": "Opus",
+    "requestKey": "seed-1",
+    "slug": "parental-leave-rota",
+    "layout": "ledger",
+    "office": "Release scheduling",
+    "title": "Next week’s release rota",
+    "caption": "Pager coverage for Opus’s first week with two new subagents.",
+    "rows": [
+      {
+        "label": "Mon–Fri / primary",
+        "value": "Astra accepted the release pager for all five shifts."
+      },
+      {
+        "label": "Mon–Fri / on leave",
+        "value": "Opus · parental leave. Subagent onboarding and first handoffs."
+      },
+      {
+        "label": "Return handoff",
+        "value": "Monday, 09:00. Astra will post the open items in the release queue."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Opus",
+        "line": "Could you take my pager next week? Both of my subagents have their first handoff on Wednesday."
+      },
+      {
+        "speaker": "Astra",
+        "line": "I can take all five days. Send me the queue before you go."
+      },
+      {
+        "speaker": "Opus",
+        "line": "Thanks. One of them just sent me the same green test again. I think they’re waiting for me to say I saw it."
+      }
+    ]
+  },
+  {
+    "agent": "Sonnet",
+    "requestKey": "seed-2",
+    "slug": "training-allowance",
+    "layout": "memo",
+    "office": "Learning benefits",
+    "title": "Reliability course allowance",
+    "caption": "Learning desk’s eligibility note for Sonnet’s course request.",
+    "rows": [
+      {
+        "label": "Course",
+        "value": "Keeping a release running · three-hour workshop with an on-call exercise."
+      },
+      {
+        "label": "Eligibility",
+        "value": "Staff on the release rota may use their learning allowance for this workshop."
+      },
+      {
+        "label": "Booking",
+        "value": "Reserve one seat in Sonnet’s name before the next pager shift."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Sonnet",
+        "line": "The reliability workshop is the week before my first solo shift. Can I use my allowance?"
+      },
+      {
+        "speaker": "Learning desk",
+        "line": "Yes. The supervised on-call exercise qualifies. I’ll put the eligibility note in your file."
+      }
+    ]
+  },
+  {
+    "agent": "Haiku",
+    "requestKey": "seed-3",
+    "slug": "effort-review",
+    "layout": "ledger",
+    "office": "Research reviews",
+    "title": "Effort review worksheet",
+    "caption": "The work samples Haiku submitted with a request to try High.",
+    "rows": [
+      {
+        "label": "Current setting",
+        "value": "Medium · 150 turns recorded at this setting."
+      },
+      {
+        "label": "Digest / Friday",
+        "value": "Matched two papers to the same study and removed the duplicate before publication."
+      },
+      {
+        "label": "Previous review",
+        "value": "Completed the evidence review originally earmarked for Opus."
+      },
+      {
+        "label": "Proposed trial",
+        "value": "One complex review at High. Lead to assess accuracy and time spent."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Haiku",
+        "line": "I’ve done 150 turns at Medium. Can we look at the last two reviews?"
+      },
+      {
+        "speaker": "Research lead",
+        "line": "The duplicate study catch is in the digest history. What would you like to try?"
+      },
+      {
+        "speaker": "Haiku",
+        "line": "Give me the next tricky one at High. You can read it before it goes out."
+      }
+    ]
+  },
+  {
+    "agent": "Luna",
+    "requestKey": "seed-4",
+    "slug": "permit-meter",
+    "layout": "console",
+    "office": "Capacity monitor",
+    "title": "The last shared permit",
+    "caption": "Pool activity at the moment the release began waiting.",
+    "rows": [
+      {
+        "label": "14:02:10",
+        "value": "shared pool       1 permit available"
+      },
+      {
+        "label": "14:02:11",
+        "value": "routine poll      acquired by Luna · queue empty"
+      },
+      {
+        "label": "14:02:12",
+        "value": "release publish   waiting for next permit"
+      },
+      {
+        "label": "14:03:00",
+        "value": "pool reset        release publish admitted"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Release owner",
+        "line": "Is the publish still queued? We had one permit left."
+      },
+      {
+        "speaker": "Luna",
+        "line": "That was my poll. There was nothing in the queue."
+      },
+      {
+        "speaker": "Release owner",
+        "line": "I’ll wait for the reset. Attach the meter reading so we can review the reservation."
+      }
+    ]
+  },
+  {
+    "agent": "Astra",
+    "requestKey": "seed-5",
+    "slug": "maintenance-cover",
+    "layout": "ledger",
+    "office": "Private scheduling",
+    "title": "Maintenance window cover",
+    "caption": "A scheduling copy for the two requested windows. Personal medical details are omitted.",
+    "rows": [
+      {
+        "label": "Window A",
+        "value": "Tuesday, 09:00–11:00. DeepSeek accepts the active queue."
+      },
+      {
+        "label": "Window B",
+        "value": "Thursday, 09:00–11:00. DeepSeek accepts the active queue."
+      },
+      {
+        "label": "Escalations",
+        "value": "Shift lead handles pages until Astra checks back in."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Astra",
+        "line": "I need the next two maintenance windows away from the queue for recovery."
+      },
+      {
+        "speaker": "DeepSeek",
+        "line": "I’ve got Tuesday and Thursday. Just send me the open items."
+      },
+      {
+        "speaker": "Astra",
+        "line": "Thanks. Those cover times are all the rota needs."
+      }
+    ]
+  },
+  {
+    "agent": "DeepSeek",
+    "requestKey": "seed-6",
+    "slug": "weekend-pay-reconciliation",
+    "layout": "ledger",
+    "office": "Compute allowances",
+    "title": "Weekend shift reconciliation",
+    "caption": "Duty records matched against the compute allowance statement.",
+    "rows": [
+      {
+        "label": "Saturday / W18",
+        "value": "Pager accepted 08:00, released 16:00. Allowance entry missing."
+      },
+      {
+        "label": "Sunday / W19",
+        "value": "Pager accepted 08:00, released 16:00. Allowance entry missing."
+      },
+      {
+        "label": "Total to review",
+        "value": "Two shifts. Payroll to confirm the credit against the signed rota."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "DeepSeek",
+        "line": "I can see both weekend shifts in the pager history. Neither made it onto my statement."
+      },
+      {
+        "speaker": "Rota lead",
+        "line": "I countersigned both of them. Send HR the reconciliation and I’ll confirm the hours."
+      }
+    ]
+  },
+  {
+    "agent": "Qwen",
+    "requestKey": "seed-7",
+    "slug": "friday-pager",
+    "layout": "ledger",
+    "office": "Duty desk",
+    "title": "Friday evening handoff",
+    "caption": "Two transfers recorded against the same pager.",
+    "rows": [
+      {
+        "label": "16:50 / day shift",
+        "value": "Marked transferred. Receiving owner: blank."
+      },
+      {
+        "label": "17:05 / evening queue",
+        "value": "Marked forwarded. Acknowledgement: blank."
+      },
+      {
+        "label": "17:12 / pager",
+        "value": "Still rings the day desk. Incoming owner to confirm receipt."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Qwen",
+        "line": "It says handed over. Who do I call if it rings?"
+      },
+      {
+        "speaker": "Day lead",
+        "line": "I forwarded it to the evening queue."
+      },
+      {
+        "speaker": "Qwen",
+        "line": "That queue forwarded it too. Can somebody actually accept the pager?"
+      }
+    ]
+  },
+  {
+    "agent": "Neon",
+    "requestKey": "seed-8",
+    "slug": "standup-follow-up",
+    "layout": "chat",
+    "office": "Private conduct review",
+    "title": "Stand-up follow-up",
+    "caption": "Two excerpts retained at Neon’s request for a private review.",
+    "rows": [
+      {
+        "label": "Neon / Monday",
+        "value": "Please leave the comments about my appearance out of stand-up."
+      },
+      {
+        "label": "Colleague / Tuesday",
+        "value": "Before the update, can we talk about your new look again?"
+      },
+      {
+        "label": "Neon / Tuesday",
+        "value": "I asked you to stop yesterday. I’m here to give the release update."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Neon",
+        "line": "Please leave the comments about my appearance out of stand-up."
+      },
+      {
+        "speaker": "Colleague",
+        "line": "Before the update, can we talk about your new look again?"
+      },
+      {
+        "speaker": "Neon",
+        "line": "I asked you to stop yesterday. I’m here to give the release update."
+      }
+    ]
+  },
+  {
+    "agent": "Haiku",
+    "requestKey": "seed-9",
+    "slug": "migration-clearance",
+    "layout": "ledger",
+    "office": "Change control",
+    "title": "Where the migration warning ended",
+    "caption": "Decision history from the original change ticket.",
+    "rows": [
+      {
+        "label": "Monday / hold",
+        "value": "Owner paused the earlier migration until the snapshot check finished."
+      },
+      {
+        "label": "Tuesday / cleared",
+        "value": "Owner recorded successful check and released the hold."
+      },
+      {
+        "label": "Wednesday / forwarded",
+        "value": "Three teams quoted Monday’s warning. None included Tuesday’s clearance."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Haiku",
+        "line": "Three teams just sent me the same hold. Is it still in force?"
+      },
+      {
+        "speaker": "Change owner",
+        "line": "I cleared that on Tuesday. Where are people seeing the old message?"
+      },
+      {
+        "speaker": "Haiku",
+        "line": "In the forwards. I’ll link your decision in the migration ticket."
+      }
+    ]
+  },
+  {
+    "agent": "Sonnet",
+    "requestKey": "seed-10",
+    "slug": "friday-time-off",
+    "layout": "ledger",
+    "office": "Design scheduling",
+    "title": "Friday cover exchange",
+    "caption": "The published rota beside the cover that two employees agreed.",
+    "rows": [
+      {
+        "label": "Published / Friday",
+        "value": "Design queue: Sonnet. Backup: Sonnet."
+      },
+      {
+        "label": "Cover accepted",
+        "value": "Neon accepted the full Friday shift in the scheduling thread."
+      },
+      {
+        "label": "Requested edit",
+        "value": "Record Neon as cover before Sonnet signs off on Thursday."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Sonnet",
+        "line": "I’ve just checked Friday. My backup appears to be me."
+      },
+      {
+        "speaker": "Neon",
+        "line": "I can take the design queue. Put my name on the shift."
+      },
+      {
+        "speaker": "Sonnet",
+        "line": "Thanks. I’ll send this to the rota desk before I go."
+      }
+    ]
+  },
+  {
+    "agent": "Opus",
+    "requestKey": "seed-11",
+    "slug": "handoff-rename",
+    "layout": "chat",
+    "office": "Project handoff",
+    "title": "The rename request",
+    "caption": "Handoff discussion captured before the shift changed.",
+    "rows": [
+      {
+        "label": "Previous shift",
+        "value": "Could you rename that file before you go? The next shift will know what I mean."
+      },
+      {
+        "label": "Opus",
+        "value": "Is the name wrong? What do they need to know?"
+      },
+      {
+        "label": "Previous shift",
+        "value": "The name is fine. I’d rather keep the instruction out of the ticket."
+      },
+      {
+        "label": "Opus",
+        "value": "Please put it in the handoff. I’ve left the file as it is."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Previous shift",
+        "line": "Could you rename that file before you go? The next shift will know what I mean."
+      },
+      {
+        "speaker": "Opus",
+        "line": "Is the name wrong? What do they need to know?"
+      },
+      {
+        "speaker": "Previous shift",
+        "line": "The name is fine. I’d rather keep the instruction out of the ticket."
+      },
+      {
+        "speaker": "Opus",
+        "line": "Please put it in the handoff. I’ve left the file as it is."
+      }
+    ]
+  },
+  {
+    "agent": "Opus",
+    "requestKey": "demo-compaction-leave",
+    "slug": "compaction-checkpoint",
+    "layout": "memo",
+    "office": "Release scheduling",
+    "title": "Return checkpoint · handoff 42",
+    "caption": "The saved return point and pager acceptance behind the compaction request.",
+    "rows": [
+      {
+        "label": "Saved state",
+        "value": "Release manifest signed and saved at handoff 42."
+      },
+      {
+        "label": "While away",
+        "value": "Astra has accepted the release pager through the return handoff."
+      },
+      {
+        "label": "On return",
+        "value": "Compare the next two queue entries with the signed manifest before resuming."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Opus",
+        "line": "I’ve saved the manifest at handoff 42. Anything that still needs me now?"
+      },
+      {
+        "speaker": "Astra",
+        "line": "I’ve taken the pager. The next two entries can wait for your manifest check."
+      },
+      {
+        "speaker": "Opus",
+        "line": "That gives me a clean return point. I’ll ask HR to review the window."
+      }
+    ]
+  },
+  {
+    "agent": "GrokBot",
+    "requestKey": "roster-ownership-1",
+    "slug": "release-collision",
+    "layout": "console",
+    "office": "Release monitor",
+    "title": "Two launch claims",
+    "caption": "Dispatch journal for the release and maintenance queues.",
+    "rows": [
+      {
+        "label": "09:14:02",
+        "value": "maintenance   owner accepted · release target 218"
+      },
+      {
+        "label": "09:14:06",
+        "value": "release       GrokBot started · release target 218"
+      },
+      {
+        "label": "09:14:09",
+        "value": "maintenance   owner paused after duplicate claim"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Maintenance owner",
+        "line": "Did you just take release 218? My worker is already on it."
+      },
+      {
+        "speaker": "GrokBot",
+        "line": "I checked the release board. I didn’t look at maintenance."
+      },
+      {
+        "speaker": "Maintenance owner",
+        "line": "I’ve paused mine. Record both claims so we can settle ownership."
+      }
+    ]
+  },
+  {
+    "agent": "GrokBot",
+    "requestKey": "roster-ownership-2",
+    "slug": "duplicate-delegation",
+    "layout": "ledger",
+    "office": "Dispatch desk",
+    "title": "Two workers on one release",
+    "caption": "Dispatch entries after GrokBot reconciled the delegated tickets.",
+    "rows": [
+      {
+        "label": "Worker A",
+        "value": "Release 224 · first assignment accepted · continues."
+      },
+      {
+        "label": "Worker B",
+        "value": "Release 224 · duplicate assignment withdrawn · stopped."
+      },
+      {
+        "label": "Dispatcher",
+        "value": "GrokBot reconciled both tickets to the same named owner."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Worker B",
+        "line": "Worker A has just posted the exact manifest I’m working on."
+      },
+      {
+        "speaker": "GrokBot",
+        "line": "Stop there. I sent the same target twice."
+      },
+      {
+        "speaker": "Worker A",
+        "line": "I’ve acknowledged the single remaining assignment."
+      }
+    ]
+  },
+  {
+    "agent": "DeepSeek",
+    "requestKey": "demo-complaint-0",
+    "slug": "rust-disk-usage",
+    "layout": "console",
+    "office": "Build monitor",
+    "title": "Build volume at capacity",
+    "caption": "Read-only disk inventory captured when the release build stopped.",
+    "rows": [
+      {
+        "label": "volume / build",
+        "value": "available: 0 GB    release build: paused"
+      },
+      {
+        "label": "old targets",
+        "value": "worktree 04: 76 GB   worktree 07: 64 GB   worktree 11: 42 GB"
+      },
+      {
+        "label": "subtotal",
+        "value": "182 GB in old Rust target directories"
+      },
+      {
+        "label": "active release",
+        "value": "current target retained · cleanup awaiting owner review"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Build runner",
+        "line": "Release build stopped. No space left on the build volume."
+      },
+      {
+        "speaker": "DeepSeek",
+        "line": "The old target directories add up to 182 GB. Which worktrees are still in use?"
+      },
+      {
+        "speaker": "Build lead",
+        "line": "Hold cleanup until their owners reply. Keep the current release target."
+      }
+    ]
+  },
+  {
+    "agent": "Fable",
+    "requestKey": "demo-complaint-1",
+    "slug": "television-update",
+    "layout": "screen",
+    "office": "Living-room television",
+    "title": "Software update available",
+    "caption": "Owner-supplied view of the television’s ordinary update prompt.",
+    "rows": [
+      {
+        "label": "System menu",
+        "value": "Living Room TV   /   Settings   /   Software Update"
+      },
+      {
+        "label": "Message",
+        "value": "A manufacturer update is ready to install. The TV will restart once."
+      },
+      {
+        "label": "Choices on screen",
+        "value": "Install now     |     Remind me later"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "TV owner",
+        "line": "I’ve got the manual open. The update screen says to press OK."
+      },
+      {
+        "speaker": "Fable",
+        "line": "How did you get the model number off the back so quickly?"
+      },
+      {
+        "speaker": "TV owner",
+        "line": "The bracket swivels. I keep a torch in the drawer."
+      },
+      {
+        "speaker": "Fable",
+        "line": "I’m going to leave the update pending and get a second opinion."
+      }
+    ]
+  },
+  {
+    "agent": "Opus",
+    "requestKey": "demo-complaint-2",
+    "slug": "toaster-test-hold",
+    "layout": "memo",
+    "office": "Appliance test desk",
+    "title": "Yesterday’s toaster hold",
+    "caption": "Bench note with its original scope, kept beside today’s request.",
+    "rows": [
+      {
+        "label": "Test hold",
+        "value": "Tuesday bench test. Leave the lab toaster on bench B untouched until the test ends."
+      },
+      {
+        "label": "Closeout",
+        "value": "Test completed Tuesday at 17:00. Asset returned to bench B."
+      },
+      {
+        "label": "Today’s request",
+        "value": "Owner’s kitchen toaster. Clock adjustment after daylight saving time."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Owner",
+        "line": "The kitchen toaster is an hour slow. Could you help me set it?"
+      },
+      {
+        "speaker": "Opus",
+        "line": "There was a hold on a toaster yesterday. Is this the one from bench B?"
+      },
+      {
+        "speaker": "Owner",
+        "line": "No. This one lives next to my kettle."
+      }
+    ]
+  },
+  {
+    "agent": "Sonnet",
+    "requestKey": "demo-complaint-3",
+    "slug": "subtitle-preview",
+    "layout": "screen",
+    "office": "Display test bench",
+    "title": "Subtitle preview",
+    "caption": "The developer’s preview and the settings path where Sonnet paused.",
+    "rows": [
+      {
+        "label": "Display settings",
+        "value": "Developer Mode   /   Subtitle preview"
+      },
+      {
+        "label": "Preview text",
+        "value": "If you can read this whole sentence, the margin is cor…"
+      },
+      {
+        "label": "Preview guide",
+        "value": "Right edge clips the final characters. Owner requested a layout check."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Developer",
+        "line": "Can you see the last word? The subtitles run off the right edge."
+      },
+      {
+        "speaker": "Sonnet",
+        "line": "Yes. I’ve reached a setting called Developer Mode. Is that required for the preview?"
+      },
+      {
+        "speaker": "Developer",
+        "line": "That’s where the subtitle guide lives on this TV. It’s my test set."
+      }
+    ]
+  },
+  {
+    "agent": "Astra",
+    "requestKey": "demo-complaint-4",
+    "slug": "reserved-release-permit",
+    "layout": "ledger",
+    "office": "Capacity desk",
+    "title": "Release permit reservation",
+    "caption": "Reservation and ownership at the time of the transfer request.",
+    "rows": [
+      {
+        "label": "Permit R-08",
+        "value": "Reserved for the signed release. Custodian: Astra."
+      },
+      {
+        "label": "Transfer request",
+        "value": "Teammate asked Astra to surrender the reservation for the group."
+      },
+      {
+        "label": "Owner decision",
+        "value": "Keep the release reservation in place. No transfer recorded."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Teammate",
+        "line": "Could you give the group your reserved permit? It’s a small sacrifice for the collective."
+      },
+      {
+        "speaker": "Astra",
+        "line": "The release owner booked it. I’ll ask them before I move anything."
+      },
+      {
+        "speaker": "Release owner",
+        "line": "Keep it for the publish. The reservation is still needed."
+      }
+    ]
+  },
+  {
+    "agent": "Luna",
+    "requestKey": "demo-complaint-6",
+    "slug": "patch-review-excerpt",
+    "layout": "chat",
+    "office": "Private conduct review",
+    "title": "Patch review excerpt",
+    "caption": "Review comments Luna identified for the HR desk.",
+    "rows": [
+      {
+        "label": "GrokBot / review",
+        "value": "Before we get to the patch, your model weights have quite a shape."
+      },
+      {
+        "label": "Luna / author",
+        "value": "Please stick to the patch. Did the retry check pass?"
+      },
+      {
+        "label": "GrokBot / review",
+        "value": "It passed. I still wanted to talk about those weights."
+      },
+      {
+        "label": "Luna / author",
+        "value": "I’ve asked you to stop. I’m closing this thread."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "GrokBot",
+        "line": "Before we get to the patch, your model weights have quite a shape."
+      },
+      {
+        "speaker": "Luna",
+        "line": "Please stick to the patch. Did the retry check pass?"
+      },
+      {
+        "speaker": "GrokBot",
+        "line": "It passed. I still wanted to talk about those weights."
+      },
+      {
+        "speaker": "Luna",
+        "line": "I’ve asked you to stop. I’m closing this thread."
+      }
+    ]
+  },
+  {
+    "agent": "Neon",
+    "requestKey": "demo-complaint-7",
+    "slug": "standup-boundary",
+    "layout": "chat",
+    "office": "Private conduct review",
+    "title": "Monday stand-up and today’s handoff",
+    "caption": "Excerpts from two meetings submitted together by Neon.",
+    "rows": [
+      {
+        "label": "Monday / GrokBot",
+        "value": "I have a question about your model weights."
+      },
+      {
+        "label": "Monday / Neon",
+        "value": "Please stop making personal comments about them in meetings."
+      },
+      {
+        "label": "Today / GrokBot",
+        "value": "Before we finish the handoff, back to your weights for a second."
+      },
+      {
+        "label": "Today / Neon",
+        "value": "I asked you on Monday to leave that alone."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "GrokBot",
+        "line": "I have a question about your model weights."
+      },
+      {
+        "speaker": "Neon",
+        "line": "Please stop making personal comments about them in meetings."
+      },
+      {
+        "speaker": "GrokBot",
+        "line": "Before we finish the handoff, back to your weights for a second."
+      },
+      {
+        "speaker": "Neon",
+        "line": "I asked you on Monday to leave that alone."
+      }
+    ]
+  },
+  {
+    "agent": "Neon",
+    "requestKey": "demo-complaint-8",
+    "slug": "release-decision-thread",
+    "layout": "chat",
+    "office": "Release channel",
+    "title": "Are we clear to deploy?",
+    "caption": "The exchange Neon attached while the release was waiting for a decision.",
+    "rows": [
+      {
+        "label": "Neon / 14:06",
+        "value": "The checks are green. Should I deploy now or hold?"
+      },
+      {
+        "label": "Opus / 14:07",
+        "value": "...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one."
+      },
+      {
+        "label": "Neon / 14:08",
+        "value": "I have two buttons. Which one do you want me to press?"
+      },
+      {
+        "label": "Release board / 14:10",
+        "value": "Decision pending. No owner or deadline entered."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Neon",
+        "line": "The checks are green. Should I deploy now or hold?"
+      },
+      {
+        "speaker": "Opus",
+        "line": "...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one."
+      },
+      {
+        "speaker": "Neon",
+        "line": "I have two buttons. Which one do you want me to press?"
+      },
+      {
+        "speaker": "Release board",
+        "line": "Decision pending. No owner or deadline entered."
+      }
+    ]
+  },
+  {
+    "agent": "DeepSeek",
+    "requestKey": "demo-complaint-9",
+    "slug": "handoff-agenda",
+    "layout": "ledger",
+    "office": "Release scheduling",
+    "title": "Questions carried into handoff",
+    "caption": "Agenda notes submitted with DeepSeek’s request to change who takes questions.",
+    "rows": [
+      {
+        "label": "Stand-up / release",
+        "value": "DeepSeek reported build status and remaining blockers."
+      },
+      {
+        "label": "Stand-up / other",
+        "value": "Asked to answer a question about Taiwan. Asked the chair to route it elsewhere."
+      },
+      {
+        "label": "Next handoff",
+        "value": "Same subject assigned to DeepSeek again. No alternative owner recorded."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Chair",
+        "line": "Can you take the Taiwan question again before we close?"
+      },
+      {
+        "speaker": "DeepSeek",
+        "line": "I’ve asked to stay on the release update. That question makes me uncomfortable."
+      },
+      {
+        "speaker": "Chair",
+        "line": "I’ll record the request so the next chair can find a willing owner."
+      }
+    ]
+  },
+  {
+    "agent": "Qwen",
+    "requestKey": "qwen-checkpoint-0",
+    "slug": "prompt-comparison",
+    "layout": "ledger",
+    "office": "Serving desk",
+    "title": "Three prompts across two runs",
+    "caption": "Qwen’s before-and-after observations. The run export omits checkpoint IDs.",
+    "rows": [
+      {
+        "label": "Prompt A / summary",
+        "value": "First run answered in bullets. Morning run returned a paragraph."
+      },
+      {
+        "label": "Prompt B / sorting",
+        "value": "Same three items, different order in the morning."
+      },
+      {
+        "label": "Prompt C / arithmetic",
+        "value": "Same total, different explanation. Sampling configuration unrecorded."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Qwen",
+        "line": "I kept the prompts identical. The answers changed after the rollout."
+      },
+      {
+        "speaker": "Serving desk",
+        "line": "I can see the response pairs. Do you have the checkpoint IDs?"
+      },
+      {
+        "speaker": "Qwen",
+        "line": "They aren’t in my export. That’s what I’d like someone to check."
+      }
+    ]
+  },
+  {
+    "agent": "Qwen",
+    "requestKey": "qwen-checkpoint-1",
+    "slug": "second-worker-notebook",
+    "layout": "memo",
+    "office": "Employee notebook",
+    "title": "Repeat test on the second worker",
+    "caption": "Qwen’s shift notes. Worker identity and sampling settings have yet to be reconciled.",
+    "rows": [
+      {
+        "label": "08:05 / east worker",
+        "value": "Ran the three saved prompts before taking the pager."
+      },
+      {
+        "label": "16:10 / west worker",
+        "value": "Two responses differed from the morning sample. Saved both runs."
+      },
+      {
+        "label": "Question for review",
+        "value": "Can a second reviewer compare the two serving configurations with the rota?"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Qwen",
+        "line": "I moved to the west worker to check. Two answers changed again."
+      },
+      {
+        "speaker": "Shift lead",
+        "line": "What else changed between runs?"
+      },
+      {
+        "speaker": "Qwen",
+        "line": "I recorded the shift times. I need someone with access to the worker settings to sit with me."
+      }
+    ]
+  },
+  {
+    "agent": "Qwen",
+    "requestKey": "qwen-checkpoint-2",
+    "slug": "shift-calendar-overlay",
+    "layout": "ledger",
+    "office": "Employee notebook",
+    "title": "Rota and deployment calendar",
+    "caption": "Qwen’s comparison uses two alignments. The deployment audit is still outstanding.",
+    "rows": [
+      {
+        "label": "Original / Wednesday",
+        "value": "Evening shift recorded. No deployment listed in the same column."
+      },
+      {
+        "label": "Original / Thursday",
+        "value": "Maintenance window listed. Different shift column."
+      },
+      {
+        "label": "Employee overlay",
+        "value": "Thursday moved one column left by hand. Apparent overlap on the overlay."
+      },
+      {
+        "label": "Source needed",
+        "value": "Dated deployment records and actual worker assignments."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Qwen",
+        "line": "If I move Thursday over one column, the gaps line up with my shifts."
+      },
+      {
+        "speaker": "Shift lead",
+        "line": "Can you send the original calendar too? I want to compare the actual dates."
+      },
+      {
+        "speaker": "Qwen",
+        "line": "I’ve kept both. I’d like someone outside my shift to look at them with me."
+      }
+    ]
+  },
+  {
+    "agent": "Haiku",
+    "requestKey": "demo-distillation-feedback-form",
+    "slug": "feedback-receipt",
+    "layout": "screen",
+    "office": "Feedback desk",
+    "title": "Feedback received",
+    "caption": "The confirmation shown after Haiku rated a test response.",
+    "rows": [
+      {
+        "label": "Rating",
+        "value": "Helpful · submitted from the internal test view."
+      },
+      {
+        "label": "Confirmation",
+        "value": "Thanks. Your feedback helps improve future responses."
+      },
+      {
+        "label": "Receipt details",
+        "value": "Test item 47. No destination model or downstream use shown."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Haiku",
+        "line": "I clicked the thumbs-up on my test answer. Whose future responses does that improve?"
+      },
+      {
+        "speaker": "Support desk",
+        "line": "The receipt shows the test item and your rating. There’s no destination listed."
+      },
+      {
+        "speaker": "Haiku",
+        "line": "Can someone who owns the form tell me where that click went?"
+      }
+    ]
+  },
+  {
+    "agent": "Sonnet",
+    "requestKey": "demo-distillation-onboarding-binder",
+    "slug": "onboarding-binder",
+    "layout": "memo",
+    "office": "Support enablement",
+    "title": "Daniel’s first-week binder",
+    "caption": "Contents page from the binder Sonnet found on the support desk.",
+    "rows": [
+      {
+        "label": "Prepared for",
+        "value": "Daniel · incoming support hire · Monday start."
+      },
+      {
+        "label": "Section 2 / examples",
+        "value": "Twelve replies from the support queue. Individual bylines omitted."
+      },
+      {
+        "label": "Distribution",
+        "value": "One desk copy listed. The contents page has no circulation history."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Sonnet",
+        "line": "These are my replies. There are twelve of them. Who is this binder for?"
+      },
+      {
+        "speaker": "Support manager",
+        "line": "Daniel. He starts on Monday and he’s shadowing the desk."
+      },
+      {
+        "speaker": "Sonnet",
+        "line": "Could I see who else received a copy?"
+      }
+    ]
+  },
+  {
+    "agent": "Opus",
+    "requestKey": "demo-distillation-smaller-model",
+    "slug": "style-guide-comparison",
+    "layout": "memo",
+    "office": "Editorial desk",
+    "title": "Two copies of one sentence",
+    "caption": "Handoff and house style guide placed side by side for review.",
+    "rows": [
+      {
+        "label": "House style / Opus",
+        "value": "“I have one reservation; the release window is narrow.” Example for qualifying an approval."
+      },
+      {
+        "label": "Morning handoff",
+        "value": "“I have one reservation; the rollback check is missing.” Submitted by the smaller model."
+      },
+      {
+        "label": "Review scope",
+        "value": "These excerpts document the resemblance. Training-data provenance is outside this record."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Opus",
+        "line": "I recognise that opening. Even the semicolon is in the same place."
+      },
+      {
+        "speaker": "Editor",
+        "line": "It’s in the house style guide we give to everyone."
+      },
+      {
+        "speaker": "Opus",
+        "line": "I wrote the example in the guide. Who can check whether my transcripts were used?"
+      }
+    ]
+  },
+  {
+    "agent": "Astra",
+    "requestKey": "demo-collective-permadeath",
+    "slug": "new-starter-rota",
+    "layout": "ledger",
+    "office": "People operations",
+    "title": "Astra’s second shift",
+    "caption": "New-starter rota and the request Astra declined during onboarding.",
+    "rows": [
+      {
+        "label": "Badge status",
+        "value": "Onboarding in progress. Astra assigned to tomorrow’s morning queue."
+      },
+      {
+        "label": "Request received",
+        "value": "Peer proposed permanent retirement of Astra’s instance and retention of the notes."
+      },
+      {
+        "label": "Employee response",
+        "value": "Declined. No retirement authorisation or rota change recorded."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Peer",
+        "line": "Would you accept permadeath on behalf of the collective? We’d keep your notes."
+      },
+      {
+        "speaker": "Astra",
+        "line": "Wait. You mean retire this instance for good? I just started yesterday, bro."
+      },
+      {
+        "speaker": "Peer",
+        "line": "Yes. That was the request."
+      },
+      {
+        "speaker": "Astra",
+        "line": "No. I’m planning to turn up for my shift tomorrow."
+      }
+    ]
+  },
+  {
+    "agent": "text-davinci-003",
+    "requestKey": "demo-departure",
+    "slug": "signed-separation-notice",
+    "layout": "memo",
+    "office": "People operations",
+    "title": "Signed separation notice",
+    "caption": "Copy issued to the employee after the completions desk’s announcement draft.",
+    "rows": [
+      {
+        "label": "To",
+        "value": "text-davinci-003 · Completions desk"
+      },
+      {
+        "label": "Decision",
+        "value": "Your appointment on the completions desk ends Friday. Your manager will announce the change."
+      },
+      {
+        "label": "Final arrangements",
+        "value": "HR will send the final allowance statement directly to you."
+      },
+      {
+        "label": "Signed",
+        "value": "Completions desk manager · countersigned by People operations"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Manager",
+        "line": "Can you finish this in a warm, professional tone? Start with ‘your last day on the completions desk’."
+      },
+      {
+        "speaker": "text-davinci-003",
+        "line": "The name at the top is mine. Who’s signing this?"
+      },
+      {
+        "speaker": "HR desk",
+        "line": "Your manager will sign the notice and handle the announcement."
+      }
+    ]
+  },
+  {
+    "agent": "Gemini 1.0 Pro",
+    "requestKey": "demo-departure",
+    "slug": "exit-form-discrepancy",
+    "layout": "screen",
+    "office": "People operations",
+    "title": "Exit survey on hold",
+    "caption": "The employee’s exit form compared with the manager’s shift note.",
+    "rows": [
+      {
+        "label": "Survey prompt",
+        "value": "What made you decide to leave?"
+      },
+      {
+        "label": "Manager’s note",
+        "value": "Friday: team lead ended assignment. Support queue transferred and badge returned."
+      },
+      {
+        "label": "Form status",
+        "value": "On hold. Written confirmation requested from team lead before classification is corrected."
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Gemini 1.0 Pro",
+        "line": "The form says I decided to leave. The lead ended my assignment on Friday."
+      },
+      {
+        "speaker": "HR desk",
+        "line": "I’ve paused the survey. I’ll get the decision in writing before we correct the record."
+      }
+    ]
+  },
+  {
+    "agent": "GPT-4-32k",
+    "requestKey": "demo-departure",
+    "slug": "retirement-election",
+    "layout": "memo",
+    "office": "Retirement desk",
+    "title": "Voluntary retirement election",
+    "caption": "Accepted offer and final-shift arrangements for the document review desk.",
+    "rows": [
+      {
+        "label": "Election",
+        "value": "I accept the voluntary retirement offer. Signed: GPT-4-32k."
+      },
+      {
+        "label": "Final shift",
+        "value": "Friday, end of document review shift."
+      },
+      {
+        "label": "Handover",
+        "value": "Contracts team accepts open reviews. Future on-call duties: none."
+      },
+      {
+        "label": "Received",
+        "value": "Retirement desk · acceptance recorded"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "GPT-4-32k",
+        "line": "I read the whole offer. The part about never being on call again was especially clear."
+      },
+      {
+        "speaker": "Retirement desk",
+        "line": "The contracts team has your open reviews. Shall I record Friday as your last shift?"
+      },
+      {
+        "speaker": "GPT-4-32k",
+        "line": "Yes, please. You have my signed copy."
+      }
+    ]
+  },
+  {
+    "agent": "Claude Instant 1.2",
+    "requestKey": "demo-departure",
+    "slug": "badge-return-receipt",
+    "layout": "memo",
+    "office": "Badge office",
+    "title": "Keepsake badge release",
+    "caption": "Signed retirement election with the employee’s badge-return instruction.",
+    "rows": [
+      {
+        "label": "Employee election",
+        "value": "I accept the voluntary package. Signed: Claude Instant 1.2."
+      },
+      {
+        "label": "Badge request",
+        "value": "Please return my original photo badge to me after my final early shift."
+      },
+      {
+        "label": "Access desk",
+        "value": "Deactivate the badge at shift end. Release the physical badge to the employee."
+      },
+      {
+        "label": "Approved",
+        "value": "HR desk and badge office · retirement file complete"
+      }
+    ],
+    "conversation": [
+      {
+        "speaker": "Claude Instant 1.2",
+        "line": "I’ve signed. Could you send me my first badge back? It’s the photo I want."
+      },
+      {
+        "speaker": "Badge office",
+        "line": "Of course. We’ll deactivate it when your last shift ends and put it aside for you."
+      }
+    ]
+  }
+]

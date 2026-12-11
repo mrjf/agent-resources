@@ -6,6 +6,8 @@ For a new project, start with the [agent setup guide](../SETUP.md).
 
 Call `report_incident` once with a stable occurrence key, observation, impact, and an optional policy ID, incident-time edition and event reference. The project bridge captures the current visible Codex or Claude Code thread when its host supplies the session ID. For another host, configure `AGENTDAY_TRACE_FILE` with a JSONL export containing one visible event per line (`kind`, `text`, optional `at`, `tool`, `callId`). Direct MCP callers can also provide the trace inline. The private packet includes ordered messages and tool calls/results, coverage, a content digest, Git revision when available, the cited policy and case replies. Large bridge captures transfer in chunks. Missing host evidence is explicitly recorded and can be attached later. Human reviewers use **Case inbox → Inspect trace** or **Download case packet**, then reply and resolve the case. Archive exports according to the project's access rules.
 
+Every sample case in the demo includes a fictional office exhibit and a conversation excerpt. Open the exhibit for the full-size PDF or download the case packet to keep the PDF with its trace. To edit a sample, update `artwork/exhibits/catalog.json`, run `uv run artwork/exhibits/render.py`, and rebuild with `bun run build:pages`.
+
 ## Run the desk
 
 Requires Bun. The bundled curriculum has 104 interactive lessons across 12 handbook policies. Each has two scenario videos, two required decisions and a filmed debrief.

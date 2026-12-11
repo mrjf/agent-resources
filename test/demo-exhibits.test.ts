@@ -1,0 +1,82 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { Store } from "../src/store";
+import { Manual } from "../src/manual";
+import { seed } from "../src/seed";
+import { initEnrollment } from "../src/enrollment";
+import { packetEvents, packetMeta, withPacket } from "../src/trace";
+import { seedExhibits } from "../src/demo-exhibits";
+
+test("every current demo case has its own downloadable exhibit and matching trace", () => {
+  const store = new Store(":memory:");
+  try {
+    initEnrollment(store);
+    const manual = new Manual(store);
+    seed(manual);
+    const slugs = new Set<string>();
+    const cases = store.cases();
+    expect(cases.some((c) => c.id === 21)).toBe(false);
+    expect(cases).toHaveLength(35);
+    for (const c of cases) {
+      const packet = packetMeta(store, c.id)!;
+      const { slug } = packet.exhibit!;
+      expect(slugs.has(slug)).toBe(false);
+      slugs.add(slug);
+      const events = packetEvents(store, c.id);
+      expect(events.find((e) => e.id === packet.eventRef)).toBeDefined();
+      expect(events.find((e) => e.id === "filing")?.text).toContain(
+        c.description,
+      );
+      const base = join(import.meta.dir, "../public/exhibits", slug);
+      const pdf = readFileSync(base + ".pdf");
+      expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+      expect(
+        readFileSync(base + ".png")
+          .subarray(1, 4)
+          .toString(),
+      ).toBe("PNG");
+      expect(events.at(-1)?.attachments?.[0].reference).toBe(
+        "data:application/pdf;base64," + pdf.toString("base64"),
+      );
+    }
+    const neon = store.getCase(24);
+    const quote =
+      "...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one.";
+    expect(neon.description).toContain(quote);
+    expect(packetEvents(store, 24).find((e) => e.id === "turn-2")?.text).toBe(
+      "Opus: " + quote,
+    );
+    const meta = packetMeta(store, 24);
+    store.update(
+      24,
+      "HR",
+      "I’ll check the decision with the lead.",
+      "In review",
+      "fixture-test",
+    );
+    seed(manual);
+    expect(packetMeta(store, 24)).toEqual(meta);
+    expect(store.thread(24).entries.at(-1)?.body).toContain(
+      "check the decision",
+    );
+
+    store.db.query("DELETE FROM case_packets WHERE caseId=24").run();
+    withPacket(store, () => neon, {
+      eventRef: "actual",
+      trace: {
+        source: "Operator attachment",
+        thread: "operator-thread",
+        gap: "",
+        coverage: "Partial",
+        events: [
+          { id: "actual", kind: "user", text: "Operator-provided evidence." },
+        ],
+      },
+    });
+    seedExhibits(store);
+    expect(packetMeta(store, 24)?.source).toBe("Operator attachment");
+  } finally {
+    store.db.close();
+  }
+});

@@ -1,6 +1,6 @@
-import { publicDemo } from "./site";
+import { publicDemo, sitePath } from "./site";
 import { useEffect, useState } from "react";
-import { Copy, Check, Download } from "lucide-react";
+import { Copy, Check, Download, ArrowUpRight } from "lucide-react";
 import { api, useAction, type Data } from "./ui";
 import { evidence } from "../src/evidence";
 import type { packetMeta, Trace } from "../src/trace";
@@ -227,6 +227,9 @@ export function CaseEvidence({
       );
       setEvents((previous) => [...previous, ...data.events]);
     });
+  const exhibit = current?.exhibit;
+  const exhibitBase = exhibit && sitePath("/exhibits/" + exhibit.slug);
+  const revision = exhibit ? "?v=" + exhibit.fingerprint.slice(0, 12) : "";
   return (
     <section className="inset case-evidence">
       <h3>Case evidence</h3>
@@ -243,9 +246,51 @@ export function CaseEvidence({
           </select>
         </label>
       )}
+      {exhibit && exhibitBase && (
+        <figure className="case-exhibit">
+          <a
+            className="exhibit-preview"
+            href={exhibitBase + ".pdf" + revision}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={"Open exhibit: " + exhibit.title}
+          >
+            <img
+              src={exhibitBase + ".png" + revision}
+              width="864"
+              height="684"
+              alt={"Document preview of " + exhibit.title}
+              loading="lazy"
+            />
+          </a>
+          <figcaption>
+            <span className="exhibit-format">PDF exhibit · 1 page</span>
+            <strong>{exhibit.title}</strong>
+            <p>{exhibit.caption}</p>
+            <div className="exhibit-links">
+              <a
+                href={exhibitBase + ".pdf" + revision}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open exhibit <ArrowUpRight size={14} />
+              </a>
+              <a
+                href={exhibitBase + ".pdf" + revision}
+                download={exhibit.slug + ".pdf"}
+              >
+                Download PDF <Download size={14} />
+              </a>
+            </div>
+          </figcaption>
+        </figure>
+      )}
       <p>
         {current
-          ? current.coverage + " · " + current.count + " visible events"
+          ? current.coverage +
+            " · " +
+            current.count +
+            (current.count === 1 ? " visible event" : " visible events")
           : "This case predates trace capture or has no attachment."}
       </p>
       {current && (

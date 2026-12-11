@@ -89,7 +89,8 @@ export function CaseDetail({
           <HistoricalRule version={v.version} ruleId={v.ruleId} />
         </div>
       )}
-      {["Workplace conduct", "Operational incident"].includes(c.category) && (
+      {(trace ||
+        ["Workplace conduct", "Operational incident"].includes(c.category)) && (
         <CaseEvidence id={id} meta={trace} extra={extra} />
       )}
       <h3 className="section-title">

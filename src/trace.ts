@@ -76,6 +76,12 @@ export function redact(s: string) {
       "$1[redacted]",
     );
 }
+type Exhibit = {
+  slug: string;
+  title: string;
+  caption: string;
+  fingerprint: string;
+};
 type PacketMeta = Omit<Trace, "events"> & {
   count: number;
   sha256: string;
@@ -84,6 +90,7 @@ type PacketMeta = Omit<Trace, "events"> & {
   owner: string | null;
   response: string | null;
   reporterId: number;
+  exhibit?: Exhibit;
 };
 export function packetMeta(s: Store, id: number): PacketMeta | null {
   const row = s.db
@@ -120,7 +127,7 @@ export function withPacket(
   s: Store,
   create: () => Case,
   v: { trace?: Trace; traceUpload?: string; eventRef?: string },
-  route?: { owner: string; response: string },
+  route?: { owner?: string; response?: string; exhibit?: Exhibit },
   supplement = false,
 ) {
   return s.db
@@ -210,6 +217,7 @@ export function withPacket(
         owner: route?.owner ?? prior?.owner ?? null,
         response: route?.response ?? prior?.response ?? null,
         reporterId: ticket.agentId,
+        ...(route?.exhibit && { exhibit: route.exhibit }),
       };
       if (supplement && prior?.count) {
         if (prior.sha256 !== metadata.sha256)
