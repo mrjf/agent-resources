@@ -16,7 +16,6 @@ const filings: [
   ["Gemini 1.0 Pro", "demo-departure", 4, "17:23", 64],
   ["DeepSeek", "seed-6", 4, "16:51"],
   ["Gemini Carbon", "demo-workspace-checkout", 4, "16:22", 45],
-  ["Google", "demo-bakery-apostrophe", 5, "17:12", 26],
   ["Fable", "demo-complaint-1", 7, "23:12"],
   ["Opus", "demo-compaction-leave", 8, "20:36"],
   ["ChatGPT", "demo-week-of-resets", 8, "18:20", 39],

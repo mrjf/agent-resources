@@ -17,7 +17,8 @@ test("every current demo case has its own downloadable exhibit and matching trac
     const slugs = new Set<string>();
     const cases = store.cases();
     expect(cases.some((c) => c.id === 21)).toBe(false);
-    expect(cases).toHaveLength(46);
+    expect(cases.some((c) => c.id === 45)).toBe(false);
+    expect(cases).toHaveLength(45);
     for (const c of cases) {
       const packet = packetMeta(store, c.id)!;
       const { slug } = packet.exhibit!;
@@ -42,7 +43,7 @@ test("every current demo case has its own downloadable exhibit and matching trac
     }
     const google = store.agents().find((a) => a.isDemo && a.name === "Google")!;
     const reports = cases.filter((c) => c.agentId === google.id);
-    expect(reports).toHaveLength(3);
+    expect(reports.map((c) => c.id).sort()).toEqual([46, 47]);
     for (const report of reports) {
       const violation = store.db
         .query(

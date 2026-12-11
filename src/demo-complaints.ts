@@ -1,3 +1,4 @@
+import { reserveDemoSlot, withdrawDemoCase } from "./demo-withdrawals";
 import type { Manual } from "./manual";
 import { packetEvents, packetMeta, withPacket } from "./trace";
 
@@ -100,23 +101,11 @@ function seedOriginalComplaints(m: Manual) {
         .run(new Date().toISOString());
       for (const [index, example] of examples.entries()) {
         if (!example) {
-          // Reserve the former case number until the remaining samples have been allocated.
           const employee = s
             .agents()
             .find((a) => a.isDemo && a.name === "ChatGPT");
-          if (employee) {
-            const slot = s.file(
-              employee.id,
-              {
-                subject: "Withdrawn demo slot",
-                category: "General inquiry",
-                description: "Withdrawn.",
-                priority: "Normal",
-              },
-              "demo-complaint-" + index,
-            );
-            s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(slot.id);
-          }
+          if (employee)
+            reserveDemoSlot(s, employee.id, "demo-complaint-" + index);
           continue;
         }
         const [name, subject, ruleId, description, relation] = example;
@@ -290,24 +279,7 @@ export function seedComplaints(m: Manual) {
   const s = m.store;
   s.db
     .transaction(() => {
-      const withdrawn = s.db
-        .query<{ id: number }, []>(
-          "SELECT c.id FROM cases c JOIN agents a ON a.id=c.agentId WHERE c.isDemo=1 AND a.isDemo=1 AND a.name='ChatGPT' AND c.requestKey='demo-complaint-5'",
-        )
-        .get();
-      if (withdrawn) {
-        for (const table of [
-          "entries",
-          "violations",
-          "case_packets",
-          "case_supplements",
-          "incident_subjects",
-        ])
-          s.db
-            .query("DELETE FROM " + table + " WHERE caseId=?")
-            .run(withdrawn.id);
-        s.db.query("DELETE FROM cases WHERE id=?").run(withdrawn.id);
-      }
+      withdrawDemoCase(s, "ChatGPT", "demo-complaint-5");
       for (const [index, example] of examples.entries()) {
         if (!example) continue;
         const [name, subject, ruleId, description, relation] = example;

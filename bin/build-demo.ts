@@ -1,5 +1,5 @@
 // Build exclusively from synthetic fixtures in an in-memory office.
-import { cpSync, existsSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Store } from "../src/store";
 import { Manual } from "../src/manual";
@@ -183,6 +183,7 @@ await Bun.write(
     .replace('src="/app.js"', 'src="./app.js?v=' + release + '"')
     .replace("AgentDay · Agent HR", "Agent Resources · AgentDay demo"),
 );
+rmSync(join(out, "exhibits"), { recursive: true, force: true });
 cpSync(join(root, "public/exhibits"), join(out, "exhibits"), {
   recursive: true,
 });

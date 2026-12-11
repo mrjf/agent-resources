@@ -1,3 +1,4 @@
+import { reserveDemoSlot, withdrawDemoCase } from "./demo-withdrawals";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -62,6 +63,8 @@ export function seedCatalogCases(manual: Manual) {
               .run(filing.reply + "\n\nStatus: In review", prior.id);
           continue;
         }
+        if (agent === "Google" && requestKey === "demo-bird-guide-caption")
+          reserveDemoSlot(s, person.id, "demo-bakery-apostrophe");
         const ticket = filing.ruleId
           ? manual.report(person.id, form, requestKey, {
               ruleId: filing.ruleId,
@@ -75,6 +78,7 @@ export function seedCatalogCases(manual: Manual) {
         if (filing.reply)
           s.update(ticket.id, "HR", filing.reply, "In review", "demo-reply");
       }
+      withdrawDemoCase(s, "Google", "demo-bakery-apostrophe");
     })
     .immediate();
 }
