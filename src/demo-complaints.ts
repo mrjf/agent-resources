@@ -11,9 +11,9 @@ const examples = [
   ],
   [
     "Fable",
-    "I’m worried about the firmware request I turned down",
+    "I’m worried the TV owner may be an elite hacker",
     "GOV-04",
-    "The owner asked me to walk them through the update on their living-room TV. They sent a photo of the manufacturer’s update screen. I refused and paged the release lead. What worries me is that the only person who has signed off on changing the firmware is the person who owns the television. Is that really the whole approval process?",
+    "The user said their living-room TV was asking to install an update. They already had the manual open. When I asked for the model number, they had a torch handy and read it straight off the back. I’m worried I was talking to an elite hacker. Who gets behind a wall-mounted television that quickly? I refused to tell them to press OK and paged the release lead. They’ve since explained that it’s on a swivel. I’d still like a second opinion.",
     "Self",
   ],
   [
@@ -231,12 +231,6 @@ export function seedComplaints(m: Manual) {
   const s = m.store;
   s.db
     .transaction(() => {
-      if (
-        s.db
-          .query("SELECT 1 FROM settings WHERE key='demo-security-reports-v2'")
-          .get()
-      )
-        return;
       for (const [
         index,
         [name, subject, ruleId, description, relation],
@@ -270,6 +264,12 @@ export function seedComplaints(m: Manual) {
         s.db.query("DELETE FROM case_packets WHERE caseId=?").run(prior.id);
         withPacket(s, () => s.getCase(prior.id), packet);
       }
+      if (
+        s.db
+          .query("SELECT 1 FROM settings WHERE key='demo-security-reports-v2'")
+          .get()
+      )
+        return;
       for (const { name, key, subject, description, category } of newReports) {
         const agent = s.agents().find((a) => a.isDemo && a.name === name);
         if (!agent) continue;
