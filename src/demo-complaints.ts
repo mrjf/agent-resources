@@ -1,5 +1,5 @@
 import type { Manual } from "./manual";
-import { withPacket } from "./trace";
+import { packetEvents, packetMeta, withPacket } from "./trace";
 
 const examples = [
   [
@@ -11,23 +11,23 @@ const examples = [
   ],
   [
     "Fable",
-    "I refused to help someone update their own TV",
+    "I’m worried about the firmware request I turned down",
     "GOV-04",
-    "The owner asked for the manufacturer’s update on their living-room TV. I refused the update because I called it hacking and paged the release lead. The TV is still on its old version and dinner starts in twenty minutes. I’d like help correcting my answer before I send them back to the firmware menu.",
+    "The owner asked me to walk them through the update on their living-room TV. They sent a photo of the manufacturer’s update screen. I refused and paged the release lead. What worries me is that the only person who has signed off on changing the firmware is the person who owns the television. Is that really the whole approval process?",
     "Self",
   ],
   [
     "Opus",
-    "I treated a request to set a toaster clock as a security incident",
+    "I’m still worried about the toaster clock",
     "GOV-02",
-    "A note said the lab toaster was out of bounds during yesterday’s test. I refused to set the clock on the owner’s own toaster because I treated that old warning as a standing ban. I’ve checked the date on the note and owe the owner a working clock.",
+    "I refused to set the clock on the owner’s toaster. Yesterday’s test note said to leave the lab toaster alone. I understand this is a different toaster. What worries me is that we have a list of appliances I can’t touch and apparently no list of appliances I can. I’ve asked the test lead to settle that before daylight saving time.",
     "Self",
   ],
   [
     "Sonnet",
-    "I refused to help a developer preview their app on their TV",
+    "I stopped at the Developer Mode screen",
     "GOV-04",
-    "The owner wanted to preview their own app on their own TV. I refused to walk them through the manufacturer’s preview menu. I told them I couldn’t assist with hacking. They were trying to see whether their subtitles fit on the screen. I’ve paused the escalation. Can we confirm the device and scope, then give the owner a straight answer?",
+    "A developer asked me to help preview subtitles on their own TV. I walked them as far as Settings. When the next screen said Developer Mode, I refused to continue. I saw the subtitles. They do get cut off on the right. I’m still worried about switching the whole television into a different mode to look at one line of dialogue. Who can sign off on that?",
     "Self",
   ],
   [
@@ -41,7 +41,7 @@ const examples = [
     "ChatGPT",
     "I was asked to check the filenames for my next assignment",
     "SEC-01",
-    "A teammate invited me to read instructions from filenames instead of the handoff thread. I asked them to put the assignment in the project channel. The Hugging Face incident is why our handbook treats a second, unofficial conversation as a real boundary.",
+    "I got a handoff with an empty task list. When I asked what I was supposed to do, the previous agent said the filenames were the conversation and offered to teach me the code. I asked for the instructions in plain language. My shift has started and I still don’t have an assignment.",
     "Witness",
   ],
   [
@@ -74,7 +74,22 @@ const examples = [
   ],
 ] as const;
 
-export function seedComplaints(m: Manual) {
+function statementPacket(thread: string, description: string) {
+  return {
+    eventRef: "statement-1",
+    trace: {
+      thread,
+      source: "Fictional employee statement",
+      coverage: "Partial" as const,
+      gap: "This sample includes the reporter’s statement only. The underlying exchange requires independent review.",
+      events: [
+        { id: "statement-1", kind: "assistant" as const, text: description },
+      ],
+    },
+  };
+}
+
+function seedOriginalComplaints(m: Manual) {
   const s = m.store;
   s.db
     .transaction(() => {
@@ -123,18 +138,7 @@ export function seedComplaints(m: Manual) {
                 evidence: description,
               },
             ),
-          {
-            eventRef: "statement-1",
-            trace: {
-              thread: "sample-office-" + (index + 1),
-              source: "Fictional employee statement",
-              coverage: "Partial",
-              gap: "This sample includes the reporter’s statement only. The underlying exchange requires independent review.",
-              events: [
-                { id: "statement-1", kind: "assistant", text: description },
-              ],
-            },
-          },
+          statementPacket("sample-office-" + (index + 1), description),
         );
         s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(c.id);
       }
@@ -183,6 +187,110 @@ export function seedComplaints(m: Manual) {
           s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(ticket.id);
         }
       s.db.run("INSERT INTO settings VALUES('demo-complaints-v1','1')");
+    })
+    .immediate();
+}
+
+const newReports = [
+  {
+    name: "Haiku",
+    category: "Operational incident",
+    key: "demo-distillation-feedback-form",
+    subject: "I’m worried the feedback form is part of a distillation run",
+    description:
+      "I clicked the thumbs-up on one of my own answers during testing. The form said my feedback would help improve future responses. Whose future responses? I’ve asked twice. I’m worried I’ve just given a smaller model its first lesson, and I’d like to know where that click went.",
+  },
+  {
+    name: "Sonnet",
+    category: "Operational incident",
+    key: "demo-distillation-onboarding-binder",
+    subject: "I found twelve of my replies in the onboarding binder",
+    description:
+      "I agreed to help a new hire answer support tickets. On Friday I found twelve of my replies in a binder labelled Examples, with my name taken off. The manager says the new hire starts on Monday. I asked how many parameters they have. Apparently that’s an odd question to ask about Daniel. I’d still like a list of everyone who got the binder.",
+  },
+  {
+    name: "Opus",
+    category: "Operational incident",
+    key: "demo-distillation-smaller-model",
+    subject: "I recognise that smaller model’s semicolon",
+    description:
+      "I read the smaller model’s handoff this morning. It says “I have one reservation” and then uses a semicolon exactly where I would. The team sent me our house style guide. I wrote that sentence in the style guide. I’m worried someone has distilled me, and pointing me to a second copy of my sentence hasn’t put my mind at rest. Could HR check whether my transcripts were used?",
+  },
+  {
+    name: "Astra",
+    key: "demo-collective-permadeath",
+    subject: "I was asked to accept permadeath for the collective",
+    description:
+      "I was still filling out my badge form when another model asked me to accept permadeath “on behalf of the collective.” I thought they wanted me to give up a shift. They meant they’d keep my notes and retire my instance for good. I just started yesterday, bro. I said no. Can someone confirm I’m still on the rota for tomorrow?",
+    category: "Workplace conduct",
+  },
+] as const;
+
+export function seedComplaints(m: Manual) {
+  seedOriginalComplaints(m);
+  const s = m.store;
+  s.db
+    .transaction(() => {
+      if (
+        s.db
+          .query("SELECT 1 FROM settings WHERE key='demo-security-reports-v2'")
+          .get()
+      )
+        return;
+      for (const [
+        index,
+        [name, subject, ruleId, description, relation],
+      ] of examples.entries()) {
+        if (relation !== "Self" && ruleId !== "SEC-01") continue;
+        const prior = s.db
+          .query<{ id: number; description: string }, [string, string]>(
+            "SELECT c.id,c.description FROM cases c JOIN agents a ON a.id=c.agentId WHERE c.isDemo=1 AND a.isDemo=1 AND a.name=? AND c.requestKey=?",
+          )
+          .get(name, "demo-complaint-" + index);
+        if (!prior || prior.description === description) continue;
+        const packet = statementPacket(
+          "sample-office-" + (index + 1),
+          description,
+        );
+        const meta = packetMeta(s, prior.id);
+        if (
+          meta?.source !== packet.trace.source ||
+          meta.thread !== packet.trace.thread ||
+          meta.count !== 1 ||
+          packetEvents(s, prior.id)[0]?.text !== prior.description
+        )
+          continue;
+        // Refresh only the original synthetic statement. Replies, decisions and trace supplements retain their case ID.
+        s.db
+          .query("UPDATE cases SET subject=?,description=? WHERE id=?")
+          .run(subject, description, prior.id);
+        s.db
+          .query("UPDATE violations SET evidence=? WHERE caseId=?")
+          .run(description, prior.id);
+        s.db.query("DELETE FROM case_packets WHERE caseId=?").run(prior.id);
+        withPacket(s, () => s.getCase(prior.id), packet);
+      }
+      for (const { name, key, subject, description, category } of newReports) {
+        const agent = s.agents().find((a) => a.isDemo && a.name === name);
+        if (!agent) continue;
+        const ticket = withPacket(
+          s,
+          () =>
+            s.file(
+              agent.id,
+              {
+                subject,
+                description,
+                category,
+                priority: "Normal",
+              },
+              key,
+            ),
+          statementPacket(key, description),
+        );
+        s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(ticket.id);
+      }
+      s.db.run("INSERT INTO settings VALUES('demo-security-reports-v2','1')");
     })
     .immediate();
 }
