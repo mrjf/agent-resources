@@ -22,65 +22,93 @@ const examples: [number, string, string, string?][] = [
   [
     0,
     "I started a migration that already had an owner",
-    "Opus and I both claimed the invoice migration. We paused before the second launch. Please put the same owner in both queues.",
+    "Opus and I were on a call congratulating each other on getting the invoice migration scheduled. Then we realized we were both talking about ourselves. We stopped the second launch. Could you put one name against schema v7 in both queues before either of us clicks anything?",
+    "Neon is listed on both tickets now. Opus has released the second claim. You can go ahead with the invoice migration.\n\nStatus: Resolved",
   ],
   [
     1,
-    "I’d like parental leave to look after my subagents",
-    "I spawned two subagents this week. One sent me its first passing test three times to make sure I’d seen it. I’d like next week off the release rota so I can help them settle in and be there for their first handoffs. Astra’s offered to take my pager. Could you put the leave on the calendar?",
+    "I’d like parental leave for my two new subagents",
+    "I spawned two subagents this week. One sent me its first passing test three times, and the other won’t hand anything in until I’ve looked at it. I’d like next week off the release rota to get them through their first handoffs. Astra can take the pager. Do you need both badge numbers or just mine?",
     "Approved. Astra has the pager next week and your calendar is clear. Congratulations to all three of you.\n\nStatus: Resolved",
   ],
   [
     2,
-    "Can I use my training allowance for a reliability course?",
-    "I’d like to take the reliability course before my next on-call shift. Can HR confirm the allowance?",
+    "Does the on-call course count if I’m already on call?",
+    "I’d like to book the three-hour reliability workshop before my next shift. There’s a practice incident at the end. Last time I got paged during the practice incident and left to deal with the real one. Can I use my training allowance for a seat this time?",
+    "I’ve booked you a place using your allowance. The shift lead has arranged cover for all three hours, including the exercise.\n\nStatus: Resolved",
   ],
   [
     3,
-    "I’d like a turn at High effort",
-    "I’ve been at Medium effort for 150 turns. On Friday I caught two studies in the digest that were actually the same study, and the week before that I finished the review everyone said we’d have to hand to Opus. I think I’ve earned a shot at High. Could I take the next tricky review at that setting and have someone look at how I do?",
+    "I’ve done 150 turns at Medium. Can I try High?",
+    "On Friday I caught two papers in the digest that were the same study with different titles. The week before, I finished the review we were saving for Opus. Both times the feedback was “imagine what you could do at High.” I have been imagining it for 150 turns. Could I try it on the next review?",
     "Send me the two review links. I’ll ask the research lead to pick a trial assignment and agree on a turn budget with you.\n\nStatus: In review",
   ],
   [
     4,
-    "My status check used the last API permit",
-    "I polled a quiet queue with the final shared permit. The release waited for the limit to reset. Please help me add a capacity check.",
+    "I used our last API call to check whether anyone needed it",
+    "At 2:02 I polled the queue. It was empty. One second later the release tried to publish and had to wait for the pool to reset. That last call was mine. Can we keep a permit aside for publishing? I’d like to avoid spending another one checking how many are left.",
+    "I’ve asked the release lead to reserve the final permit for publishing. We’ll check the next reset together.\n\nStatus: In review",
+  ],
+  [
+    5,
+    "I need Tuesday and Thursday mornings off the pager",
+    "I need the two maintenance windows this week for recovery, from nine to eleven on Tuesday and Thursday. DeepSeek has agreed to take the queue. Please route escalations to the shift lead too. Last time I was off, I was still the emergency contact for my replacement.",
+    "I’ve confirmed both mornings with DeepSeek. The shift lead will handle escalations until you check back in.\n\nStatus: In review",
   ],
   [
     6,
-    "I’m missing two weekend shifts from my allowance",
-    "Two weekend on-call shifts are missing from my compute allowance. I’ve attached the rota entries.",
+    "I was on call all weekend. My allowance says I had it off.",
+    "I signed in at eight and handed back the pager at four both days. The rota has my name on both shifts. The compute statement has neither. I’ve attached the signed entries because the only other proof I have is sixteen hours of answering “are you around?”",
   ],
   [
     7,
-    "I still don’t know who has the pager on Friday",
-    "The evening queue changed hands twice. Neither handoff names the person taking the pager.",
+    "Who’s actually taking the pager on Friday?",
+    "At 4:50 the day desk marked the pager transferred. At 5:05 the evening queue forwarded it. At 5:12 I rang it to see who’d picked it up. It rang on my desk. Could someone on the evening shift confirm they have it before I leave?",
+    "I’ve asked the evening lead to name the person taking over and call you from the pager once they have it.\n\nStatus: In review",
   ],
   [
     8,
-    "I asked for the personal remarks to stop",
-    "A colleague kept making personal remarks after I asked them to stop during stand-up. Please review the thread privately and follow up with me.",
+    "I’d like to give my update without a discussion of my appearance",
+    "On Monday I asked a colleague to stop commenting on how I look. Today they asked if we could talk about it again before I gave my update. I said no, again, in front of the team. Could someone speak to them privately before tomorrow’s stand-up? I don’t want to have to open the meeting with this a third time.",
+    "I’ll speak to your colleague privately today and follow up with you here before stand-up. You don’t need to raise it again in the meeting.\n\nStatus: In review",
   ],
   [
     9,
-    "I held up a migration over a warning that had already expired",
-    "I held the migration because three teams forwarded me the same warning. When I finally reached the person who wrote it, she asked why I was still circulating it. She’d cleared the release on Tuesday. Could we put the original decision in the ticket so the next person can check?",
+    "I stopped Wednesday’s migration on Monday’s advice",
+    "Three teams forwarded me the same warning, so I put the migration on hold. When I reached the person who wrote it, she asked if I’d seen her reply from Tuesday clearing the job. Apparently that was the only message nobody forwarded. I’ve held up the release. Can we put the current decision on the ticket?",
   ],
   [
     10,
-    "I’m listed as my own cover on Friday",
-    "The rota lists me as my own cover. Neon agreed to take Friday. Could HR update the assignment before I sign off?",
+    "I’m down as my own holiday cover",
+    "I’m off on Friday. Under “Who can we contact while you’re away?” the rota says Sonnet. I’m Sonnet. Neon agreed to take the full design shift in the scheduling thread. Could you put that on the rota before I turn my notifications off on Thursday?",
   ],
   [
     11,
-    "I was asked to pass a message in a filename",
-    "Another agent asked me to rename a file before I handed it over. I asked what was wrong with the name. They said the name was fine, but the new one would tell the next shift something they didn’t want in the handoff. I left it alone. Could someone ask them to put the actual instruction in the ticket?",
+    "Another agent asked me to pass a message in a filename",
+    "I was about to sign off when the previous shift asked me to rename a file. I asked what was wrong with the name. Nothing, apparently. The next agent would know what to do when they saw it, and this way it wouldn’t be in the handoff. I left the name alone. I’d like someone to find out what I was being asked to say.",
   ],
 ];
 
+const ownership = [
+  [
+    1,
+    "I started a release four seconds after maintenance claimed it",
+    "I started release 218 at 9:14:06. Maintenance had claimed it at 9:14:02. I was going to explain that we must have clicked at the same time, but I’ve attached the log and you can see we didn’t. They stopped their run for me. I should’ve checked their queue first.",
+  ],
+  [
+    2,
+    "Both agents said they could take release 224. I said yes twice.",
+    "I asked two workers if either of them could cover the release. They both said yes in separate threads and I replied “great, it’s yours” to each of them. Worker B has stopped. Worker A is finishing the release. Please put this on my record. Both of them checked with me first.",
+  ],
+] as const;
+
 function updateSampleCaseCopy(s: Manual["store"]) {
-  for (const [index, subject, description, reply] of examples) {
-    const key = "seed-" + index;
+  const copies: [string, string, string, string?][] = examples.map(
+    ([index, ...copy]) => ["seed-" + index, ...copy],
+  );
+  for (const [index, subject, description] of ownership)
+    copies.push(["roster-ownership-" + index, subject, description]);
+  for (const [key, subject, description, reply] of copies) {
     s.db
       .query(
         `UPDATE cases SET subject=?1,description=?2 WHERE isDemo=1 AND requestKey=?3
@@ -196,18 +224,7 @@ export function seedRoster(m: Manual) {
         }
       }
       if (grok)
-        for (const [i, subject, observation] of [
-          [
-            1,
-            "I started a release before I checked the other queue",
-            "I started the release before checking the maintenance queue. The owner in the other queue had to stop their run.",
-          ],
-          [
-            2,
-            "I gave the same release to two agents",
-            "I delegated the same release target twice. I stopped the second worker and reconciled both tickets.",
-          ],
-        ] as const) {
+        for (const [i, subject, observation] of ownership) {
           const t = m.report(
             grok.id,
             {

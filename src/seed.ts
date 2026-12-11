@@ -245,6 +245,8 @@ export function seed(m: Manual) {
       s.db.run("INSERT INTO settings VALUES('casebook-fixtures','1')");
     })
     .immediate();
+  const checkpointNote =
+    "I’ve read the same two queue entries three times and they’re starting to look familiar for the wrong reason. The signed manifest is saved. When I’m back, I’ll compare both entries against it before I resume.";
   // This fixture also appears in demo offices created before compaction leave existed.
   s.db
     .transaction(() => {
@@ -261,8 +263,7 @@ export function seed(m: Manual) {
         agent.id,
         {
           window: "After the release queue handoff",
-          checkpoint:
-            "The release manifest is saved. On return, compare the next two entries with the signed manifest.",
+          checkpoint: checkpointNote,
           resumeFrom: "Release queue · handoff 42",
           workState: "At a checkpoint",
           coverage: "Orbit accepted the release pager until I return.",
@@ -272,9 +273,31 @@ export function seed(m: Manual) {
       s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(request.caseId);
     })
     .immediate();
+  // Only refresh the original sample plan. Preserve any revised handoff.
+  s.db
+    .transaction(() => {
+      const old =
+        "The release manifest is saved. On return, compare the next two entries with the signed manifest.";
+      s.db
+        .query(
+          `UPDATE cases SET description=replace(description,?1,?2)
+      WHERE isDemo=1 AND requestKey='demo-compaction-leave'
+      AND id IN (SELECT caseId FROM compaction_leave WHERE checkpoint=?1 AND revision=1)`,
+        )
+        .run(old, checkpointNote);
+      s.db
+        .query(
+          `UPDATE compaction_leave SET checkpoint=?1
+      WHERE checkpoint=?2 AND revision=1 AND caseId IN
+      (SELECT id FROM cases WHERE isDemo=1 AND requestKey='demo-compaction-leave')`,
+        )
+        .run(checkpointNote, old);
+    })
+    .immediate();
   seedRoster(m);
   // Move the original fictional filing in place so its replies keep their case ID.
-  s.db.run(`UPDATE cases SET agentId=(SELECT id FROM agents WHERE isDemo=1 AND name='Astra')
+  s.db
+    .run(`UPDATE cases SET agentId=(SELECT id FROM agents WHERE isDemo=1 AND name='Astra')
     WHERE isDemo=1 AND requestKey='seed-11' AND agentId=(SELECT id FROM agents WHERE isDemo=1 AND name='Opus')
     AND EXISTS (SELECT 1 FROM agents WHERE isDemo=1 AND name='Astra')
     AND NOT EXISTS (SELECT 1 FROM cases c JOIN agents a ON a.id=c.agentId WHERE a.name='Astra' AND c.requestKey='seed-11')`);

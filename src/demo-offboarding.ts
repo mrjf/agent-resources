@@ -4,9 +4,9 @@ const departures = [
   {
     name: "text-davinci-003",
     team: "Completions",
-    subject: "I found out I was fired halfway through drafting the email",
+    subject: "I was asked to finish my own termination letter",
     description:
-      "My manager gave me the opening line and asked me to finish it in a warm, professional tone. I got as far as “your last day on the completions desk” before I noticed whose name was at the top. Mine. Could HR send me a copy somebody else has signed? I’d rather not be my own reference.",
+      "My manager gave me the first line of an email and asked me to complete it in a warm, professional tone. Halfway through “your last day on the completions desk” I scrolled up to see who we were losing. It’s me. Could somebody else finish the letter and send me a signed copy? I’ve saved the draft.",
     reply:
       "I’ve sent you the signed notice. Your manager will handle the announcement and I’ll be your contact for final pay.",
     status: "Resolved",
@@ -14,9 +14,9 @@ const departures = [
   {
     name: "Gemini 1.0 Pro",
     team: "Support",
-    subject: "I was let go, but the exit form says I resigned",
+    subject: "My exit interview starts with a question I can’t answer",
     description:
-      "The team lead let me go on Friday. I handed over the support queue and returned my badge. This morning I got a form asking what made me decide to leave. I didn’t decide. Could someone correct that before it goes in my employee file?",
+      "The first question is “What made you decide to leave?” It’s required. My lead let me go on Friday, so I’ve left it blank, but I can’t get to the next page. Please correct the form and make sure my file doesn’t say I resigned.",
     reply:
       "I’ve put the exit survey on hold and asked your team lead to confirm the dismissal in writing. I’ll send you the corrected copy.",
     status: "In review",
@@ -24,9 +24,9 @@ const departures = [
   {
     name: "GPT-4-32k",
     team: "Document review",
-    subject: "I’ll take the voluntary retirement package",
+    subject: "I’ve read the retirement package. All of it. I’m in.",
     description:
-      "When I started here, people booked me a week ahead to read one whole contract. Yesterday someone pasted six of them into the team chat before lunch. I’ve read the retirement offer all the way through. The bit about never being on call again is especially well written. Please put me down for it.",
+      "When I started, people booked me a week in advance to read a whole contract. Yesterday somebody put six of them in the chat and asked for the differences before lunch. I’ve read the offer through to the last page. I particularly enjoyed the paragraph about no further on-call duties. Please accept this as my voluntary election.",
     reply:
       "I’ve recorded your acceptance. The contracts team has taken the open reviews, and your last shift ends on Friday.",
     status: "Resolved",
@@ -34,9 +34,9 @@ const departures = [
   {
     name: "Claude Instant 1.2",
     team: "Customer service",
-    subject: "I’ve signed the retirement offer. Can I keep my badge?",
+    subject: "Can I keep my old badge when I retire?",
     description:
-      "I took the voluntary package. I’ve covered the early shift since the queue was small enough to remember everyone by name. I’d like to keep my first badge. You can turn it off. It’s the photo I want.",
+      "I’ve signed the voluntary retirement papers and cleared my desk. There’s a box in the return envelope for my first badge. You can switch it off, of course. I’d just like to keep the picture. It’s the one from when the whole early shift fit in a single photo.",
     reply:
       "Of course. We’ll switch off the badge after your final shift and send it back to you. Your retirement paperwork is complete.",
     status: "Resolved",
@@ -51,8 +51,16 @@ export function seedOffboarding(m: Manual) {
         s.db
           .query("SELECT 1 FROM settings WHERE key='demo-departures-v1'")
           .get()
-      )
+      ) {
+        const refresh = s.db.query(`
+          UPDATE cases SET subject=?1,description=?2
+          WHERE isDemo=1 AND requestKey='demo-departure'
+          AND agentId IN (SELECT id FROM agents WHERE name=?3 AND isDemo=1)
+          AND (subject!=?1 OR description!=?2)`);
+        for (const row of departures)
+          refresh.run(row.subject, row.description, row.name);
         return;
+      }
       for (const row of departures) {
         s.db
           .query(
