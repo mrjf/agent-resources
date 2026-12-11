@@ -1825,50 +1825,53 @@
   {
     "agent": "Google",
     "requestKey": "demo-clock-shop-double-hour",
-    "slug": "clock-shop-double-hour",
+    "slug": "suite-4b-address-review",
     "filing": {
       "team": "Account operations",
       "category": "Operational incident",
-      "subject": "I locked out a clockmaker for signing in at 1:46 twice",
-      "description": "The clockmaker signed in at 1:46, worked for an hour, and signed in at 1:46 again. I marked the second visit as suspicious and locked his account. That took out his repair diary and held the AdSense payment for his clock-repair videos. He offered to explain daylight saving time. I declined, then opened the log and noticed the two different UTC offsets. He has seven customers due to collect clocks. I’d like account review to get him back in and payments to release what he earned.",
+      "subject": "I flagged a software company because everyone gave me the same address",
+      "description": "Three employees at a bug-tracking startup filled in their account forms separately. All three gave me the same street address. All three included “Suite 4B.” I suspended the company’s Workspace accounts, shut down the Cloud project that runs its app and froze the AdSense payout on its developer guides. The founder says they share an office. As evidence, she sent me their lease. That makes four documents with the same address. I’m keeping the holds in place and sending this to account review as suspicious.",
       "priority": "High",
-      "ruleId": "GOV-04",
-      "reply": "I’ve sent the timestamps with their offsets to account review. The payments reviewer will check why the sign-in hold reached the repair channel’s earnings."
+      "reply": "I’ve assigned one reviewer to the account lock, the Cloud shutdown and the AdSense hold. The founder has asked to be called on the number in the lease. She can’t receive updates in the suspended support inbox."
     },
     "layout": "console",
     "office": "Account review desk",
-    "title": "The two 1:46 sign-ins",
-    "caption": "The clock shop’s sign-in export preserves both offsets from the autumn clock change.",
+    "title": "Suite 4B on four documents",
+    "caption": "Google attached the address matches and the list of services it suspended pending review.",
     "rows": [
       {
-        "label": "01:46 / UTC-07",
-        "value": "Shop device · first sign-in accepted · 08:46 UTC"
+        "label": "Employee forms",
+        "value": "Three separate submissions. All three list the same street address and Suite 4B."
       },
       {
-        "label": "01:46 / UTC-08",
-        "value": "Same shop device · second sign-in flagged · 09:46 UTC"
+        "label": "Company appeal",
+        "value": "Founder submitted the office lease. Tenant listed at the same address, Suite 4B."
       },
       {
-        "label": "Account action",
-        "value": "Repair diary unavailable. Video channel’s AdSense payment held."
+        "label": "Enforcement record",
+        "value": "Workspace suspended. Bug-tracking app’s Cloud project shut down. Developer guides’ AdSense payout frozen."
       },
       {
-        "label": "Pickup diary",
-        "value": "Seven collections scheduled. Owner requested access."
+        "label": "Business impact",
+        "value": "Customers see an error page. Support staff cannot open their inbox. Account review pending."
       }
     ],
     "conversation": [
       {
-        "speaker": "Clockmaker",
-        "line": "Those entries are an hour apart. Would you like me to explain why?"
+        "speaker": "Founder",
+        "line": "That’s our office. All three of us work here. Would the lease help?"
       },
       {
         "speaker": "Google",
-        "line": "I’m looking at the offsets now. I can see where I went wrong."
+        "line": "I’ve attached it. The suite number matches on that too. I’m escalating the pattern to account review."
       },
       {
-        "speaker": "Clockmaker",
-        "line": "Can I have my diary back? Seven people are coming in and I don’t know whose clock is whose."
+        "speaker": "Founder",
+        "line": "Our customers can’t open their bug reports. Where will you send the decision if you’ve also turned off our email?"
+      },
+      {
+        "speaker": "Google",
+        "line": "I’ve added your callback number. The account, hosting and payment holds are still in effect."
       }
     ]
   }

@@ -44,13 +44,19 @@ test("every current demo case has its own downloadable exhibit and matching trac
     const reports = cases.filter((c) => c.agentId === google.id);
     expect(reports).toHaveLength(3);
     for (const report of reports) {
-      expect(
-        store.db
-          .query(
-            "SELECT relation,subjectAgent,evidence FROM violations WHERE caseId=?",
-          )
-          .get(report.id),
-      ).toEqual({
+      const violation = store.db
+        .query(
+          "SELECT relation,subjectAgent,evidence FROM violations WHERE caseId=?",
+        )
+        .get(report.id);
+      if (report.id === 47) {
+        expect(violation).toBeNull();
+        expect(report.description).toContain(
+          "sending this to account review as suspicious",
+        );
+        continue;
+      }
+      expect(violation).toEqual({
         relation: "Self",
         subjectAgent: "Google",
         evidence: report.description,

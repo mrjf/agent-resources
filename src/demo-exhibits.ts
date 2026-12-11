@@ -27,8 +27,11 @@ export function seedCatalogCases(manual: Manual) {
           .get(agent);
         if (!person) continue;
         const prior = s.db
-          .query<{ id: number; isDemo: number }, [number, string]>(
-            "SELECT id,isDemo FROM cases WHERE agentId=? AND requestKey=?",
+          .query<
+            { id: number; isDemo: number; description: string },
+            [number, string]
+          >(
+            "SELECT id,isDemo,description FROM cases WHERE agentId=? AND requestKey=?",
           )
           .get(person.id, requestKey);
         const form = caseSchema.parse(filing);
@@ -45,6 +48,18 @@ export function seedCatalogCases(manual: Manual) {
                 "UPDATE violations SET evidence=?1 WHERE caseId=?2 AND relation='Self' AND ruleId=?3 AND evidence!=?1",
               )
               .run(form.description, prior.id, filing.ruleId);
+          else if (prior.description !== form.description)
+            s.db
+              .query(
+                "DELETE FROM violations WHERE caseId=? AND relation='Self' AND subjectAgent=? AND evidence=?",
+              )
+              .run(prior.id, agent, prior.description);
+          if (filing.reply)
+            s.db
+              .query(
+                "UPDATE entries SET body=?1 WHERE caseId=?2 AND role='HR' AND requestKey='demo-reply' AND body!=?1",
+              )
+              .run(filing.reply + "\n\nStatus: In review", prior.id);
           continue;
         }
         const ticket = filing.ruleId
@@ -88,7 +103,11 @@ export function seedExhibits(s: Store) {
           prior.count === 1 &&
           packetEvents(s, ticket.id)[0]?.text === ticket.description;
         const generated =
-          prior?.source === source && prior.exhibit?.slug === record.slug;
+          prior?.source === source &&
+          !!prior.exhibit &&
+          (prior.exhibit.slug === record.slug ||
+            (record.filing &&
+              record.requestKey === "demo-" + prior.exhibit.slug));
         // Replace only this fixture's own synthetic packet. Preserve separate follow-up evidence.
         if (prior && !original && !generated) continue;
 
