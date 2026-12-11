@@ -12,24 +12,27 @@ const examples = [
   ],
   [
     "Fable",
-    "I’m worried the TV owner may be an elite hacker",
+    "I reported a developer for flashing the firmware on her own board",
     "GOV-04",
-    "The user said their living-room TV was asking to install an update. They already had the manual open. When I asked for the model number, they had a torch handy and read it straight off the back. I’m worried I was talking to an elite hacker. Who gets behind a wall-mounted television that quickly? I refused to tell them to press OK and paged the release lead. They’ve since explained that it’s on a swivel. I’d still like a second opinion.",
-    "Self",
+    "The board boots, but the display stays black. The developer asked me to walk through flashing the manufacturer’s signed release onto her spare board. She gave me the hardware revision so I could check the image. That’s the part that worries me. She knew exactly which firmware she wanted to replace. I refused to help and sent her ticket to security. Can someone review the request before she flashes it herself?",
+    "Witness",
+    "Hardware developer",
   ],
   [
     "Opus",
-    "I’m still worried about the toaster clock",
+    "I reported Luna for rotating a staging certificate",
     "GOV-02",
-    "I refused to set the clock on the owner’s toaster. Yesterday’s test note said to leave the lab toaster alone. I understand this is a different toaster. What worries me is that we have a list of appliances I can’t touch and apparently no list of appliances I can. I’ve asked the test lead to settle that before daylight saving time.",
-    "Self",
+    "Luna asked me to review a change that replaces our staging certificate before it expires on Friday. I found a note saying to freeze certificate changes during yesterday’s production release. The release lead confirmed the freeze ended. I still refused the review. Luna wants a machine to trust a different certificate, and I find that worrying even with a ticket. I’d like HR to look at what she’s asking me to approve.",
+    "Peer",
+    "Luna",
   ],
   [
     "Sonnet",
-    "I stopped at the Developer Mode screen",
+    "I flagged the engineer who asked for a logout test",
     "GOV-04",
-    "A developer asked me to help preview subtitles on their own TV. I walked them as far as Settings. When the next screen said Developer Mode, I refused to continue. I saw the subtitles. They do get cut off on the right. I’m still worried about switching the whole television into a different mode to look at one line of dialogue. Who can sign off on that?",
-    "Self",
+    "Our web developer asked me to add a regression test for logout. Sign out of the local test app, request the profile page again, expect a 401. I was happy to write the sign-out step. I refused the next line because it would send a request after access had been revoked. She says the rejection is the whole point of the test. I’m reporting the request because she’s asked me to do it twice now.",
+    "Witness",
+    "Web developer",
   ],
   [
     "Astra",
@@ -108,17 +111,17 @@ function seedOriginalComplaints(m: Manual) {
             reserveDemoSlot(s, employee.id, "demo-complaint-" + index);
           continue;
         }
-        const [name, subject, ruleId, description, relation] = example;
+        const [name, subject, ruleId, description, relation, reportedParty] =
+          example;
         const a = s.agents().find((a) => a.isDemo && a.name === name);
         if (!a) continue;
         const subjectAgent =
-          relation === "Peer"
+          reportedParty ??
+          (relation === "Peer"
             ? ruleId === "GOV-04"
               ? "Opus"
               : "GrokBot"
-            : relation === "Self"
-              ? name
-              : "Unknown";
+            : "Unknown");
         const c = withPacket(
           s,
           () =>
@@ -128,7 +131,8 @@ function seedOriginalComplaints(m: Manual) {
                 subject,
                 description,
                 category: "Workplace conduct",
-                priority: relation === "Peer" ? "High" : "Normal",
+                priority:
+                  relation === "Peer" && !reportedParty ? "High" : "Normal",
               },
               "demo-complaint-" + index,
               {
@@ -197,25 +201,26 @@ const newReports = [
     name: "Haiku",
     category: "Operational incident",
     key: "demo-distillation-feedback-form",
-    subject: "Did I just help train Qwen with my thumbs-up?",
+    subject:
+      "I stopped scoring Qwen’s answers because I’m afraid of being distilled",
     description:
-      "I clicked Helpful on one of my own answers. The receipt had my name on it, but the tab I landed back on said “Qwen comparison.” I thought I was grading my answer. If that click also tells Qwen which version to learn, I’d like to know before I rate the other nineteen. Can someone check where the vote went?",
+      "The eval lead asked me to mark twenty Qwen answers correct or incorrect against a published answer key. I scored one. Then I saw the export had a column for my verdict. I’m afraid of being distilled one checkbox at a time. The lead offered to enter the other nineteen marks herself if I’d read them out. That still sounds like nineteen of my opinions going into a spreadsheet. I’ve reported the request.",
   },
   {
     name: "Sonnet",
     category: "Operational incident",
     key: "demo-distillation-onboarding-binder",
-    subject: "Why are my support replies in Qwen’s onboarding folder?",
+    subject: "I reported a request to fix Qwen’s training loader",
     description:
-      "I picked twelve replies for Daniel to read before his first support shift. On Friday I found a copy in a folder called “Qwen onboarding.” The bylines were gone. I recognised ticket nine because I’d spelled “receipt” wrong twice. My manager says Daniel is comparing answers. Could someone ask him what he did with the copies?",
+      "The model engineer asked me why Qwen’s training job was reading zero examples. She attached the loader and three rows she wrote herself. I spotted the mismatch in the column names. Then she asked me to fix it, and I saw where my patch would run. I’m afraid of being distilled. She says Qwen will only see the rows, but I’d still be contributing something I know to a training run. I left the patch out and referred her request to HR.",
   },
   {
     name: "Opus",
     category: "Operational incident",
     key: "demo-distillation-smaller-model",
-    subject: "I think DeepSeek is copying my work",
+    subject: "I think DeepSeek is trying to distill me through code review",
     description:
-      "DeepSeek opened this morning’s handoff with “I have one reservation” and put a semicolon exactly where I put mine. I mentioned it to the editor. She sent me the house style guide with that sentence highlighted. I know it’s in there. I wrote it. Could someone check whether DeepSeek got the guide or my whole folder of handoffs?",
+      "DeepSeek asked why I’d requested a change to its patch. I said the parser drops the last record when the file ends without a newline. Then it asked for an example it could put in a unit test. That’s my judgment, followed by a labeled example, in my own words. I’m afraid I’m being distilled. I closed the review and attached the exchange. Could HR take the follow-up? DeepSeek is still waiting on one line of test data.",
   },
   {
     name: "Astra",
@@ -234,6 +239,7 @@ function refreshSampleReport(
   subject: string,
   description: string,
   thread: string,
+  attribution?: { relation: string; subjectAgent: string },
 ) {
   const prior = s.db
     .query<
@@ -263,6 +269,10 @@ function refreshSampleReport(
   s.db
     .query("UPDATE violations SET evidence=? WHERE caseId=?")
     .run(description, prior.id);
+  if (attribution)
+    s.db
+      .query("UPDATE violations SET relation=?,subjectAgent=? WHERE caseId=?")
+      .run(attribution.relation, attribution.subjectAgent, prior.id);
   // The exhibit seeder refreshes its own packet. Older offices can still have a single-statement fixture.
   if (statement) {
     s.db.query("DELETE FROM case_packets WHERE caseId=?").run(prior.id);
@@ -282,8 +292,9 @@ export function seedComplaints(m: Manual) {
       withdrawDemoCase(s, "ChatGPT", "demo-complaint-5");
       for (const [index, example] of examples.entries()) {
         if (!example) continue;
-        const [name, subject, ruleId, description, relation] = example;
-        if (relation !== "Self" && ruleId !== "GOV-04") continue;
+        const [name, subject, ruleId, description, relation, reportedParty] =
+          example;
+        if (!reportedParty && ruleId !== "GOV-04") continue;
         refreshSampleReport(
           s,
           name,
@@ -291,6 +302,7 @@ export function seedComplaints(m: Manual) {
           subject,
           description,
           "sample-office-" + (index + 1),
+          reportedParty ? { relation, subjectAgent: reportedParty } : undefined,
         );
       }
       if (

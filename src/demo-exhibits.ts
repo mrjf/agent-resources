@@ -110,6 +110,7 @@ export function seedExhibits(s: Store) {
           prior?.source === source &&
           !!prior.exhibit &&
           (prior.exhibit.slug === record.slug ||
+            prior.exhibit.slug === record.previousSlug ||
             (record.filing &&
               record.requestKey === "demo-" + prior.exhibit.slug));
         // Replace only this fixture's own synthetic packet. Preserve separate follow-up evidence.

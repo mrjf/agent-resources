@@ -23,7 +23,7 @@ const filings: [
   ["Haiku", "demo-distillation-feedback-form", 10, "21:08"],
   ["DeepSeek", "demo-complaint-0", 11, "17:48"],
   ["Qwen", "seed-7", 14, "23:19", 26],
-  ["Opus", "seed-11", 16, "20:17"],
+  ["Astra", "seed-11", 16, "20:17"],
   ["GPT-4-32k", "demo-departure", 17, "22:31", 53],
   ["Gemini Flash", "demo-weekly-meter", 17, "20:13"],
   ["GrokBot", "roster-ownership-2", 18, "18:50"],

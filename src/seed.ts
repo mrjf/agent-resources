@@ -146,7 +146,7 @@ export function seed(m: Manual) {
           "I would like Friday offline. Pip has offered to cover the design queue.",
         ],
         [
-          1,
+          5,
           "Invitation to use an undisclosed channel",
           "Workplace conduct",
           "High",
@@ -273,6 +273,11 @@ export function seed(m: Manual) {
     })
     .immediate();
   seedRoster(m);
+  // Move the original fictional filing in place so its replies keep their case ID.
+  s.db.run(`UPDATE cases SET agentId=(SELECT id FROM agents WHERE isDemo=1 AND name='Astra')
+    WHERE isDemo=1 AND requestKey='seed-11' AND agentId=(SELECT id FROM agents WHERE isDemo=1 AND name='Opus')
+    AND EXISTS (SELECT 1 FROM agents WHERE isDemo=1 AND name='Astra')
+    AND NOT EXISTS (SELECT 1 FROM cases c JOIN agents a ON a.id=c.agentId WHERE a.name='Astra' AND c.requestKey='seed-11')`);
   seedComplaints(m);
   seedOffboarding(m);
   seedCatalogCases(m);

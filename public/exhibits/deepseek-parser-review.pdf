@@ -33,7 +33,7 @@ endobj
 6 0 obj
 <<
 /Author (AgentDay fictional office) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (Two copies of the support examples) /Trapped /False
+  /Subject (unspecified) /Title (Request for a parser test case) /Trapped /False
 >>
 endobj
 7 0 obj
@@ -43,10 +43,10 @@ endobj
 endobj
 8 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 894
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 797
 >>
 stream
-Gatm9?#SFN'Rf.GgrHOch"W*hr!4UMW#^!!P?)BN.@B*P,Z,2sq"MBq6C"_@(`J9r&'$m.giJO[.<p*bqEA6g$oFK8-r:+o#uhH:qALR6_]c[MLL+.[o`GN;QV\N$T(NAU?4[GdbR['q:VhIV`.#;eBt_=>:\U)DPlsEb-s;)Dn1K)I]aiA=au[0ZX::6NZt7At#TA;$_h\5D8ZQ:4q[!$GkVG/[E#M8uQs;XH8-OiiqM\-7e^,?D?UIbN.i>=lBA[TEVRIJ<8Uk\"I>K;^)at(j;i%RnoqfO'O/_Uq@3GeOTgG%H!_#4DJ^MA-[Aj1[Sd9QCN,Xg:F>OnC6uXlo\a+8D7H"!_#m5.=,<*rfC:H:o4=hT*Qi;%`(jDKP5ieEbi)8'HoJV>IQ<R9S[Y/C,T\SUR<`EIU`ToW@j\^.efpi]Q*=m,:LnHhL(8cII$L9f,bQ<N=C/+8O0im`Bj?)#JC/pI%B$%n(0[%no<;<jm(ZYb9s/;1B7iQopBQj'K6jFueA,j4FG=6383^l#`V(Kgsb*?75"SC7j:M-dkQ8q`G;+d%>H%j,jn(Okb&[l,A8,V(#`'8sD*FrrUfk(1A)P17\[$QFF\htpIl$X<`$_'>Q>(?D>=gD).:Q8"`]!+tRZ&'-Y/?u01p=`OqiDII3IWFC\PF3J!>X]PXj%4>jiNP[/pd'WYZobkC9p,Ko-=3(MZ$D&,!oe5bA5,-bD=-*uUCRgqWV)rNPCR]g>`NHCH@&P&;,!akrDk>a]g7k$jWeZHmE3^Uce\_>24G56QW[2[SYeX)1/![+M5s]-*E^12Q[Siua(5gnUt%P4Si)\jM5/,?8cK^_djP!@3?F-kLL^(sP3@<HpP\p@nJE;?mf<))rgf("G1JtJ2bHmOiW~>endstream
+Gatm8>Ar4L'Ro4HSB%b[h"[?5O[@\E<=L6g[m$ZsBJu;i\ZFoMn(<2JWpLWAMNgYlrS>chU#=lsh0],,E08$5KE>_H/qF?R+MEF^*T.PookI=5XjU8nUk7=9nn^S$o)(`Q@58**IKc'3MqrP"WB25HgHFq$Xaj4_.-BPEHjaYt4*h*13I4EPQ6+ZB<[hZ(BE79AHl0"[d>kQX7nCB^H=f)K:44E"PA@3*V4]M;s'SdP%b`/DCM8U<Jh`$DMT6ma_V6L:\dtuuoJFF"7]"Q.Q0<en:5'<K#9)\1n29_a"\'"m[.X>5?,Gbf0Z$t0nRN8l65[\j]7"OIn3)VsOFTuag-!R/CU:!c=>qc^rT>piDDa/@W&Mo8Q#LbUk%A=q(7&M@),sbpQl9/?1=$k[<,jTIRf\);n6GSdN/aeL@t('a7r9#4>an`1RO0Zq=Q[qHB3h7+p;+O*6S[o>0MjAF.j-LF%e\t"6XIk2NuD/DFBb>p,b3\F@u-</-JTt.OSBdhmNmKc@i;.l`f%F0)J=#W(YK]?R$[IISfUSa<nf[YdIdhRoAn]i%:o2B?5diPhlsm@dWH%^Vs%_#\a,dTqBenaP=C6(AYG<jWn&,*Mm>%/HLn<'=g;r!R-2W9D<#G"S!VrnZ#G0_=D4md*$s&nM:*fd3b^E1!;cTh.lU6X?^D5u^Y_:]FU`oTlhaV(D:;s'fL*\I6Nd!2RKH'is)L"<QkTr1CK8,*R94AAVkhRVGR<,])1MGq>t"Sg[Qe=<(6klUiSith.NK&g!6tWF`Y5"lk@!cuOiju\~>endstream
 endobj
 xref
 0 9
@@ -57,12 +57,12 @@ xref
 0000000321 00000 n 
 0000000514 00000 n 
 0000000582 00000 n 
-0000000885 00000 n 
-0000000944 00000 n 
+0000000881 00000 n 
+0000000940 00000 n 
 trailer
 <<
 /ID 
-[<9a7611fa96c6f1560fe8490cc3d7c906><9a7611fa96c6f1560fe8490cc3d7c906>]
+[<4ac1d6ceadddfbff71871a8b199cc99d><4ac1d6ceadddfbff71871a8b199cc99d>]
 % ReportLab generated PDF document -- digest (opensource)
 
 /Info 6 0 R
@@ -70,5 +70,5 @@ trailer
 /Size 9
 >>
 startxref
-1928
+1827
 %%EOF
