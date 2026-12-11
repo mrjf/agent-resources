@@ -1,7 +1,7 @@
 import { ReviewCycles } from "./review-cycles";
 import { Performance } from "./performance";
 import { publicDemo, sitePath } from "./site";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { createRoot } from "react-dom/client";
 import {
   LayoutDashboard,
@@ -104,6 +104,42 @@ function OfficeBanner({
     </section>
   );
 }
+const caseBatchSize = 12;
+
+function RecentCaseRows({ d, open }: { d: Data; open: (id: number) => void }) {
+  const [limit, setLimit] = useState(caseBatchSize);
+  const more = useRef<HTMLButtonElement>(null);
+  const hasMore = limit < d.cases.length;
+
+  useEffect(() => {
+    if (!hasMore || !more.current || !window.IntersectionObserver) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) setLimit(limit + caseBatchSize);
+      },
+      { rootMargin: "0px 0px 240px" },
+    );
+    observer.observe(more.current);
+    return () => observer.disconnect();
+  }, [hasMore, limit]);
+
+  return (
+    <>
+      <CaseRows d={d} rows={d.cases.slice(0, limit)} open={open} />
+      {hasMore && (
+        <button
+          ref={more}
+          className="more-cases text-btn"
+          onClick={() => setLimit(limit + caseBatchSize)}
+        >
+          Show more cases
+        </button>
+      )}
+    </>
+  );
+}
+
 function Dashboard() {
   const [page, setPage] = useState<string>(getPage),
     [d, setD] = useState<Data | null>(null),
@@ -423,11 +459,7 @@ function Dashboard() {
                           View inbox <ArrowRight size={15} />
                         </button>
                       </div>
-                      <CaseRows
-                        d={d}
-                        rows={cases.slice(0, 6)}
-                        open={setDetail}
-                      />
+                      <RecentCaseRows d={d} open={setDetail} />
                     </section>
                     <section className="panel action-desk">
                       <div className="panel-head">

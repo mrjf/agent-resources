@@ -321,6 +321,12 @@ code,
 .recent-panel .case-table {
   white-space: normal;
 }
+.recent-panel .more-cases {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+}
 .action-desk > button {
   width: 100%;
   border-top: 1px solid var(--line);
