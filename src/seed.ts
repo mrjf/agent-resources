@@ -1,3 +1,4 @@
+import { seedReviewCycles } from "./demo-review-cycles";
 import { seedDemoTimeline } from "./demo-timeline";
 import { seedCatalogCases, seedExhibits } from "./demo-exhibits";
 import { seedOffboarding } from "./demo-offboarding";
@@ -277,4 +278,5 @@ export function seed(m: Manual) {
   seedCatalogCases(m);
   seedDemoTimeline(m);
   seedExhibits(s);
+  seedReviewCycles(m);
 }

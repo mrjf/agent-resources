@@ -1,4 +1,20 @@
 import {
+  cycleFields,
+  peerFields,
+  feedbackFields,
+  selfReviewFields,
+} from "./review-cycle-model";
+import {
+  reviewCycles,
+  myReviewCycles,
+  openReviewCycle,
+  fileCycleSelfReview,
+  fileCyclePeerReview,
+  shareCycleFeedback,
+  receiveCycleFeedback,
+  finishReviewCycle,
+} from "./review-cycles";
+import {
   findings,
   improvementPlans,
   openImprovement,
@@ -214,6 +230,7 @@ export async function serveMcp(
       role: head ? "Head of HR" : "Employee",
       notices: m.notices(agent.id),
       compactionLeave: leaveQueue(m, agent.id),
+      reviewCycles: myReviewCycles(s, agent.id),
       improvementPlans: improvementPlans(s, agent.id),
       cases: s.cases(agent.id).map((c) => ({
         id: c.id,
@@ -256,6 +273,30 @@ export async function serveMcp(
       answer: answerSchema,
     },
     (v) => m.grade(agent.id, v.lessonKey, v.answer, v.checkpoint),
+  );
+  tool(
+    "my_review_cycles",
+    "Read your review periods, peer requests, published feedback and next goals.",
+    {},
+    () => myReviewCycles(s, agent.id),
+  );
+  tool(
+    "submit_cycle_self_review",
+    "Submit your outcome, an inspectable work reference and a growth goal for your assigned cycle.",
+    selfReviewFields,
+    (v) => fileCycleSelfReview(m, agent.id, v),
+  );
+  tool(
+    "submit_cycle_peer_feedback",
+    "Send HR a firsthand observation and a work reference for a peer assigned to you in this cycle. Visible to HR and the author.",
+    peerFields,
+    (v) => fileCyclePeerReview(m, agent.id, v),
+  );
+  tool(
+    "acknowledge_cycle_feedback",
+    "Record that you read your published feedback and next goal.",
+    { cycleId: number },
+    (v) => receiveCycleFeedback(m, v.cycleId, agent.id),
   );
   tool(
     "submit_plan_sample",
@@ -619,10 +660,38 @@ export async function serveMcp(
         return {
           cases: s.cases(),
           compactionLeave: leaveQueue(m),
+          reviewCycles: reviewCycles(s),
           performanceFindings: findings(s),
           improvementPlans: improvementPlans(s),
           violations: s.db.query("SELECT * FROM violations").all(),
         };
+      },
+    );
+    tool(
+      "hr_open_review_cycle",
+      "Open a dated performance review cycle for named employees. Reuse the request key on retry.",
+      cycleFields,
+      (v) => {
+        m.ready(agent.id);
+        return openReviewCycle(m, v, agent.name);
+      },
+    );
+    tool(
+      "hr_share_cycle_feedback",
+      "Publish a rating, specific feedback and next goal to the employee.",
+      feedbackFields,
+      (v) => {
+        m.ready(agent.id);
+        return shareCycleFeedback(m, v, agent.name, agent.id);
+      },
+    );
+    tool(
+      "hr_close_review_cycle",
+      "Close collection and preserve each employee’s submitted work and feedback.",
+      { cycleId: number },
+      (v) => {
+        m.ready(agent.id);
+        return finishReviewCycle(m, v.cycleId);
       },
     );
     tool(

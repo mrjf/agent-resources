@@ -39,6 +39,7 @@ export type Data = {
   projectBasics: ReturnType<
     typeof import("../src/project-manual").approvedBasics
   >;
+  reviewCycles: import("../src/review-cycle-model").ReviewCycle[];
   performanceFindings: import("../src/performance-model").Finding[];
   improvementPlans: import("../src/performance-model").ImprovementPlan[];
   compactionLeave: import("../src/compaction").LeaveReview[];

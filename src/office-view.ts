@@ -1,3 +1,4 @@
+import { reviewCycles } from "./review-cycles";
 import { findings, improvementPlans } from "./performance";
 import type { Manual } from "./manual";
 import { badgeNumber, children } from "./enrollment";
@@ -37,6 +38,7 @@ export function officeView(
     projectDraft: projectDraft(store),
     projectBasics: approvedBasics(store),
     cases: store.cases(),
+    reviewCycles: reviewCycles(store),
     performanceFindings: findings(store),
     improvementPlans: improvementPlans(store),
     compactionLeave: leaveQueue(manual),

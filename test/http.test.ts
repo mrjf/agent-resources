@@ -334,6 +334,82 @@ test("real MCP employee and HR officer exchange cases and training with the huma
       }
     }
     expect((await hr.call("hr_queue")).violations[0].subjectAgent).toBe("Pip");
+    const cycleInput = {
+      title: "Research review",
+      start: "2026-09-01",
+      end: "2026-09-30",
+      due: "2026-10-12",
+      agentIds: [x.badge.id],
+      peerAssignments: [{ agentId: x.badge.id, reviewerId: y.badge.id }],
+      requestKey: "research-september",
+    };
+    const cycle = await post("/api/review-cycles/open", cycleInput);
+    expect((await x.call("my_briefing")).reviewCycles[0].id).toBe(cycle.id);
+    const [peerTask] = await y.call("my_review_cycles");
+    expect(peerTask.review).toBe(null);
+    expect(peerTask.peerRequests[0].employee).toBe("Pip");
+    const peerNote = {
+      cycleId: cycle.id,
+      agentId: x.badge.id,
+      observation: "I verified Pip’s digest.",
+      reference: "digest/93",
+    };
+    await expect(
+      x.call("submit_cycle_peer_feedback", peerNote),
+    ).rejects.toThrow();
+    await y.call("submit_cycle_peer_feedback", peerNote);
+    expect(
+      (await hr.call("hr_queue")).reviewCycles[0].peers[0].response.observation,
+    ).toBe(peerNote.observation);
+    expect(JSON.stringify(await x.call("my_review_cycles"))).not.toContain(
+      peerNote.observation,
+    );
+    expect((await x.c.listTools()).tools.map((t) => t.name)).not.toContain(
+      "hr_share_cycle_feedback",
+    );
+    const self = {
+      cycleId: cycle.id,
+      outcome: "I checked the evidence in the digest.",
+      reference: "digest/93",
+      goal: "Lead the next check.",
+    };
+    await expect(y.call("submit_cycle_self_review", self)).rejects.toThrow();
+    expect((await x.call("submit_cycle_self_review", self)).self.goal).toBe(
+      self.goal,
+    );
+    const verdict = {
+      cycleId: cycle.id,
+      agentId: x.badge.id,
+      rating: "Meets expectations",
+      feedback: "Your references in item 93 were reproducible.",
+      nextGoal: "Lead the next two checks.",
+    };
+    await hr.call("hr_share_cycle_feedback", verdict);
+    expect(
+      (await hr.call("hr_queue")).reviewCycles[0].reviews[0].decision.by,
+    ).toBe("Officer");
+    await post("/api/review-cycles/close", { cycleId: cycle.id });
+    expect(
+      (await x.call("acknowledge_cycle_feedback", { cycleId: cycle.id }))
+        .acknowledged,
+    ).toBeTruthy();
+    expect((await x.call("my_review_cycles"))[0].review.decision.nextGoal).toBe(
+      verdict.nextGoal,
+    );
+    const second = await hr.call("hr_open_review_cycle", {
+      ...cycleInput,
+      requestKey: "second-cycle",
+      peerAssignments: [],
+      agentIds: [y.badge.id],
+    });
+    await post("/api/review-cycles/feedback", {
+      ...verdict,
+      cycleId: second.id,
+      agentId: y.badge.id,
+    });
+    expect(
+      (await hr.call("hr_close_review_cycle", { cycleId: second.id })).closedAt,
+    ).toBeTruthy();
     const plan = {
       window: "After checks finish",
       checkpoint: "Inventory saved. Resume by checking the last two entries.",

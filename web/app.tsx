@@ -1,3 +1,4 @@
+import { ReviewCycles } from "./review-cycles";
 import { Performance } from "./performance";
 import { publicDemo, sitePath } from "./site";
 import { useEffect, useState, useCallback } from "react";
@@ -7,6 +8,7 @@ import {
   Layers3,
   CalendarClock,
   ClipboardCheck,
+  CalendarRange,
   Inbox,
   Flag,
   Users,
@@ -39,6 +41,7 @@ const primary = [
   ["Case inbox", Inbox],
   ["Violations", Flag],
   ["Agent directory", Users],
+  ["Review cycles", CalendarRange],
   ["Performance plans", ClipboardCheck],
 ] as const;
 const library = [
@@ -56,6 +59,8 @@ const getPage = () =>
   nav.find(([s]) => slugs(s) === location.hash.slice(1).split("/")[0])?.[0] ??
   "Overview";
 const notes: Record<string, string> = {
+  "Review cycles":
+    "Collect self-reviews and peer feedback, then set the next goal.",
   "Performance plans":
     "Coach a specific behavior and verify the change in subsequent work.",
   "Case inbox": "Requests, conversations, and decisions in one place.",
@@ -428,6 +433,19 @@ function Dashboard() {
                       <div className="panel-head">
                         <h2>Review desk</h2>
                       </div>
+                      <button onClick={() => go("Review cycles")}>
+                        <span className="desk-icon">
+                          <CalendarRange />
+                        </span>
+                        <span>
+                          <b>Review cycles</b>
+                          <small>
+                            {d.reviewCycles.filter((c) => !c.closedAt).length}{" "}
+                            open
+                          </small>
+                        </span>
+                        <ChevronRight />
+                      </button>
                       <button onClick={() => go("Head of HR")}>
                         <span className="desk-icon">
                           <CalendarClock />
@@ -547,6 +565,9 @@ function Dashboard() {
                   }}
                 />
               )}{" "}
+              {page === "Review cycles" && (
+                <ReviewCycles d={d} refresh={refresh} openCase={setDetail} />
+              )}
               {page === "Performance plans" && (
                 <Performance d={d} refresh={refresh} openCase={setDetail} />
               )}

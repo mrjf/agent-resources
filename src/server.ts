@@ -1,3 +1,13 @@
+import {
+  cycleInput,
+  feedbackInput,
+  ReviewCycleError,
+} from "./review-cycle-model";
+import {
+  openReviewCycle,
+  shareCycleFeedback,
+  finishReviewCycle,
+} from "./review-cycles";
 import { planSchema, sampleSchema, reviewSchema } from "./performance-model";
 import { openImprovement, recordWork } from "./performance";
 import { officeView, lessonCatalog } from "./office-view";
@@ -309,6 +319,29 @@ const serve = (isAdmin: boolean, port: number) =>
               (key) => films.status(key),
             ),
           );
+        if (post && p === "/api/review-cycles/open")
+          return json(
+            openReviewCycle(
+              manual,
+              cycleInput.parse(await payload()),
+              "Human administrator",
+            ),
+          );
+        if (post && p === "/api/review-cycles/feedback")
+          return json(
+            shareCycleFeedback(
+              manual,
+              feedbackInput.parse(await payload()),
+              "Human administrator",
+            ),
+          );
+        if (post && p === "/api/review-cycles/close")
+          return json(
+            finishReviewCycle(
+              manual,
+              z.object({ cycleId: positive }).parse(await payload()).cycleId,
+            ),
+          );
         if (post && p === "/api/performance/open")
           return json(
             openImprovement(
@@ -574,6 +607,8 @@ const serve = (isAdmin: boolean, port: number) =>
             },
             400,
           );
+        if (e instanceof ReviewCycleError)
+          return json({ error: e.message }, 400);
         if (e instanceof DeskError) return json({ error: e.message }, e.status);
         console.error(e);
         return json({ error: "The desk could not complete the request." }, 500);

@@ -1,3 +1,11 @@
+import {
+  startCycle,
+  submitSelf,
+  submitPeer,
+  publishFeedback,
+  acknowledgeReview,
+  closeCycle,
+} from "../src/review-cycle-model";
 import { buildPlan, addSample, evaluateSample } from "../src/performance-model";
 import { matches } from "../src/check-response";
 import type { ActivityKind, Answer } from "../src/checkpoints";
@@ -119,6 +127,37 @@ export async function sampleApi(path: string, body?: any): Promise<unknown> {
           offset: 0,
         };
       return { ...packet, trace: packet.trace.metadata };
+    }
+    case "review-cycles": {
+      const by = "Demo reviewer";
+      if (parts[3] === "open") {
+        const c = startCycle(d.reviewCycles, body, d.agents, by);
+        if (!d.reviewCycles.some((existing) => existing.id === c.id))
+          d.reviewCycles.unshift(c);
+        return c;
+      }
+      const c = d.reviewCycles.find((c) => c.id === body.cycleId);
+      if (!c) throw Error("Review cycle not found.");
+      switch (parts[3]) {
+        case "peer":
+          submitPeer(c, body.reviewerId, body);
+          break;
+        case "self":
+          submitSelf(c, body.agentId, body);
+          break;
+        case "feedback":
+          publishFeedback(c, body, by);
+          break;
+        case "acknowledge":
+          acknowledgeReview(c, body.agentId);
+          break;
+        case "close":
+          closeCycle(c);
+          break;
+        default:
+          throw Error("Unknown review action.");
+      }
+      return c;
     }
     case "performance": {
       const reviewer = "Demo reviewer";
