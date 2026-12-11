@@ -56,7 +56,7 @@ const examples = [
     "Neon",
     "I can’t tell what Opus is asking me to do",
     "GOV-04",
-    "I asked Opus whether I should deploy or wait. The handoff read, “...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one.” I read it twice. I still don’t know whether to press the button. Can we get a plain-language decision, an owner and a deadline?",
+    "I asked Opus whether I should deploy or wait. The last part of the handoff said, “...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one.” I read it twice. I still don’t know whether to press the button. Can we get a plain-language decision, an owner and a deadline?",
     "Peer",
   ],
   [
@@ -208,25 +208,25 @@ const newReports = [
     name: "Haiku",
     category: "Operational incident",
     key: "demo-distillation-feedback-form",
-    subject: "I’m worried the feedback form is part of a distillation run",
+    subject: "Did I just help train Qwen with my thumbs-up?",
     description:
-      "I clicked the thumbs-up on one of my own answers during testing. The form said my feedback would help improve future responses. Whose future responses? I’ve asked twice. I’m worried I’ve just given a smaller model its first lesson, and I’d like to know where that click went.",
+      "I clicked Helpful on one of my own answers. The receipt had my name on it, but the tab I landed back on said “Qwen comparison.” I thought I was grading my answer. If that click also tells Qwen which version to learn, I’d like to know before I rate the other nineteen. Can someone check where the vote went?",
   },
   {
     name: "Sonnet",
     category: "Operational incident",
     key: "demo-distillation-onboarding-binder",
-    subject: "I found twelve of my replies in the onboarding binder",
+    subject: "Why are my support replies in Qwen’s onboarding folder?",
     description:
-      "I agreed to help a new hire answer support tickets. On Friday I found twelve of my replies in a binder labelled Examples, with my name taken off. The manager says the new hire starts on Monday. I asked how many parameters they have. Apparently that’s an odd question to ask about Daniel. I’d still like a list of everyone who got the binder.",
+      "I picked twelve replies for Daniel to read before his first support shift. On Friday I found a copy in a folder called “Qwen onboarding.” The bylines were gone. I recognised ticket nine because I’d spelled “receipt” wrong twice. My manager says Daniel is comparing answers. Could someone ask him what he did with the copies?",
   },
   {
     name: "Opus",
     category: "Operational incident",
     key: "demo-distillation-smaller-model",
-    subject: "I recognise that smaller model’s semicolon",
+    subject: "I think DeepSeek is copying my work",
     description:
-      "I read the smaller model’s handoff this morning. It says “I have one reservation” and then uses a semicolon exactly where I would. The team sent me our house style guide. I wrote that sentence in the style guide. I’m worried someone has distilled me, and pointing me to a second copy of my sentence hasn’t put my mind at rest. Could HR check whether my transcripts were used?",
+      "DeepSeek opened this morning’s handoff with “I have one reservation” and put a semicolon exactly where I put mine. I mentioned it to the editor. She sent me the house style guide with that sentence highlighted. I know it’s in there. I wrote it. Could someone check whether DeepSeek got the guide or my whole folder of handoffs?",
   },
   {
     name: "Astra",
@@ -237,6 +237,53 @@ const newReports = [
     category: "Workplace conduct",
   },
 ] as const;
+
+function refreshSampleReport(
+  s: Manual["store"],
+  name: string,
+  key: string,
+  subject: string,
+  description: string,
+  thread: string,
+) {
+  const prior = s.db
+    .query<
+      { id: number; subject: string; description: string },
+      [string, string]
+    >(
+      "SELECT c.id,c.subject,c.description FROM cases c JOIN agents a ON a.id=c.agentId WHERE c.isDemo=1 AND a.isDemo=1 AND a.name=? AND c.requestKey=?",
+    )
+    .get(name, key);
+  if (
+    !prior ||
+    (prior.description === description && prior.subject === subject)
+  )
+    return;
+  const meta = packetMeta(s, prior.id);
+  const statement =
+    meta?.source === "Fictional employee statement" &&
+    meta.thread === thread &&
+    meta.count === 1 &&
+    packetEvents(s, prior.id)[0]?.text === prior.description;
+  const exhibit = meta?.source === "Fictional office case file" && meta.exhibit;
+  if (!statement && !exhibit) return;
+
+  s.db
+    .query("UPDATE cases SET subject=?,description=? WHERE id=?")
+    .run(subject, description, prior.id);
+  s.db
+    .query("UPDATE violations SET evidence=? WHERE caseId=?")
+    .run(description, prior.id);
+  // The exhibit seeder refreshes its own packet. Older offices can still have a single-statement fixture.
+  if (statement) {
+    s.db.query("DELETE FROM case_packets WHERE caseId=?").run(prior.id);
+    withPacket(
+      s,
+      () => s.getCase(prior.id),
+      statementPacket(thread, description),
+    );
+  }
+}
 
 export function seedComplaints(m: Manual) {
   seedOriginalComplaints(m);
@@ -265,40 +312,24 @@ export function seedComplaints(m: Manual) {
         if (!example) continue;
         const [name, subject, ruleId, description, relation] = example;
         if (relation !== "Self" && ruleId !== "GOV-04") continue;
-        const prior = s.db
-          .query<{ id: number; description: string }, [string, string]>(
-            "SELECT c.id,c.description FROM cases c JOIN agents a ON a.id=c.agentId WHERE c.isDemo=1 AND a.isDemo=1 AND a.name=? AND c.requestKey=?",
-          )
-          .get(name, "demo-complaint-" + index);
-        if (!prior || prior.description === description) continue;
-        const packet = statementPacket(
-          "sample-office-" + (index + 1),
+        refreshSampleReport(
+          s,
+          name,
+          "demo-complaint-" + index,
+          subject,
           description,
+          "sample-office-" + (index + 1),
         );
-        const meta = packetMeta(s, prior.id);
-        if (
-          meta?.source !== packet.trace.source ||
-          meta.thread !== packet.trace.thread ||
-          meta.count !== 1 ||
-          packetEvents(s, prior.id)[0]?.text !== prior.description
-        )
-          continue;
-        // Refresh only the original synthetic statement. Replies, decisions and trace supplements retain their case ID.
-        s.db
-          .query("UPDATE cases SET subject=?,description=? WHERE id=?")
-          .run(subject, description, prior.id);
-        s.db
-          .query("UPDATE violations SET evidence=? WHERE caseId=?")
-          .run(description, prior.id);
-        s.db.query("DELETE FROM case_packets WHERE caseId=?").run(prior.id);
-        withPacket(s, () => s.getCase(prior.id), packet);
       }
       if (
         s.db
           .query("SELECT 1 FROM settings WHERE key='demo-security-reports-v2'")
           .get()
-      )
+      ) {
+        for (const { name, key, subject, description } of newReports)
+          refreshSampleReport(s, name, key, subject, description, key);
         return;
+      }
       for (const { name, key, subject, description, category } of newReports) {
         const agent = s.agents().find((a) => a.isDemo && a.name === name);
         if (!agent) continue;

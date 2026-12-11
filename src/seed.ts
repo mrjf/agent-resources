@@ -1,3 +1,4 @@
+import { seedDemoTimeline } from "./demo-timeline";
 import { seedExhibits } from "./demo-exhibits";
 import { seedOffboarding } from "./demo-offboarding";
 import { seedComplaints } from "./demo-complaints";
@@ -158,12 +159,7 @@ export function seed(m: Manual) {
           [idx, subject, category, priority, status, description, ruleId],
           i,
         ) => {
-          const id = agents[idx],
-            time = new Date(
-              Date.now() -
-                (rows.length - i - 1) * 3_600_000 * 2.3 -
-                12 * 60_000,
-            ).toISOString();
+          const id = agents[idx];
           if (!id) return;
           const edition = m.revision().version;
           if (existingOffice) {
@@ -225,12 +221,7 @@ export function seed(m: Manual) {
               status,
               "demo-reply",
             );
-          s.db
-            .query("UPDATE cases SET isDemo=1,created=?,updated=? WHERE id=?")
-            .run(time, time, t.id);
-          s.db
-            .query("UPDATE entries SET created=? WHERE caseId=?")
-            .run(time, t.id);
+          s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(t.id);
         },
       );
       agents.forEach((id, i) => {
@@ -283,5 +274,6 @@ export function seed(m: Manual) {
   seedRoster(m);
   seedComplaints(m);
   seedOffboarding(m);
+  seedDemoTimeline(m);
   seedExhibits(s);
 }

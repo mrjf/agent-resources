@@ -41,12 +41,27 @@ test("every current demo case has its own downloadable exhibit and matching trac
       );
     }
     const neon = store.getCase(24);
-    const quote =
-      "...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one.";
-    expect(neon.description).toContain(quote);
-    expect(packetEvents(store, 24).find((e) => e.id === "turn-2")?.text).toBe(
-      "Opus: " + quote,
-    );
+    const ending =
+      "close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one.";
+    const excerpt = packetEvents(store, 24).find(
+      (e) => e.id === "turn-2",
+    )!.text;
+    expect(neon.description).toContain("“..." + ending + "”");
+    expect(excerpt.startsWith("Opus: The checks have spoken")).toBe(true);
+    expect(excerpt.endsWith(ending)).toBe(true);
+    expect(excerpt).not.toContain("...");
+    for (const [id, name] of [
+      [29, "Qwen"],
+      [30, "Qwen"],
+      [31, "DeepSeek"],
+    ] as const) {
+      expect(store.getCase(id).subject).toContain(name);
+      expect(
+        packetEvents(store, id).some(
+          (e) => e.id === "turn-1" && e.text.includes(name),
+        ),
+      ).toBe(true);
+    }
     const meta = packetMeta(store, 24);
     store.update(
       24,

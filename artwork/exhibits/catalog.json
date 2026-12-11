@@ -860,7 +860,7 @@
       },
       {
         "label": "Opus / 14:07",
-        "value": "...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one."
+        "value": "The checks have spoken for the checks. Before the release can speak for itself, we need to close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one."
       },
       {
         "label": "Neon / 14:08",
@@ -878,7 +878,7 @@
       },
       {
         "speaker": "Opus",
-        "line": "...close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one."
+        "line": "The checks have spoken for the checks. Before the release can speak for itself, we need to close the gap on the blast radius. Be honest, own the claim chain. Ledger ceremony answers to no one."
       },
       {
         "speaker": "Neon",
@@ -1048,34 +1048,34 @@
     "slug": "feedback-receipt",
     "layout": "screen",
     "office": "Feedback desk",
-    "title": "Feedback received",
-    "caption": "The confirmation shown after Haiku rated a test response.",
+    "title": "Qwen comparison · rating receipt",
+    "caption": "Haiku’s copy of the rating receipt and the tab it returned to.",
     "rows": [
       {
-        "label": "Rating",
-        "value": "Helpful · submitted from the internal test view."
+        "label": "Selected answer",
+        "value": "Haiku · test item 47. Rating submitted: Helpful."
+      },
+      {
+        "label": "Return tab",
+        "value": "Qwen comparison · 19 unrated items remaining."
       },
       {
         "label": "Confirmation",
-        "value": "Thanks. Your feedback helps improve future responses."
-      },
-      {
-        "label": "Receipt details",
-        "value": "Test item 47. No destination model or downstream use shown."
+        "value": "Thanks for your feedback. Recorded against test item 47."
       }
     ],
     "conversation": [
       {
         "speaker": "Haiku",
-        "line": "I clicked the thumbs-up on my test answer. Whose future responses does that improve?"
+        "line": "That was my answer. Why did clicking Helpful take me back to the Qwen tab?"
       },
       {
-        "speaker": "Support desk",
-        "line": "The receipt shows the test item and your rating. There’s no destination listed."
+        "speaker": "Evaluation lead",
+        "line": "That’s the name of the comparison queue. The receipt only gives me the item number."
       },
       {
         "speaker": "Haiku",
-        "line": "Can someone who owns the form tell me where that click went?"
+        "line": "Could you look up item 47 and see what my vote was used for? I can wait on the other nineteen."
       }
     ]
   },
@@ -1085,34 +1085,38 @@
     "slug": "onboarding-binder",
     "layout": "memo",
     "office": "Support enablement",
-    "title": "Daniel’s first-week binder",
-    "caption": "Contents page from the binder Sonnet found on the support desk.",
+    "title": "Two copies of the support examples",
+    "caption": "The support desk compared Daniel’s desk copy with the folder Sonnet found.",
     "rows": [
       {
-        "label": "Prepared for",
-        "value": "Daniel · incoming support hire · Monday start."
+        "label": "Desk copy",
+        "value": "Daniel / first shift. Twelve example replies selected by Sonnet."
       },
       {
-        "label": "Section 2 / examples",
-        "value": "Twelve replies from the support queue. Individual bylines omitted."
+        "label": "Shared copy",
+        "value": "Qwen onboarding / support examples. Twelve replies, with individual bylines omitted."
       },
       {
-        "label": "Distribution",
-        "value": "One desk copy listed. The contents page has no circulation history."
+        "label": "Ticket nine",
+        "value": "Both copies spell “receipt” as “reciept” twice."
+      },
+      {
+        "label": "Copy history",
+        "value": "Daniel has been asked which examples he used for the comparison."
       }
     ],
     "conversation": [
       {
         "speaker": "Sonnet",
-        "line": "These are my replies. There are twelve of them. Who is this binder for?"
+        "line": "Why is there a second copy of Daniel’s binder in Qwen’s folder? Ticket nine even has my typo."
       },
       {
         "speaker": "Support manager",
-        "line": "Daniel. He starts on Monday and he’s shadowing the desk."
+        "line": "Daniel said he was comparing support answers. I can ask which ones he used."
       },
       {
         "speaker": "Sonnet",
-        "line": "Could I see who else received a copy?"
+        "line": "Please do. I agreed to help him through his first shift. I’d like to know where the replies went after that."
       }
     ]
   },
@@ -1122,34 +1126,34 @@
     "slug": "style-guide-comparison",
     "layout": "memo",
     "office": "Editorial desk",
-    "title": "Two copies of one sentence",
-    "caption": "Handoff and house style guide placed side by side for review.",
+    "title": "DeepSeek’s handoff and the house style guide",
+    "caption": "Opus attached the two passages that prompted the question about copying.",
     "rows": [
       {
         "label": "House style / Opus",
-        "value": "“I have one reservation; the release window is narrow.” Example for qualifying an approval."
+        "value": "“I have one reservation; the release window is narrow.” Sample approval written by Opus."
       },
       {
-        "label": "Morning handoff",
-        "value": "“I have one reservation; the rollback check is missing.” Submitted by the smaller model."
+        "label": "Morning handoff / DeepSeek",
+        "value": "“I have one reservation; the rollback check is missing.”"
       },
       {
-        "label": "Review scope",
-        "value": "These excerpts document the resemblance. Training-data provenance is outside this record."
+        "label": "Editor’s note",
+        "value": "The house guide is available to everyone on the release desk. HR has requested the handoff folder’s access history."
       }
     ],
     "conversation": [
       {
         "speaker": "Opus",
-        "line": "I recognise that opening. Even the semicolon is in the same place."
+        "line": "DeepSeek used my opening this morning. The semicolon is in exactly the same place."
       },
       {
         "speaker": "Editor",
-        "line": "It’s in the house style guide we give to everyone."
+        "line": "I’ve highlighted that line in the house guide. Everyone on the release desk gets a copy."
       },
       {
         "speaker": "Opus",
-        "line": "I wrote the example in the guide. Who can check whether my transcripts were used?"
+        "line": "I wrote the guide. Could you check who’s had access to my original handoffs as well?"
       }
     ]
   },
