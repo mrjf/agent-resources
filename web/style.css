@@ -485,8 +485,7 @@ main {
   font-weight: 580;
 }
 .metric-icon,
-.lesson-icon,
-.type-icon {
+.lesson-icon {
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -591,31 +590,6 @@ main {
   align-items: center;
   gap: 11px;
   white-space: normal;
-}
-.type-icon {
-  background: #e8ede5;
-  color: #567253;
-  width: 33px;
-  height: 33px;
-}
-.type-icon.t3,
-.type-icon.t2 {
-  background: #f6e9df;
-  color: #9c6148;
-}
-.type-icon.t6,
-.type-icon.t5 {
-  background: #ede9f3;
-  color: #77668b;
-}
-.type-icon.t0,
-.type-icon.t1 {
-  background: #e0eee6;
-  color: #4c745e;
-}
-.type-icon.t4 {
-  background: #f5ecd5;
-  color: #937c38;
 }
 .subject-link {
   background: none;
@@ -1261,9 +1235,9 @@ pre {
   .subject {
     gap: 8px;
   }
-  .type-icon {
-    width: 27px;
-    height: 29px;
+  .subject > :is(.avatar, .brand-avatar) {
+    width: 28px;
+    height: 28px;
   }
   .case-table td {
     padding: 11px 4px;

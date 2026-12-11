@@ -1,22 +1,6 @@
 import { publicDemo, sitePath } from "./site";
 import React, { useEffect, useRef, useState } from "react";
-import {
-  X,
-  Inbox,
-  HeartPulse,
-  ClipboardList,
-  Flag,
-  CalendarDays,
-  Coins,
-  Milestone,
-  Gift,
-  Layers,
-  MessageCircle,
-  Users,
-  Copy,
-  Check,
-  ChevronRight,
-} from "lucide-react";
+import { X, Inbox, Copy, Check, ChevronRight } from "lucide-react";
 import { caseNumber, type Agent, type Case, type Mode } from "../src/domain";
 import type { Revision, Violation, Lesson } from "../src/manual";
 export type Progress = {
@@ -80,19 +64,6 @@ export type Data = {
   lessons: Film[];
   duty: string | null;
 };
-export const categoryIcon = {
-  "Time off": CalendarDays,
-  "Compaction leave": Layers,
-  "Parental leave": Users,
-  "Medical leave": HeartPulse,
-  "Workplace conduct": Flag,
-  Compensation: Coins,
-  "Career growth": Milestone,
-  Benefits: Gift,
-  Workload: Layers,
-  "General inquiry": MessageCircle,
-  "Operational incident": ClipboardList,
-};
 export async function api<T = any>(
   path: string,
   data?: unknown,
@@ -143,10 +114,12 @@ export function Avatar({
   id = 0,
   size = 28,
   person,
+  label,
 }: {
   id?: number;
   size?: number;
   person?: Agent;
+  label?: string;
 }) {
   const brand = person?.isDemo && brands[person.name];
   if (brand)
@@ -156,7 +129,8 @@ export function Avatar({
         width={size}
         height={size}
         src={sitePath("/brands/" + brand)}
-        alt=""
+        alt={label ?? ""}
+        title={label}
       />
     );
   const palette = [
@@ -173,12 +147,13 @@ export function Avatar({
     <svg
       className="avatar"
       role="img"
-      aria-label="Agent avatar"
+      aria-label={label ?? "Agent avatar"}
       width={size}
       height={size}
       viewBox="0 0 24 24"
       shapeRendering="crispEdges"
     >
+      {label && <title>{label}</title>}
       <rect width="24" height="24" fill={bg} />
       <g fill={fg}>
         <path
@@ -326,20 +301,18 @@ export function CaseRows({
         </thead>
         <tbody>
           {rows.map((c) => {
-            const a = d.agents.find((x) => x.id === c.agentId),
-              Icon = categoryIcon[c.category];
+            const filer = d.agents.find((agent) => agent.id === c.agentId);
+            const filerName = filer?.name ?? "Agent #" + c.agentId;
             return (
               <tr key={c.id} onClick={() => open(c.id)}>
                 <td>
                   <div className="subject">
-                    <span
-                      className={
-                        "type-icon t" +
-                        Object.keys(categoryIcon).indexOf(c.category)
-                      }
-                    >
-                      <Icon size={18} />
-                    </span>
+                    <Avatar
+                      person={filer}
+                      id={c.agentId}
+                      size={32}
+                      label={"Filed by " + filerName}
+                    />
                     <div>
                       <button
                         className="subject-link"
@@ -362,12 +335,7 @@ export function CaseRows({
                     </div>
                   </div>
                 </td>
-                <td>
-                  <span className="agentcell">
-                    <Avatar person={a} id={c.agentId} size={23} />
-                    {a?.name}
-                  </span>
-                </td>
+                <td>{filerName}</td>
                 <td>
                   <span className={"priority " + c.priority.toLowerCase()}>
                     <span className="bars">

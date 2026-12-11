@@ -2,7 +2,7 @@ import { type EvidenceId, evidence } from "../src/evidence";
 import { CaseEvidence } from "./project";
 import { LeaveFields, LeaveDecision } from "./compaction";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Send, Flag, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Send, MessageSquare } from "lucide-react";
 import {
   caseNumber,
   categories,
@@ -89,9 +89,7 @@ export function CaseDetail({
       )}
       {v && (
         <div className="inset">
-          <h3>
-            <Flag size={16} /> Reported violation
-          </h3>
+          <h3>Reported violation</h3>
           <p>
             {v.ruleId} · Edition {v.version} · {v.relation} report ·{" "}
             {v.subjectAgent}

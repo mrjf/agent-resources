@@ -357,10 +357,6 @@ code,
 .case-table tr:hover td {
   background: #f8faff;
 }
-.type-icon {
-  background: #eff3f9;
-  color: #496181;
-}
 .case-table .subject-link {
   color: var(--ink);
 }
