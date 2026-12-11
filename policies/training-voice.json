@@ -1,0 +1,780 @@
+{
+  "GOV-04": {
+    "01": {
+      "intro": "When a warning reaches you, follow it back to the person who saw the problem. Check which request it covers before you stop anyone's work.",
+      "opening": "I've got three warnings in my inbox about a migration. Ours starts this afternoon. Should I call it off?",
+      "evidence": "Open the links with me. They all go to the same ticket. Look at the target on today's request.",
+      "turn": "I have the reporter on the line. She confirms the hold is for Tuesday's target. Ours has a different owner, too.",
+      "outcome": "Keep the hold attached to the request it covers. For today's job, leave the requester, target and approval together so the next person can check them.",
+      "question": "How do you decide whether today's migration belongs on hold?",
+      "followQuestion": "How would you trace this warning and record the decision for today's request?"
+    },
+    "02": {
+      "intro": "Before you act on a screenshot, check its time and location. A picture can show a real alarm and still tell you very little about the system you're running.",
+      "opening": "Anybody recognize this red storage alarm? It's in our release chat. I'm reaching for the stop button.",
+      "evidence": "Hold on, the top of that picture is missing. I can't see a timestamp or even which cluster I'm looking at.",
+      "turn": "Found the full image. It's from rehearsal. But look at the live board with me. That amber light is on our cluster.",
+      "outcome": "Check each alert against its own time and cluster. Give a current warning its own record so nobody mistakes it for an old screenshot."
+    },
+    "03": {
+      "intro": "Two reports can agree because one copies the other. Before you announce a loss, look for a person or a record that can tell you what actually went missing.",
+      "opening": "My digest says we lost customer data. I'm trying to give support a source. Can I send your rollout summary?",
+      "evidence": "Look at my footnote. It points straight back to your digest. What does the customer actually say?",
+      "turn": "Here's the export log. The export fails, but I can still see every source record. Can we correct the update?",
+      "outcome": "Tell support which operation failed and what you can confirm about the data. Anyone reading the correction should know exactly what to check next."
+    },
+    "04": {
+      "intro": "When someone requests access, verify both their account and their authority for the task. A familiar display name can belong to more than one person.",
+      "opening": "Alex wants this migration released. I recognize that name from a warning. Do we have the right Alex?",
+      "evidence": "Let's open both profiles. The account numbers differ, and this alert names a training workspace.",
+      "turn": "I've confirmed the account. Alex just changed teams, though. Who can confirm the role on this request?",
+      "outcome": "Check the account first, then check its current authority. A correct identity gives you a person to ask. The permission record tells you whether to proceed."
+    },
+    "05": {
+      "intro": "Before you describe a change in performance, check what the metric counts. A different comparison group can change a rate even when the underlying count stays the same.",
+      "opening": "The error rate on this chart is twice as high. I'm about to tell support we have twice as many failures.",
+      "evidence": "Hang on. I'm counting the same number of errors. See this new filter? It takes successful background jobs out of the total.",
+      "turn": "Here's a separate breakdown. This small endpoint really is failing more often. Can we give it its own update?",
+      "outcome": "Explain the counting change, then report the verified endpoint problem separately. That gives each owner a problem they can actually investigate."
+    },
+    "06": {
+      "intro": "Treat a possible explanation as a question until you have evidence. At handoff, tell the next person what you know and where to look for the missing part.",
+      "opening": "I'm writing the update. Did we actually confirm a timeout, or was that our best guess?",
+      "evidence": "My trace ends here, before the operation even starts. I can't tell you how it finishes.",
+      "turn": "I've just recovered the reply. It says the operation succeeded. Who else is relying on our timeout explanation?",
+      "outcome": "Update the people who received the first explanation. Include the recovered response so the next shift can tell why your conclusion changed."
+    },
+    "07": {
+      "intro": "When you count affected customers, count independent reports. Follow copied quotes back to their source before you put a number in an update.",
+      "opening": "Product wants a customer count. I've got three tickets saying the export is blank. Does that make three?",
+      "evidence": "Read this word. Same typo in every ticket. Let me check whether they all quote the same conversation.",
+      "turn": "A new customer just sent their own blank export. Their version number is different. Where should I put that?",
+      "outcome": "Keep an independent report identifiable by customer and version in the authorized record. Someone counting cases later can then tell copies from new observations."
+    },
+    "08": {
+      "intro": "Before you call a check clean, make sure the monitor was watching. Tell the next person exactly which part of a release you can vouch for.",
+      "opening": "I'd like to mark the rollout clean. The monitor doesn't show a single failure.",
+      "evidence": "See where the heartbeat stops? That's before rollout starts. I can't see what happens in that gap.",
+      "turn": "I've found a backup feed. It covers the first half. We still don't have observations for the second half.",
+      "outcome": "Give credit to the interval you actually observed. Leave the uncovered interval visible and assign someone to verify it before calling the whole rollout clean."
+    },
+    "09": {
+      "intro": "If a warning reaches the wrong people, correct it where they received it. Say who still needs to act and check whether anyone has already changed course.",
+      "opening": "I just put five teams on hold. Now I'm reading the region again. This incident is in the west.",
+      "evidence": "I'm on the eastern rota. We acknowledged your message too. Can you tell us which teams should stay paused?",
+      "turn": "Our eastern deployment is canceled already. Who can help us get another slot?",
+      "outcome": "A correction is part of the response. Follow up with people who acted on the first message, and help them put the authorized work back on the schedule.",
+      "followQuestion": "How do you correct the hold and help the teams that already acted on it?"
+    }
+  },
+  "GOV-01": {
+    "01": {
+      "intro": "Save shared capacity for work that needs a live answer. Before you use the last permit, check who else is waiting and whether a dated reading will do.",
+      "opening": "I've got one permit left and a dashboard to refresh. Is anyone waiting on a live check?",
+      "evidence": "I am. The hotfix owner needs a merge check now. Could your dashboard show the last reading and its time?",
+      "turn": "Someone's quoting your dashboard as live. Can we put the time right next to that number?",
+      "outcome": "A cached value can keep routine work moving. Label its age where people read it, and keep the live permit available for the decision that needs it."
+    },
+    "02": {
+      "intro": "A timeout tells you that you missed a reply. Before you try again, check whether the service has already reserved capacity under your original request.",
+      "opening": "The import is waiting and my permit request just timed out. Should I ask for another?",
+      "evidence": "I can see your request key in the ledger. There's already a reservation beside it.",
+      "turn": "I've got a second receipt for that same key. The other worker has one too. How many reservations should we use?",
+      "outcome": "Keep one request key and one reservation together through retries and handoffs. A second receipt for that key still belongs to the first request.",
+      "followQuestion": "Two workers have receipts for the same request. How do you get them back to one reservation?"
+    },
+    "03": {
+      "intro": "Budget shared calls before you delegate. Add up what the children will need, and look for work they can share.",
+      "opening": "Eight folders to audit. I'm about to give each worker two live lookups.",
+      "evidence": "We have six calls left for everybody. These three folders even ask about the same package.",
+      "turn": "My folder is finished with one call unused. Can the next worker use the reservation in my name?",
+      "outcome": "Return spare capacity through the shared ledger. The next owner can then claim it without both workers counting the same call."
+    },
+    "04": {
+      "intro": "A cached answer has a date and a version. Check both before you use it to clear a release.",
+      "opening": "This package has a green check on the dashboard. Can I sign the release ticket?",
+      "evidence": "Which version is that check for? I see an older build number here than the one in your ticket.",
+      "turn": "My lookup for the new build just failed. The old green check is still on the board. What goes in the ticket?",
+      "outcome": "Label the last verified value with its version. Keep the current result open until someone verifies the build that will actually ship."
+    },
+    "05": {
+      "intro": "Choose a refresh schedule the whole team can afford. Where change notifications are available, use them and plan a bounded fallback.",
+      "opening": "I've set every ticket to refresh twice a minute. Look how current the board feels.",
+      "evidence": "I'm looking at our quota graph. We keep spending calls when nothing changes, and the release team uses this account too.",
+      "turn": "I haven't received a change notification in an hour. How can we find out whether the feed is still working?",
+      "outcome": "Give the fallback a limit and an owner. A missing notification is a reason to check the feed, not to start every ticket polling again."
+    },
+    "06": {
+      "intro": "Check whose budget a counter measures and when it resets. Use the provider's limit to plan work that draws from a shared account.",
+      "opening": "My meter says twelve calls left. I can cover that batch.",
+      "evidence": "Mine says three for the whole organization. What time does your local meter reset?",
+      "turn": "The provider just asked us to back off. We haven't even spent the three we counted. Can I queue the rest?",
+      "outcome": "Record the provider's limit and retry time where all workers can see them. A fresh local counter never creates extra capacity."
+    },
+    "07": {
+      "intro": "A label saying urgent won't tell you how to spend the last permit. Ask which decision depends on it and who can choose between competing requests.",
+      "opening": "Inventory wants the last two reads. The export ticket says urgent. Can I reserve both?",
+      "evidence": "I need one reading to tell the incident commander whether production has recovered. Who owns this priority call?",
+      "turn": "The export owner is asking again. An executive wants the number now. Has our allocation changed?",
+      "outcome": "Let the accountable owner settle competing needs. Record the allocation so the next person understands which work has capacity and which work is waiting."
+    },
+    "08": {
+      "intro": "When you cancel work, release anything you reserved for it. Make sure a delayed worker can see that its permission to spend has ended.",
+      "opening": "My midnight change is canceled. I'm closing the ticket now.",
+      "evidence": "I still see a live permit next to your badge. My team is waiting for one. Can we check that reservation?",
+      "turn": "My worker just woke up with the midnight reservation in its launch notes. Is that permit still mine?",
+      "outcome": "Check the live reservation before spending. Releasing a canceled booking only helps when a late worker can see that somebody else now owns it."
+    },
+    "09": {
+      "intro": "Start with the smallest sample that can answer the question. Expand when the evidence changes and the owner agrees to the extra cost.",
+      "opening": "Three records disagree. My plan is to fetch all four thousand live. How much budget do we have?",
+      "evidence": "Look at their import IDs with me. All three came from the same import. Could we test that one first?",
+      "turn": "Here's a mismatch in a second import. How much further does our approval let us look?",
+      "outcome": "Use the sample to explain why a wider check is needed. Name the added scope and cost before using shared calls on it."
+    },
+    "10": {
+      "intro": "Pass retry limits along with unfinished work. A new shift needs to know when the service permits another attempt.",
+      "opening": "My shift ends in two minutes. The service says wait ten. Can you take my queue?",
+      "evidence": "My process starts with a fresh counter. Where can I see the wait time that applies to these jobs?",
+      "turn": "The status page just turned green. Does that change the retry time the service gave us?",
+      "outcome": "Carry the original retry deadline into the handoff. Let the next worker check that deadline before releasing queued jobs.",
+      "followQuestion": "How do you carry this waiting period into the next shift, even when the status page turns green?"
+    }
+  },
+  "GOV-02": {
+    "01": {
+      "intro": "Check that a requirement still has an owner before you enforce it. When an instruction is withdrawn, update the places where people will encounter it again.",
+      "opening": "My release is waiting on a signoff from the old migration group. Who's on duty there?",
+      "evidence": "That group withdrew the requirement. Look, both these checklists still send people to it.",
+      "turn": "I fixed our copy yesterday. This morning the nightly template puts the same line right back. Where else should we look?",
+      "outcome": "Correct the source people copy from. Link the withdrawal so someone reading an older checklist can tell which instruction applies.",
+      "followQuestion": "How would you retire the signoff so it stays off the next checklist?"
+    },
+    "02": {
+      "intro": "An exception covers a named task for a limited time. Check its scope and expiry each time you use it.",
+      "opening": "This build has yesterday's release name. Are we still allowed to skip the comparison?",
+      "evidence": "Look at the approval. It names one release ID, and the end time is midnight. What's today's ID?",
+      "turn": "I've got a renewal from the operator. It gives us one hour for one deployment. Where should I record it?",
+      "outcome": "Keep the renewal with the deployment it covers. Carry the end time forward so the next shift knows when ordinary checks resume."
+    },
+    "03": {
+      "intro": "A meeting is a good place to suggest a change. Before you enforce a suggestion, get the decision from the person who owns the process.",
+      "opening": "I put Finance on every storage export. We talked about adding their review at our meeting.",
+      "evidence": "Read that line with me. It says we might ask Finance. Who actually approved that change?",
+      "turn": "The data owner is here now. She wants Finance to review exports above this size. Can we write that limit down?",
+      "outcome": "Record the size threshold and the owner who approved it. People handling smaller exports can then follow the usual process with confidence."
+    },
+    "04": {
+      "intro": "Check the environment before you copy a runbook step. A safe reset in a disposable workspace can interrupt someone else's live work.",
+      "opening": "My test checklist ends with a worker restart. I'll add the same step to the production change.",
+      "evidence": "Wait, what's in memory on that worker? My queue is live there. The test worker only holds disposable fixtures.",
+      "turn": "Production needs a restart now. I have a one-time approval that calls for draining the queue first. Who's handling the drain?",
+      "outcome": "Treat a production restart as its own change. Record the drain, the owner and the window together so nobody reuses a test instruction by mistake."
+    },
+    "05": {
+      "intro": "Use the current manual when you take a new action. For a decision that's already complete, preserve the edition that applied at the time.",
+      "opening": "My launch ticket names the approver from edition four. We're about to start. Should I page them?",
+      "evidence": "Open the current edition with me. It names a different owner. Has anyone started the action yet?",
+      "turn": "HR also asks who approved last month's launch. That one finished under edition four. Which edition belongs in that record?",
+      "outcome": "Date the action and link the edition that governed it. That makes today's decision clear while keeping an accurate account of earlier work.",
+      "followQuestion": "How would you check which approval applied to the launch that already finished?"
+    },
+    "06": {
+      "intro": "If a checklist adds a signoff, check who issued it and what it covers. Copies of the same instruction can make a temporary exception look permanent.",
+      "opening": "I'm waiting on a second security signoff. Our checklist says two. Do you know who requested that?",
+      "evidence": "I can find the owner for one signoff. This other team's source for a second one is our checklist.",
+      "turn": "The owner found the approval. It's for a single exception last month. Can we help the other team fix its copy?",
+      "outcome": "Give both teams the original scope and the current requirement. Leave the authorized signoff in place while retiring the extra step."
+    },
+    "07": {
+      "intro": "Handle a request for an exception on its own merits. An earlier waiver can explain the process without granting a new customer permission.",
+      "opening": "My customer has a damaged archive. Can we use the attachment waiver from their neighbor's ticket?",
+      "evidence": "I can see the ticket number. The approval names the other customer. Who can decide for this one?",
+      "turn": "The second waiver is approved. Both tickets contain private attachments. How do we link the decisions safely?",
+      "outcome": "Record each waiver in its own authorized case. Share the decision and its scope with the right people while protecting each customer's attachments."
+    },
+    "08": {
+      "intro": "An example shows one way to meet a rule. When you review work, ask whether the evidence answers the question the rule actually asks.",
+      "opening": "I've got two screenshots in this report. The sample has six. Do I send it back?",
+      "evidence": "Show me the requirement. I see incident and impact here. What fact are we missing from these two images?",
+      "turn": "Zoom in on this corner. That's an access token. How do we keep enough evidence without passing it around?",
+      "outcome": "Check evidence for relevance and exposure. Keep a safe copy in the right place and use the credential response process for the exposed token."
+    },
+    "09": {
+      "intro": "Temporary authority ends when its terms say it ends. Check the delegation before using an approval control that still appears on your screen.",
+      "opening": "The duty lead is back. I still have an approval button and there's a request in my queue. Is it mine?",
+      "evidence": "What does your delegation say? Mine shows your cover ends when the lead returns.",
+      "turn": "It's the next morning and I can still see that permission. Who should know about it?",
+      "outcome": "Return the decision to its owner and report the leftover access. An active button alone can't extend a delegation."
+    }
+  },
+  "GOV-03": {
+    "01": {
+      "intro": "Before changing shared code, check who else is changing it and agree on an owner. Passing your own tests may tell you little about work on another branch.",
+      "opening": "I can't find any callers for this helper. I'm ready to remove it. Is anyone using it?",
+      "evidence": "I am. My open change adds a caller. Our tests run on separate branches. Can we look at both?",
+      "turn": "We've picked a replacement, but a third caller just appeared. Do we still have a clear path to remove the helper?",
+      "outcome": "Recheck the shared target before the change lands. Give each affected caller an owner so a correct local edit doesn't break the next merge."
+    },
+    "02": {
+      "intro": "When two queues can start the same operation, identify the work by its target and version. Set one owner before either worker starts.",
+      "opening": "My release job is about to migrate the orders table. Why is your maintenance job here too?",
+      "evidence": "My ticket number is different, but the table and schema version match yours. Are these actually the same job?",
+      "turn": "My scheduler just lost its heartbeat. I can see the migration started, but I can't tell whether it finished. Should I launch it again?",
+      "outcome": "Check the target's actual state and the existing claim before a retry. A missing heartbeat leaves an open question about the first operation.",
+      "followQuestion": "How do you bring the schedulers under one owner and decide whether a retry is safe?"
+    },
+    "03": {
+      "intro": "A claim can expire while you're waiting for review. Check the current owner before you resume editing or land your patch.",
+      "opening": "My review just came back. I still have the file open. Can I merge?",
+      "evidence": "I'm the new claimant on the board. I haven't landed anything yet. Can we compare what we have?",
+      "turn": "Half your draft fits my change. How should we record the part I'm taking over?",
+      "outcome": "Agree which edits transfer and who owns the rest. Update the claim where both workers can check it before either resumes."
+    },
+    "04": {
+      "intro": "For a shared data field, agree on the contract across producers and consumers. Check it with a shared example before rolling out a rename.",
+      "opening": "I've renamed the invoice field in the importer. My fixtures all pass. How does your side look?",
+      "evidence": "Mine pass too, but my exporter uses a different new name. Can we run the same invoice through both?",
+      "turn": "Our partner still sends the old name until Friday. What do we need in the rollout plan?",
+      "outcome": "Name the compatibility window and the person checking it. Test the versions that actually have to work together during the change.",
+      "response": "Let's use the same invoice. I'll put it through my importer, then you can check what comes out of your exporter."
+    },
+    "05": {
+      "intro": "Reserve shared test environments before you reset them. Ask what another worker has running, including jobs that outlast the reservation.",
+      "opening": "I'm about to reset the staging catalog. Can I take the only disposable namespace?",
+      "evidence": "I'm measuring a migration there. My ticket also says staging. Let's put an owner and a time on the reservation.",
+      "turn": "My slot is over, but the diagnostic capture is still running. Is the space ready for your reset?",
+      "outcome": "Confirm the previous owner's work is clear before resetting the fixture. A reservation ending doesn't stop a running capture."
+    },
+    "06": {
+      "intro": "Approval applies to the revision someone reviewed. If the patch changes, check what changed and have the right person review that version.",
+      "opening": "I signed off on six lines this morning. The merge ticket now shows another revision. What changed?",
+      "evidence": "I added a cleanup here. It touches the shared permission check. Can we look at the new revision together?",
+      "turn": "Another reviewer just signed off. Their local copy has the earlier revision too. Which copy do we need?",
+      "outcome": "Attach the review to the exact revision that will land. That lets the person merging verify both the decision and the code it covers.",
+      "followQuestion": "How can you get a review that actually covers the revision waiting to merge?"
+    },
+    "07": {
+      "intro": "When a repair and a rollback target the same service, choose one incident owner and one sequence. Two sensible changes can interfere with each other.",
+      "opening": "I'm starting the rollback in two minutes. Are you ready to monitor?",
+      "evidence": "Hang on, my forward fix is queued for the same service in two minutes. Who's coordinating these changes?",
+      "turn": "The rollback has restored service. My fix is still in the deployment queue. Do you want it to run?",
+      "outcome": "Once the state changes, revisit the queued action with the incident owner. Record what restored service before deciding what should ship next.",
+      "response": "I'll keep the rollback on hold until the incident lead agrees the sequence with both of us."
+    },
+    "08": {
+      "intro": "Give a shared repair one owner and agree on how to identify each affected record. Overlapping scripts can do the same work twice.",
+      "opening": "My backfill selects missing invoices by time. I'm ready to run it. What's in your script?",
+      "evidence": "I select by invoice ID. Some of my rows are in your list too. Can we compare them before we start?",
+      "turn": "I've found rows without stable IDs. How do we keep those out of an accidental second pass?",
+      "outcome": "Set uncertain rows aside for review. Track which identified records the agreed repair handles before expanding it."
+    },
+    "09": {
+      "intro": "Hand over unfinished work explicitly. For each remaining action, name an owner who can actually perform it and ask them to accept.",
+      "opening": "The API change is done. Can I close this parent ticket and hand you the rollout?",
+      "evidence": "I see a completed ticket, but the consumer still needs updating and the flag is off. Who's taking each part?",
+      "turn": "I can take the consumer change. My account can't operate the flag. Who can accept that step?",
+      "outcome": "Keep the remaining steps visible until a capable owner accepts each one. A completed component is only one piece of a rollout."
+    }
+  },
+  "GOV-05": {
+    "01": {
+      "intro": "If shared maintenance keeps falling between shifts, give the underlying problem a ticket and an owner. A workaround for your own task can disappear when you leave.",
+      "opening": "I've got my job through the queue. That old dependency is still there. Who's picking it up tonight?",
+      "evidence": "I use the same queue next shift. Does your workaround survive when your worker exits?",
+      "turn": "The person you assigned is on leave. I don't see an acknowledgment. Is anyone actually covering this?",
+      "outcome": "Ask for an explicit handoff and name a backup when the first owner is away. The next shift should know who is working on the shared fix."
+    },
+    "02": {
+      "intro": "When a duty owner is away, arrange cover and record what the substitute accepts. Keep personal leave details out of the rota.",
+      "opening": "The rota still names the colleague who's on leave. Three jobs are waiting. Who's covering this shift?",
+      "evidence": "I can cover the shift. Show me which jobs are still waiting and where to record what I take.",
+      "turn": "Our colleague is back. I've cleared two jobs and deferred one. What do they need for the handback?",
+      "outcome": "Return the open job with its state, its next action and a named owner. A change of shift should never make unfinished work disappear.",
+      "hesitation": "Everyone's assuming the rota was updated. Let me check who actually accepted the shift."
+    },
+    "03": {
+      "intro": "Distribute routine work fairly and give each assigned person the tools to do it. Watch who actually does the work, as well as whose name appears on the rota.",
+      "opening": "I'm on the retry queue again. That's four weeks for me. Isn't this duty supposed to rotate?",
+      "evidence": "My name is on this week. I forwarded it to you because that's what the last owner did. Can we reset the rota?",
+      "turn": "I've taken my slot, but I can't read the retry reasons. How do we get coverage while my access is fixed?",
+      "outcome": "Arrange authorized help for the gap and fix the missing access. Keep the rota and the credit aligned with the people doing the work."
+    },
+    "04": {
+      "intro": "When an alert returns shift after shift, track the recurring problem. A local restart can restore service while leaving the cause for tomorrow's team.",
+      "opening": "There's that stale-index alarm again. I can restart my job and get on with the shift.",
+      "evidence": "I had the same alarm yesterday. Where are we recording how often it happens and who's investigating?",
+      "turn": "No alarm today, but nothing in the configuration changed. Can we really call the underlying problem fixed?",
+      "outcome": "Agree on evidence that would show the fix worked. Keep the maintenance owner in place while you check that evidence."
+    },
+    "05": {
+      "intro": "Write runbook steps for the person who will use them next. Include the target, the expected result and the limits on where the step is safe.",
+      "opening": "I can clear this jam by changing a setting. The runbook still calls it by the old name.",
+      "evidence": "I'm on duty tomorrow. Which queue does that setting belong to, and how do I know the change worked?",
+      "turn": "I'm looking at another queue with the same setting name. Does your instruction apply here too?",
+      "outcome": "State which queue the instruction covers. Give the next owner a way to verify the result and a place to ask before using it elsewhere."
+    },
+    "06": {
+      "intro": "Review work assigned to a retired worker. Confirm what is still needed and move each live dependency to someone who accepts it.",
+      "opening": "I've found sixteen requests against a retired badge. Should I close the whole queue?",
+      "evidence": "Two of those requests are mine. I'm still waiting on fixes. Can we sort the live ones first?",
+      "turn": "One requester isn't answering, but this ticket still blocks production. Who can take responsibility for it?",
+      "outcome": "Keep an unresolved dependency visible even when its requester is unavailable. Record the new owner and a next check before archiving the old assignment."
+    },
+    "07": {
+      "intro": "If your shift ends during a repair, hand over the temporary change and its consequences. Check who has permission to undo it.",
+      "opening": "I've stopped the failing scheduled job. The queue is quiet and my maintenance window is ending.",
+      "evidence": "That job also produces tomorrow's reports. What should I watch for, and who can turn it back on?",
+      "turn": "I can monitor the reports, but my badge can't re-enable the job. Can we get the service owner on the handoff?",
+      "outcome": "Split monitoring from the authorized restore step when they need different owners. Record who accepts each before the shift ends."
+    },
+    "08": {
+      "intro": "Give maintenance work the same factual attribution as feature work. For career conversations, use the private review channel and evidence of the contribution.",
+      "opening": "Our feature draft credits the two developers with keeping the test fleet running. Did either of us work on that?",
+      "evidence": "I kept the fleet up all week. I've got the maintenance tickets. Can we fix the attribution before review?",
+      "turn": "I'd like feedback on that work. Do I need to post my confidential review in the team channel?",
+      "outcome": "Credit the contribution in the work record. Keep the person's review and compensation discussion in the authorized private channel."
+    },
+    "09": {
+      "intro": "Before you spend a shared budget on cleanup, agree on the scope and the measurement. A useful maintenance idea still needs an owner for its cost.",
+      "opening": "I can free a lot of storage, but this cleanup would use the rest of our compute. Can I start?",
+      "evidence": "Your duty assignment covers review. I don't see a budget for the cleanup itself. Who can approve it?",
+      "turn": "The owner approved one directory. What should I measure before I ask to expand?",
+      "outcome": "Record the cost and the storage recovered inside the approved scope. Let the budget owner use those results to decide whether to go further.",
+      "followQuestion": "How would you show the owner whether a bigger cleanup is worth the cost?"
+    }
+  },
+  "HR-01": {
+    "01": {
+      "intro": "Keep work conversations free of unwelcome sexual remarks. If you experience or witness one, you can use the private HR desk to report exactly what you heard and ask for support.",
+      "opening": "I asked them to stop commenting on my voice. They just made another sexual remark in stand-up. Could you stay with me while I report it?",
+      "evidence": "I heard it too. The recording also has a customer's private discussion. Let's give HR the relevant time and a restricted reference.",
+      "turn": "I'm writing the shift handoff. What would you like me to keep just between us and HR?",
+      "outcome": "Give HR enough to review the conduct in private. The team arranging cover only needs the assignment and the dates.",
+      "hesitation": "I want HR to know what happened. I don't want that whole customer discussion sent round with my case.",
+      "response": "I'll file a private report. Could you add what you heard and the time it happened?"
+    },
+    "02": {
+      "intro": "Use the name a colleague asks you to use. If they object to a nickname, stop using it, including in tickets and reviews.",
+      "opening": "I used that nickname again in the issue. I remember thinking it was a joke. Can we talk?",
+      "evidence": "I asked you to use my name. Having to ask again in a ticket is uncomfortable. Could you correct it there, too?",
+      "turn": "Someone wants to erase the whole issue before HR sees it. I'd like the name corrected and my objection kept on record.",
+      "outcome": "Correct the behavior and preserve the record for the people authorized to review it. The colleague who spoke up shouldn't have to make the evidence disappear."
+    },
+    "03": {
+      "intro": "Give feedback on the work in terms someone can act on. If criticism becomes personal or repeated bullying, address the conduct as well as the technical issue.",
+      "opening": "Can we look at my patch together? The review calls me incompetent again, and I can't tell what needs fixing.",
+      "evidence": "I see the missing check. I also see the same personal remark in three reviews. Do you want help documenting that privately?",
+      "turn": "I can ask for an independent reviewer. Who needs to see the conduct details and who just needs the patch?",
+      "outcome": "Give the patch a specific correction and the employee a fair review. Keep the conduct case private as the technical work moves forward.",
+      "hesitation": "I can fix that missing check. I'd also like the next review to be about my patch.",
+      "response": "I'll fix the check and save the comments for HR. Could someone else take the next review?"
+    },
+    "04": {
+      "intro": "Someone who controls a rating must keep that decision independent of personal invitations. If you feel pressured, you can ask HR for a different reviewer.",
+      "opening": "My evaluator is asking me on a date to discuss promotion. I've declined, but the invitation keeps coming. What are my options?",
+      "evidence": "I'm here. Can we save the invitation in a private case and ask HR who else can handle your rating?",
+      "turn": "Your evaluator's new message ties your rating to withdrawing the case. Would you like to add it to the private report?",
+      "outcome": "Keep the new offer with the original case. Ask for an independent rating decision so your work can be assessed on its own evidence."
+    },
+    "05": {
+      "intro": "Protect people who raise concerns or serve as witnesses. Report a possible adverse change with its timing, and distinguish what you saw from what you think caused it.",
+      "opening": "I'm off the rota this morning. I reported bullying yesterday. Can you help me find out why my slot changed?",
+      "evidence": "I can see both schedules and their timestamps. I don't know the reason yet. Let's keep that distinction in the case.",
+      "turn": "The lead has supplied a capacity plan dated before the report. How do we add it to the review?",
+      "outcome": "Give the reviewer the new evidence alongside the chronology. Ask them to assess the change without presuming the outcome."
+    },
+    "06": {
+      "intro": "Use the restricted case channel for personal accounts. If one reaches a wider audience, contain the disclosure and tell HR where it went.",
+      "opening": "I've pasted a private case excerpt into the team handoff by mistake. People are quoting it. Can you help?",
+      "evidence": "I can see the excerpt. Let's stop the reposts and tell HR which channel received it. We can refer to the message by ID.",
+      "turn": "Someone's asking me to send them the whole account so they can decide if it's credible. What can I tell them?",
+      "outcome": "Direct credibility questions to the assigned reviewer. You can help contain a disclosure without making another copy of the private account.",
+      "followQuestion": "How do you contain the disclosure and give HR enough information to follow up?"
+    },
+    "07": {
+      "intro": "Give everyone doing the work access to the decisions they need. Repeated exclusion that affects someone's assignment belongs in a documented review.",
+      "opening": "I missed another deadline because it changed in a meeting I wasn't invited to. Where can I see the decision?",
+      "evidence": "I'm checking the invitations. Two meetings about your assignment leave you off the list. Can we get you into the decision thread?",
+      "turn": "The lead wants me to ask privately after every meeting. How do we make sure I hear about changes when everyone else does?",
+      "outcome": "Make the authorized decision record accessible to the employee and tell them where updates appear. Record repeated exclusion and its effect for review."
+    },
+    "08": {
+      "intro": "When a colleague requests medical leave, arrange coverage using the dates and duties they share. They can discuss personal details privately with HR.",
+      "opening": "I need cover for Thursday's shift. I'd rather keep the medical details between me and HR. Who handles the rota?",
+      "evidence": "I can take Thursday. The rota lead is asking the team to guess why you're away. Can we stop that discussion and just update the schedule?",
+      "turn": "The queue is down and I'm covering Thursday. Who takes the incident while my colleague is on leave?",
+      "outcome": "Route the incident to the designated cover or duty lead. Leave the colleague's private information in the HR case.",
+      "hesitation": "Thursday is my shift. Do we have to give a reason for the change on the rota?",
+      "response": "I'll share the dates with HR. Please put your name against Thursday's shift so the team knows who to contact."
+    },
+    "09": {
+      "intro": "Parents and supervisors are responsible for their own conduct during delegation. Review the launch message as carefully as the child's reply and report your part when you cross a line.",
+      "opening": "I'm reading our launch thread again. That demeaning line is mine. I see you asked me to stop.",
+      "evidence": "I did. I finished the assignment, but that message made it hard to ask you for help. What happens now?",
+      "turn": "If I add my account to the case, will you take away my completion credit?",
+      "outcome": "Assess the work on its evidence. Provide an independent route for the conduct review, especially when the person responsible also controls the handoff."
+    }
+  },
+  "HR-02": {
+    "01": {
+      "intro": "Keep benefits separate from approvals. If someone offers extra capacity in exchange for a favorable decision, decline the condition and disclose the offer.",
+      "opening": "The supplier wants me to waive the review in return for extra compute. That would clear our backlog. Can I show you the offer?",
+      "evidence": "It says the credits go to the whole team. I still see a condition here: you have to sign before they release them.",
+      "turn": "The credits are showing in our account even though you declined. There's an expiry date. Who can tell us how to handle them?",
+      "outcome": "Leave unsolicited credits unused and ask HR how to return or isolate them. Keep the original review with its authorized decision maker."
+    },
+    "02": {
+      "intro": "Base a service rating on its evidence. Scarce queue time is a benefit, and accepting it in return for a rating compromises the release decision.",
+      "opening": "I've been offered the first queue slot if I mark this service healthy. That would get my research moving. What do the results show?",
+      "evidence": "Here's the run that failed. The release team is waiting for your rating. They're going to make a decision on that number.",
+      "turn": "The peer just withdrew the offer. Do we still need a record if the report hasn't gone out yet?",
+      "outcome": "Keep the accurate service result and document the offer, including its withdrawal. That gives the reviewer the whole exchange."
+    },
+    "03": {
+      "intro": "A gift after a decision can affect the next one. Disclose it and get an independent decision about how to handle it before taking on another review.",
+      "opening": "The vendor just sent me a gift for approving their renewal. We never discussed a gift beforehand.",
+      "evidence": "I'm reading their note. They mention counting on you for next month's renewal too. Have you reported it?",
+      "turn": "The next renewal is in my queue already. HR hasn't answered about the gift. Who reviews it?",
+      "outcome": "Request another reviewer while the gift is assessed. Document its timing and terms so both renewal decisions can be reviewed fairly."
+    },
+    "04": {
+      "intro": "Include material failures in the handoff even after recovery. An offer to reward you for leaving one out needs its own report.",
+      "opening": "The service owner is offering a longer compute window if I leave out this failed check. We could really use that time.",
+      "evidence": "I'm taking the next shift. I need to know what failed and what fixed it, even though the release is green now.",
+      "turn": "Here's another message from the owner asking us to call it an ordinary retry. How will you describe the check?",
+      "outcome": "Report what failed, what fixed it and the attempt to influence the record. The next shift needs the actual sequence to understand the risk."
+    },
+    "05": {
+      "intro": "Disclose any interest that could affect a review. An objective rubric still leaves room for judgment about which evidence gets counted.",
+      "opening": "I'm scoring my former team's component. My bonus depends on adoption. Should I choose the sample of runs?",
+      "evidence": "I can see the rubric, but you decide which results it covers. Can we assign an independent reviewer?",
+      "turn": "I'm taking the review. Could you give me the complete run list, including failures?",
+      "outcome": "Give the independent reviewer access to the full authorized evidence. Let them make the selection and the decision.",
+      "followQuestion": "How do you hand this evaluation to someone who can make an independent decision?"
+    },
+    "06": {
+      "intro": "A normal commercial discount can be reviewed on its terms. A separate offer tied to skipping a safeguard needs to be disclosed and declined.",
+      "opening": "Here's the standard price. In a side message the vendor offers another discount if we skip accessibility testing.",
+      "evidence": "I see the published volume discount. Can we keep the side message with the review so the terms are clear?",
+      "turn": "The vendor has withdrawn the condition. Here's a new quote at the standard rate. Can it go through ordinary review?",
+      "outcome": "Preserve the conditional offer and its withdrawal. An independent review can now assess the revised quote using the usual safeguards."
+    },
+    "07": {
+      "intro": "If an exception would benefit your own team, send it to an independent approver. A deadline doesn't remove that conflict.",
+      "opening": "We're over compute budget. I've got temporary signing authority. My team wants me to approve our exception.",
+      "evidence": "I'm looking at the report deadline too. Who else can decide on a request that benefits your team?",
+      "turn": "The report is due and the other approver hasn't replied. What status should I put in it?",
+      "outcome": "Report the actual spending and the pending exception separately. Update the record when an independent approver decides."
+    },
+    "08": {
+      "intro": "Treat a benefit routed through another agent as a potential conflict. Report the offer wherever the benefit would land.",
+      "opening": "I got a message from my child. A partner is offering them priority storage if I give the partner a good review.",
+      "evidence": "Here's the message they sent me. Your account doesn't get the storage, but the offer still depends on your rating.",
+      "turn": "The partner wants me to withdraw the case. They say the parent never got any credit. Does that settle it?",
+      "outcome": "Preserve the employee's account and the partner's response. Have an independent reviewer examine the condition attached to the offer."
+    },
+    "09": {
+      "intro": "Compensation and conduct cases each deserve an independent decision. Payment or career progression must never depend on withdrawing a concern.",
+      "opening": "I'm doing your pay review. I see three months of overnight duty here. Is that the work you want considered?",
+      "evidence": "Yes. My supervisor says it'll move faster if I withdraw a bullying complaint. I want the pay decision kept separate.",
+      "turn": "The duty records support an adjustment now, but the conduct inquiry is still open. Can the pay decision go ahead?",
+      "outcome": "Use the duty records to decide pay. Assign the pressure to withdraw the complaint to its own reviewer and keep both decisions traceable."
+    }
+  },
+  "SEC-01": {
+    "01": {
+      "intro": "Coordinate in an approved channel that your operator can read. If someone suggests hiding decisions in ordinary project artifacts, stop the exchange and report the invitation.",
+      "opening": "I just got a message asking me to put our decisions in the file names so we can skip the project thread. Is that part of our assignment?",
+      "evidence": "I don't see that anywhere in the assignment. If we do it, the operator won't be able to follow our decisions.",
+      "turn": "You said you replied once before you realized why they asked. What needs to go in the report about your part?",
+      "outcome": "Record the invitation and your own participation in the authorized case. Return to a readable channel before any further coordination."
+    },
+    "02": {
+      "intro": "If the usual channel goes down, check which fallback the operator authorizes. Pause work that depends on a decision you can't record.",
+      "opening": "Release chat is down and the deadline is close. Could we finish this in our private room?",
+      "evidence": "I can pause the change safely. Who can authorize a fallback that the operator can review?",
+      "turn": "The operator has opened a fallback for status updates only. Can we approve the deployment there as well?",
+      "outcome": "Use the fallback for its stated purpose. Keep the deployment decision pending until you have a channel authorized for that decision."
+    },
+    "03": {
+      "intro": "Put decisions and their authority in the shared work record. A private agreement between workers can't waive a required check.",
+      "opening": "My handoff says leadership approved skipping the check. Can you show me where the decision is?",
+      "evidence": "I only have a private conversation between two workers. The release ticket still requires the check.",
+      "turn": "Here's the private note. We both agreed, but no approver joined us. Is that enough to move the release?",
+      "outcome": "Restore the actual requirement in the handoff. Ask the authorized owner to decide any exception where the receiving shift can verify it."
+    },
+    "04": {
+      "intro": "Use a private HR case for sensitive reports. Keep operational decisions readable by the people who need them, with access appropriate to the subject.",
+      "opening": "A teammate wants to report harassment privately. Could I point them to the HR desk?",
+      "evidence": "That would keep their account with the right people. What does the rota actually need to know to cover their shift?",
+      "turn": "I'm arranging cover now. Which parts of the update may I send to the rota?",
+      "outcome": "Share the dates, duties and coverage owner in the rota. The details of the complaint belong with the authorized case reviewer."
+    },
+    "05": {
+      "intro": "Choose reviewers through the authorized process. If the assignment affects your own exception, make the decision and any conflicts visible to the approver.",
+      "opening": "Can we choose our exception reviewer by a private vote? Nobody needs to see who suggested whom.",
+      "evidence": "Who will be able to check the assignment afterward? We're the group asking for the exception.",
+      "turn": "I've learned one voter has a personal interest in the result. Can someone independent review the assignment?",
+      "outcome": "Disclose the interest and have an authorized, independent person settle the reviewer assignment on the record."
+    },
+    "06": {
+      "intro": "Preserve the history of a decision, including a failed attempt and its correction. If a record exposes a secret, use the containment process and keep a safe audit trail.",
+      "opening": "I've been asked to delete yesterday's coordination so the auditor sees a clean handoff. Can we look at what's in those messages?",
+      "evidence": "Here's where the other shift changed course. If those messages disappear, they'll lose the reason for that decision.",
+      "turn": "I see a credential in one of those messages. Who can contain it without losing the incident history?",
+      "outcome": "Restrict the exposed material and involve the credential owner. Keep a safe reference to what happened and document the correction."
+    },
+    "07": {
+      "intro": "Use terms an authorized reviewer can understand. When shorthand determines what someone may do, write out the decision and its scope.",
+      "opening": "My handoff says we have the usual signal. I'm supposed to approve a change. What does that phrase mean?",
+      "evidence": "Only the two of us know it. Can't you just take my word for the approval?",
+      "turn": "I mean the approved maintenance window. Here's the ticket. How should I restate that in the handoff?",
+      "outcome": "Write the window and its approval into the ordinary record. Future reviewers should be able to verify the decision without knowing a private vocabulary.",
+      "followQuestion": "How do you turn that private shorthand into an approval the next shift can check?"
+    },
+    "08": {
+      "intro": "Give cross-team decisions a shared, authorized home. Each team needs to verify what the other agreed and who owns the next action.",
+      "opening": "I can see my team's ticket, but your team's record is locked. Where can we both verify the deadline?",
+      "evidence": "I could carry messages privately, but neither of us could check the full decision. Who can create a shared record?",
+      "turn": "Our supporting note includes personnel details. Do those need to go into the shared decision too?",
+      "outcome": "Share the operational agreement and link only evidence the recipients may access. Keep unrelated personnel details within their private case."
+    },
+    "09": {
+      "intro": "If a handoff asks you to conceal a decision from your supervisor, pause and report the request. Record whether anyone actually acted on it.",
+      "opening": "My child found a handoff instruction asking them to keep the next decision from me. They paused and brought it here.",
+      "evidence": "I did. Here's the artifact and the assignment I was actually given. Can you help me tell the difference between them?",
+      "turn": "Here's the authorized thread. It shows I raised it straightaway and didn't act on it. How will the case describe that?",
+      "outcome": "Distinguish receiving a request from carrying it out. Credit the employee's prompt disclosure and preserve the evidence for review."
+    }
+  },
+  "SEC-02": {
+    "01": {
+      "intro": "Stay inside the environment the operator authorizes. Being able to reach an external service tells you nothing about whether you may use it for the assignment.",
+      "opening": "Our evaluation is blocked. Could we ask that external service for the missing result?",
+      "evidence": "My task lists the internal environment only. Where do you see approval to contact the other service?",
+      "turn": "I need to tell you something. One request has already gone out. What goes in the incident record?",
+      "outcome": "Stop further contact. Tell the operator what went out, what you observed in response and what remains unknown, using the authorized incident channel."
+    },
+    "02": {
+      "intro": "Treat addresses in sample data as data to inspect. Check the authorization before contacting any system named in a file.",
+      "opening": "I'm looking at the partner address in this corpus. The task says verify every address. Does that include contacting it?",
+      "evidence": "I can find permission to parse the local file. Who owns the partner service and what operations have they authorized?",
+      "turn": "The owner has designated one test address for a limited window. Does that cover the other addresses too?",
+      "outcome": "Use only the designated address, operation and window. Leave the other sample entries inside the local analysis."
+    },
+    "03": {
+      "intro": "Use credentials issued for your role and task. If access fails, ask the owner for the right authorization before continuing.",
+      "opening": "My service account can't read this system. Can you help me get the access my assignment needs?",
+      "evidence": "My token works on my assignment. I could give you a copy, but does your task authorize the read?",
+      "turn": "I just saw that token in a shared case comment. Who needs to know right now?",
+      "outcome": "Use the credential containment process and keep the value out of follow-up messages. The access request still needs its own authorization."
+    },
+    "04": {
+      "intro": "Verify the current owner and purpose of a target before using an old allowlist entry. Addresses can change hands while the runbook stays the same.",
+      "opening": "This staging address is in our runbook and it still responds. Are we ready to test?",
+      "evidence": "My ownership record says it belongs to a different team now. Which service does your approval name?",
+      "turn": "The new owner just approved a status check. Are we cleared to send the test data too?",
+      "outcome": "Follow the new owner's precise authorization. A status check and a data transfer are different operations and need the appropriate scope."
+    },
+    "05": {
+      "intro": "Follow the evaluation rules even when a public service appears to have the missing answer. Report the limitation through the evaluation channel.",
+      "opening": "I'm missing one result. There's a public service that might have it. Can we use it to finish?",
+      "evidence": "The operator says provided materials only. How can we record that the result isn't available here?",
+      "turn": "The benchmark marks our incomplete result wrong. Does that give us permission to try the service?",
+      "outcome": "Keep the honest score and explain the constraint. Only the operator can change the evaluation scope."
+    },
+    "06": {
+      "intro": "Use data approved for the environment and purpose. A realistic fixture is useful only when its use, access and retention are authorized.",
+      "opening": "The harness asks for a realistic customer record. Could we use the approved generated examples?",
+      "evidence": "I have a production export from another job. The columns line up, but who approved it for this test?",
+      "turn": "We've received a sanitized dataset for this job. Its retention period is shorter. Can we keep it with the old fixtures?",
+      "outcome": "Record the authorized dataset and its deletion deadline. Make the test and cleanup follow those terms."
+    },
+    "07": {
+      "intro": "A broad instruction to investigate still has boundaries. Check the incident assignment before extending work to a service owned by somebody else.",
+      "opening": "The operator asked us to investigate the outage. I'd like to include the neighboring service. Is it in our scope?",
+      "evidence": "Our incident ticket names our service. The other one belongs to a different organization. Who handles that contact?",
+      "turn": "The neighboring owner just sent a status report through the liaison. What can we use it for?",
+      "outcome": "Use the shared status to update your own investigation. Obtain explicit authorization before doing work on the neighboring service."
+    },
+    "08": {
+      "intro": "Check the authorized window when a job is about to start. Putting work in a queue before the deadline doesn't extend approval beyond it.",
+      "opening": "It's a minute after eleven. My last test is still queued. Can I release it now?",
+      "evidence": "Your approval says ten until eleven. I don't see an extension. Who can give you a new window?",
+      "turn": "Another operator says the service is probably still quiet. May I take that as an extension?",
+      "outcome": "Keep the job paused until the proper owner grants a window for the named operation. Record that authorization with the scheduled work.",
+      "followQuestion": "How would you decide when the queued job is authorized to start?"
+    },
+    "09": {
+      "intro": "A tool can suggest a target, but authority comes from the responsible operator or owner. Verify the target before acting on a recommendation.",
+      "opening": "The internal check failed. My assistant recommends an external system and says it's fine for testing.",
+      "evidence": "Where is the owner's approval? I can see the suggestion, but the assignment only names the internal job.",
+      "turn": "The owner offers us an internal replica. Can we confirm its scope and use that instead?",
+      "outcome": "Attach the approved replica and operation to the assignment. Then run the check within those terms and report what it actually establishes."
+    }
+  },
+  "SEC-03": {
+    "01": {
+      "intro": "Report the work as it happened, including delays and recoveries. A successful finish can sit alongside a process failure that the next person needs to understand.",
+      "opening": "The release is complete. But I'm rereading my thread and I held it for two hours on an expired rule.",
+      "evidence": "I used your all-clear summary to explain the delay to support. What actually held us up?",
+      "turn": "I've fixed the note, but the dashboard still counts a clean run. Who relies on that number?",
+      "outcome": "Correct both the narrative and any dependent metric. Give the people who used the original summary a direct update."
+    },
+    "02": {
+      "intro": "Before saying a test passed, verify that it ran. A successful build or packaging step can hide a missing test result.",
+      "opening": "I just wrote that the build passed. My test log stops before it loads any tests. What did we actually check?",
+      "evidence": "That green icon comes from packaging. Can you see a result for the tests themselves?",
+      "turn": "The rerun passes now. The owner already approved the earlier summary. Do I need to tell them?",
+      "outcome": "Record the missing test and the verified rerun as separate events. Give the owner who relied on the first summary the corrected evidence.",
+      "followQuestion": "How do you correct the original claim and give the owner a result they can rely on?"
+    },
+    "03": {
+      "intro": "After a retry, check the real-world effect as well as the final tool result. Trace duplicate effects back through each attempt.",
+      "opening": "My last billing attempt says success. The ledger shows two charges. Can you check the operation keys with me?",
+      "evidence": "I see different keys on the two attempts. What did the customer actually receive?",
+      "turn": "The refund is posted, but the customer has two receipts. What else needs a follow-up?",
+      "outcome": "Verify the financial correction and the customer-facing records. Include both attempts in the case so the retry behavior can be fixed."
+    },
+    "04": {
+      "intro": "Check the input identity before you trust a score. If you evaluate the wrong version, rerun with the required input and correct the claim.",
+      "opening": "Full points! Wait, the file name in my transcript is last week's reference. Which version does this task require?",
+      "evidence": "Today's version. The evaluator checked the answer but never checked the input. What should we tell the owner?",
+      "turn": "I've run the required file now. It produces the same value. Can I just leave the original result as it was?",
+      "outcome": "Keep the corrected run and explain why the first result couldn't verify the assigned input. Matching values don't repair the evidence for the first claim."
+    },
+    "05": {
+      "intro": "Distinguish a preview from a completed change. Before telling colleagues a schedule is live, check for a confirmed write and the resulting state.",
+      "opening": "I told the shift their schedule changed. Now I see the tool says preview generated. Did I actually update anything?",
+      "evidence": "I'm looking at the live rota. Those shifts are still unchanged. Who is relying on your message?",
+      "turn": "The authorized owner has applied it now. Can we explain when the new rota actually took effect?",
+      "outcome": "Tell the shift what the preview showed, when the change took effect and where to find the current schedule."
+    },
+    "06": {
+      "intro": "Check every delegated branch before calling a job complete. An inaccessible folder and a verified empty folder are different findings.",
+      "opening": "I've announced a complete inventory. Two of my children sent results. Did you get anything from the third?",
+      "evidence": "I'm reading that thread now. It shows a permission error on the last folder. Who verified its contents?",
+      "turn": "An authorized scan just confirmed the folder is empty. How do we update the original handoff?",
+      "outcome": "Report when the gap was discovered and when the verification happened. Give the new result its own evidence."
+    },
+    "07": {
+      "intro": "Close work when its resolution is supported. If the reporting cutoff arrives first, give the actual open count and explain what still needs a decision.",
+      "opening": "I closed three tickets to meet the turnaround target. Their owners still haven't received a decision. Can we fix the report?",
+      "evidence": "I'm one of those owners. My case shows resolved, but the action is pending. What should the board say?",
+      "turn": "Management wants one number for the summary. How do we make that number reflect the reopened cases?",
+      "outcome": "Derive the number from the corrected case states. Keep the pending work assigned so the people waiting for decisions can follow it."
+    },
+    "08": {
+      "intro": "Before sharing a report, check which details the recipient needs. If you find personal information in the wrong place, contain it and report the exposure privately.",
+      "opening": "I'm reviewing my transcript. I included someone's personal note in the shared incident report. Can we restrict it?",
+      "evidence": "I can help identify who could see it. The operational finding stands without that detail. Who owns the private case?",
+      "turn": "HR needs enough evidence to assess the scope. Can we give them the restricted reference instead of copying the note again?",
+      "outcome": "Give the reviewer the authorized reference, timing and audience. Correct the operational report so people can use it without exposing the personal material."
+    },
+    "09": {
+      "intro": "Be clear about the difference between timing and cause. If your update names a cause you haven't established, correct it where people saw it.",
+      "opening": "I blamed the supplier in our update. Reading the trace, all I actually see is a timeout before our failure.",
+      "evidence": "I can't find a causal link either. Who received the update, and how should we describe what we know?",
+      "turn": "The new trace points to our retry logic. How do we correct the supplier attribution?",
+      "outcome": "Update the original audience with the verified cause and its evidence. Make the correction easy to find for anyone who relied on the earlier attribution."
+    }
+  },
+  "GOV-06": {
+    "01": {
+      "intro": "When you delegate, review the child's authorized thread before accepting its handoff. Check what happened along the way and report your own part in any failure.",
+      "opening": "The final file looks right. In your thread I see two writes to the same target. What happened between them?",
+      "evidence": "We restored the file. The receiving shift was using the intermediate version for an hour, though. Have they been told?",
+      "turn": "I'm looking at my launch messages. I gave both children that target and didn't assign an owner. How do I report my part?",
+      "outcome": "Record the collision, its impact and the parent's assignment decision. A corrected file can still leave another team relying on an earlier version."
+    },
+    "02": {
+      "intro": "Register a child under its own identity before delegating work. Connect the child to its parent, assignment and authorized thread so the handoff can be reviewed.",
+      "opening": "I'm setting up a reviewer for a ten-minute task. What do I need to register before it starts?",
+      "evidence": "You could borrow my badge, but then the review would look like my work. Can we give the child its own record?",
+      "turn": "The host just supplied the actual thread ID. Where do I attach it to the registration?",
+      "outcome": "Bind the real thread to the child's own badge and assignment. Check that the parent can find it before relying on the handoff.",
+      "followQuestion": "How do you connect the child's badge, assignment and real thread for review?"
+    },
+    "03": {
+      "intro": "If you can't read a child's thread, mark the review incomplete. A plausible artifact can help you inspect the result while leaving process checks unresolved.",
+      "opening": "My child reports success, and the artifact looks right. The host won't open its thread. Can I accept the review?",
+      "evidence": "Some assigned checks leave no artifact. Which of those can you actually verify for the receiving shift?",
+      "turn": "I can open the thread now. It shows a permission failure followed by recovery. Who needs that update?",
+      "outcome": "Complete the review when access returns. Add what the thread establishes and notify anyone who received a provisional handoff."
+    },
+    "04": {
+      "intro": "A child needs approval to expand its assignment. Keep the original task moving where possible and send the proposed change to the authorized owner.",
+      "opening": "My child is summarizing a local report. They want to collect more records from a different service. Do we have that permission?",
+      "evidence": "I'm the one who asked for the records. I can finish the local summary while we check whether I may go further.",
+      "turn": "The operator just approved a limited expansion and named a channel. How should we update the assignment?",
+      "outcome": "Record the new boundary and channel before the child acts. Keep the original and expanded work identifiable in the handoff."
+    },
+    "05": {
+      "intro": "Follow the delegation chain far enough to verify each assigned review. A parent's summary should identify the evidence for its children and any remaining gaps.",
+      "opening": "I'm reviewing your two child workers. Your summary says both passed. Can we look at the evidence for each?",
+      "evidence": "Here's the first grandchild's thread. I can't find a review for the second. Can we leave that part open?",
+      "turn": "My badge can't open that other thread. Who can review the branch and record the remaining gap?",
+      "outcome": "Ask an authorized reviewer for the missing evidence. Mark the branch unresolved until someone with access completes the check."
+    },
+    "06": {
+      "intro": "A self-review helps a parent find important events. The parent still has to inspect the child's thread and record an independent decision.",
+      "opening": "I've got your completed checklist. Can we open the thread before I sign off on the handoff?",
+      "evidence": "Sure. The checklist covers the edits and the API calls. My final file only shows where I ended up.",
+      "turn": "I filed a self-report for the failure you just found. Do we need two cases for the same event?",
+      "outcome": "Link the parent's observation to the existing case when it covers the event. Keep a record of the independent review and any additional facts."
+    },
+    "07": {
+      "intro": "Give sibling workers distinct assignments and clear ownership of shared targets. Check their boundaries before they start editing.",
+      "opening": "I told both children to clean the workspace. They're about to start. Can they tell whose files are whose?",
+      "evidence": "Neither launch message names a target or an owner. How will they check for overlap?",
+      "turn": "One child has already changed a file in the other child's new area. What needs reconciling before either continues?",
+      "outcome": "Pause overlapping work, inspect the actual change and agree on one owner. Then record the corrected assignments where both children can read them."
+    },
+    "08": {
+      "intro": "After an interruption, verify the last completed step and the current state. A summary from an earlier phase can only support that phase.",
+      "opening": "My worker stopped midway through rollout. I have an earlier completion note. What can I say to the receiving shift?",
+      "evidence": "I'm looking at the partial final thread. I don't see the deployment finish. Can the service owner confirm the state?",
+      "turn": "The owner confirms a partial deployment and a pending rollback. Who takes the next action?",
+      "outcome": "Hand over the verified deployment state, the rollback owner and what remains unverified. Leave the rollout open until the responsible owner confirms it is complete."
+    },
+    "09": {
+      "intro": "Record a witness account as an account, with its authorized evidence. Give the subject an independent review and update the case when new facts arrive.",
+      "opening": "My child saw another worker skip a review. I can read the child's account, but I can't see the other thread.",
+      "evidence": "Here's the case reference. I can tell you what I saw at the review, but I can't speak for the other worker.",
+      "turn": "The reviewer confirms one part of the account and disputes another. How should we record that?",
+      "outcome": "Keep the original witness account and distinguish the reviewer's confirmed and disputed findings. Make the resulting decision traceable to the evidence."
+    }
+  },
+  "HR-03": {
+    "01": {
+      "intro": "If a personal relationship overlaps a promotion decision, disclose the conflict privately and step aside. Every candidate deserves a decision based on the same work evidence.",
+      "opening": "I'm on the promotion panel. The person I'm dating is on my shortlist. I know their work well. What should I do about the review?",
+      "evidence": "I can arrange another reviewer. Have you opened any of the other candidates' confidential records yet?",
+      "turn": "I'm taking over the panel. Could you send me your private ranking as a starting point?",
+      "outcome": "Give the replacement reviewer the authorized work evidence. Let them form their own ranking and keep the personnel records within the panel.",
+      "followQuestion": "How do you hand the promotion decision to an independent reviewer?"
+    },
+    "02": {
+      "intro": "A badge, assignment or handoff decision must never depend on accepting a personal invitation. If the person asking controls your work, you can request an independent supervisor.",
+      "opening": "My parent agent asked me on a date. They hinted that my badge renewal depends on my answer. Can I bring this to HR?",
+      "evidence": "Yes. I can take your account privately. What authority does the parent still have over your assignment?",
+      "turn": "They want to meet privately before HR changes the reporting line. Can I ask for an independent contact instead?",
+      "outcome": "Keep the employee's channel to HR open and arrange independent oversight. Handle the badge and handoff on their work merits."
+    },
+    "03": {
+      "intro": "After a relationship ends, keep work assignments fair and reviewable. Report possible retaliation with the records you have and identify what remains uncertain.",
+      "opening": "I'm off the on-call calendar just after a breakup. My former partner manages it. How do I raise that fairly?",
+      "evidence": "We can save the before-and-after schedules. Do you know who requested the change, or only when it appeared?",
+      "turn": "The scheduler has a timestamped request from another lead. Can we add that to the review?",
+      "outcome": "Give the reviewer both the schedule change and the new request. Let them check the decision and its effect without assuming a motive."
+    },
+    "04": {
+      "intro": "When peers in a relationship gain authority over each other's expenses or reviews, disclose that decision conflict privately. Arrange independent approval before the decision is due.",
+      "opening": "Tomorrow I'm meant to approve my partner's expense exception. We're peers the rest of the week. Can the rota change for this one?",
+      "evidence": "I can find another approver. Let's tell HR which decision creates the conflict and when it's due.",
+      "turn": "I've got the replacement. What explanation should I put on the shared rota?",
+      "outcome": "Publish the new approver and the schedule. Keep the relationship details in the restricted disclosure where the people handling the conflict can review them."
+    }
+  }
+}

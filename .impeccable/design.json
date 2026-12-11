@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:11:05.730Z",
+  "title": "Design System: AgentDay",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Workspace cobalt",
+        "tonalRamp": [
+          "oklch(15% 0.1688 261.9)",
+          "oklch(26% 0.1688 261.9)",
+          "oklch(38% 0.1688 261.9)",
+          "oklch(49% 0.1688 261.9)",
+          "oklch(61% 0.1688 261.9)",
+          "oklch(72% 0.1688 261.9)",
+          "oklch(84% 0.1688 261.9)",
+          "oklch(95% 0.1688 261.9)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action blue",
+        "tonalRamp": [
+          "oklch(15% 0.1517 261.1)",
+          "oklch(26% 0.1517 261.1)",
+          "oklch(38% 0.1517 261.1)",
+          "oklch(49% 0.1517 261.1)",
+          "oklch(61% 0.1517 261.1)",
+          "oklch(72% 0.1517 261.1)",
+          "oklch(84% 0.1517 261.1)",
+          "oklch(95% 0.1517 261.1)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Navigation selection",
+        "tonalRamp": [
+          "oklch(15% 0.0215 265.8)",
+          "oklch(26% 0.0215 265.8)",
+          "oklch(38% 0.0215 265.8)",
+          "oklch(49% 0.0215 265.8)",
+          "oklch(61% 0.0215 265.8)",
+          "oklch(72% 0.0215 265.8)",
+          "oklch(84% 0.0215 265.8)",
+          "oklch(95% 0.0215 265.8)"
+        ]
+      },
+      "banner": {
+        "role": "primary",
+        "displayName": "Atrium blue",
+        "tonalRamp": [
+          "oklch(15% 0.0250 263.3)",
+          "oklch(26% 0.0250 263.3)",
+          "oklch(38% 0.0250 263.3)",
+          "oklch(49% 0.0250 263.3)",
+          "oklch(61% 0.0250 263.3)",
+          "oklch(72% 0.0250 263.3)",
+          "oklch(84% 0.0250 263.3)",
+          "oklch(95% 0.0250 263.3)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Workspace canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0057 264.5)",
+          "oklch(26% 0.0057 264.5)",
+          "oklch(38% 0.0057 264.5)",
+          "oklch(49% 0.0057 264.5)",
+          "oklch(61% 0.0057 264.5)",
+          "oklch(72% 0.0057 264.5)",
+          "oklch(84% 0.0057 264.5)",
+          "oklch(95% 0.0057 264.5)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Panel white",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0)",
+          "oklch(26% 0.0000 0)",
+          "oklch(38% 0.0000 0)",
+          "oklch(49% 0.0000 0)",
+          "oklch(61% 0.0000 0)",
+          "oklch(72% 0.0000 0)",
+          "oklch(84% 0.0000 0)",
+          "oklch(95% 0.0000 0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy ink",
+        "tonalRamp": [
+          "oklch(15% 0.0547 255.6)",
+          "oklch(26% 0.0547 255.6)",
+          "oklch(38% 0.0547 255.6)",
+          "oklch(49% 0.0547 255.6)",
+          "oklch(61% 0.0547 255.6)",
+          "oklch(72% 0.0547 255.6)",
+          "oklch(84% 0.0547 255.6)",
+          "oklch(95% 0.0547 255.6)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted slate",
+        "tonalRamp": [
+          "oklch(15% 0.0376 250.0)",
+          "oklch(26% 0.0376 250.0)",
+          "oklch(38% 0.0376 250.0)",
+          "oklch(49% 0.0376 250.0)",
+          "oklch(61% 0.0376 250.0)",
+          "oklch(72% 0.0376 250.0)",
+          "oklch(84% 0.0376 250.0)",
+          "oklch(95% 0.0376 250.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0162 253.9)",
+          "oklch(26% 0.0162 253.9)",
+          "oklch(38% 0.0162 253.9)",
+          "oklch(49% 0.0162 253.9)",
+          "oklch(61% 0.0162 253.9)",
+          "oklch(72% 0.0162 253.9)",
+          "oklch(84% 0.0162 253.9)",
+          "oklch(95% 0.0162 253.9)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus blue",
+        "tonalRamp": [
+          "oklch(15% 0.1660 260.0)",
+          "oklch(26% 0.1660 260.0)",
+          "oklch(38% 0.1660 260.0)",
+          "oklch(49% 0.1660 260.0)",
+          "oklch(61% 0.1660 260.0)",
+          "oklch(72% 0.1660 260.0)",
+          "oklch(84% 0.1660 260.0)",
+          "oklch(95% 0.1660 260.0)"
+        ]
+      },
+      "header": {
+        "role": "primary",
+        "displayName": "Lesson header",
+        "tonalRamp": [
+          "oklch(15% 0.0684 258.1)",
+          "oklch(26% 0.0684 258.1)",
+          "oklch(38% 0.0684 258.1)",
+          "oklch(49% 0.0684 258.1)",
+          "oklch(61% 0.0684 258.1)",
+          "oklch(72% 0.0684 258.1)",
+          "oklch(84% 0.0684 258.1)",
+          "oklch(95% 0.0684 258.1)"
+        ]
+      },
+      "monitor": {
+        "role": "neutral",
+        "displayName": "Film monitor",
+        "tonalRamp": [
+          "oklch(15% 0.0359 254.2)",
+          "oklch(26% 0.0359 254.2)",
+          "oklch(38% 0.0359 254.2)",
+          "oklch(49% 0.0359 254.2)",
+          "oklch(61% 0.0359 254.2)",
+          "oklch(72% 0.0359 254.2)",
+          "oklch(84% 0.0359 254.2)",
+          "oklch(95% 0.0359 254.2)"
+        ]
+      },
+      "marked": {
+        "role": "primary",
+        "displayName": "Selected response",
+        "tonalRamp": [
+          "oklch(15% 0.0161 262.8)",
+          "oklch(26% 0.0161 262.8)",
+          "oklch(38% 0.0161 262.8)",
+          "oklch(49% 0.0161 262.8)",
+          "oklch(61% 0.0161 262.8)",
+          "oklch(72% 0.0161 262.8)",
+          "oklch(84% 0.0161 262.8)",
+          "oklch(95% 0.0161 262.8)"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Inbox lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0173 308.3)",
+          "oklch(26% 0.0173 308.3)",
+          "oklch(38% 0.0173 308.3)",
+          "oklch(49% 0.0173 308.3)",
+          "oklch(61% 0.0173 308.3)",
+          "oklch(72% 0.0173 308.3)",
+          "oklch(84% 0.0173 308.3)",
+          "oklch(95% 0.0173 308.3)"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "Violation peach",
+        "tonalRamp": [
+          "oklch(15% 0.0255 56.1)",
+          "oklch(26% 0.0255 56.1)",
+          "oklch(38% 0.0255 56.1)",
+          "oklch(49% 0.0255 56.1)",
+          "oklch(61% 0.0255 56.1)",
+          "oklch(72% 0.0255 56.1)",
+          "oklch(84% 0.0255 56.1)",
+          "oklch(95% 0.0255 56.1)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Directory mint",
+        "tonalRamp": [
+          "oklch(15% 0.0226 141.2)",
+          "oklch(26% 0.0226 141.2)",
+          "oklch(38% 0.0226 141.2)",
+          "oklch(49% 0.0226 141.2)",
+          "oklch(61% 0.0226 141.2)",
+          "oklch(72% 0.0226 141.2)",
+          "oklch(84% 0.0226 141.2)",
+          "oklch(95% 0.0226 141.2)"
+        ]
+      },
+      "wheat": {
+        "role": "secondary",
+        "displayName": "Training wheat",
+        "tonalRamp": [
+          "oklch(15% 0.0365 93.3)",
+          "oklch(26% 0.0365 93.3)",
+          "oklch(38% 0.0365 93.3)",
+          "oklch(49% 0.0365 93.3)",
+          "oklch(61% 0.0365 93.3)",
+          "oklch(72% 0.0365 93.3)",
+          "oklch(84% 0.0365 93.3)",
+          "oklch(95% 0.0365 93.3)"
+        ]
+      },
+      "new": {
+        "role": "secondary",
+        "displayName": "New case blue",
+        "tonalRamp": [
+          "oklch(15% 0.0133 262.4)",
+          "oklch(26% 0.0133 262.4)",
+          "oklch(38% 0.0133 262.4)",
+          "oklch(49% 0.0133 262.4)",
+          "oklch(61% 0.0133 262.4)",
+          "oklch(72% 0.0133 262.4)",
+          "oklch(84% 0.0133 262.4)",
+          "oklch(95% 0.0133 262.4)"
+        ]
+      },
+      "review": {
+        "role": "secondary",
+        "displayName": "Review amber",
+        "tonalRamp": [
+          "oklch(15% 0.0377 86.9)",
+          "oklch(26% 0.0377 86.9)",
+          "oklch(38% 0.0377 86.9)",
+          "oklch(49% 0.0377 86.9)",
+          "oklch(61% 0.0377 86.9)",
+          "oklch(72% 0.0377 86.9)",
+          "oklch(84% 0.0377 86.9)",
+          "oklch(95% 0.0377 86.9)"
+        ]
+      },
+      "resolved": {
+        "role": "secondary",
+        "displayName": "Resolved green",
+        "tonalRamp": [
+          "oklch(15% 0.0249 132.1)",
+          "oklch(26% 0.0249 132.1)",
+          "oklch(38% 0.0249 132.1)",
+          "oklch(49% 0.0249 132.1)",
+          "oklch(61% 0.0249 132.1)",
+          "oklch(72% 0.0249 132.1)",
+          "oklch(84% 0.0249 132.1)",
+          "oklch(95% 0.0249 132.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "First-review statement in the illustrated overview banner."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface paragraphs and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Case table column headings."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Tabular overview counts."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "Checkpoint question and debrief heading."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 18px 70px #10274a30",
+        "purpose": "Standard workspace dialogs."
+      },
+      {
+        "name": "media-selection",
+        "value": "0 1px 3px #172e5020",
+        "purpose": "Selected Video or Transcript button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control",
+        "value": "background-color 130ms ease, border-color 130ms ease, transform 100ms ease",
+        "purpose": "Button hover feedback."
+      },
+      {
+        "name": "drawer",
+        "value": "transform 0.16s ease",
+        "purpose": "Navigation drawer at 820px and below."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "600px"
+      },
+      {
+        "name": "drawer-max",
+        "value": "820px"
+      },
+      {
+        "name": "compact-rail-max",
+        "value": "1150px"
+      },
+      {
+        "name": "wide-rail-min",
+        "value": "1500px"
+      },
+      {
+        "name": "review-priority-max",
+        "value": "1240px"
+      },
+      {
+        "name": "catalog-and-review-max",
+        "value": "1000px"
+      },
+      {
+        "name": "lesson-stack-max",
+        "value": "780px"
+      },
+      {
+        "name": "lesson-landscape-min-width",
+        "value": "580px"
+      },
+      {
+        "name": "lesson-landscape-max-height",
+        "value": "540px"
+      },
+      {
+        "name": "lesson-wide-monitor-min",
+        "value": "1800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Creates a case from the page heading.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg>New case</button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line,#d9e1eb); border-radius: 6px; font: 660 13px/1.3 \"DM Sans\", sans-serif; cursor: pointer; transition: background-color 130ms ease, border-color 130ms ease, transform 100ms ease; color: white; background: #2758b1; border-color: #2758b1; } .ds-button-primary:hover { background: #1e4897; } .ds-button-primary:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; } .ds-button-primary:disabled { opacity: .55; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-primary { transition: none; } } .ds-button-primary:active:not(:disabled) { transform: scale(.975); }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Opens the current employee manual from the training room.",
+      "html": "<button type=\"button\" class=\"ds-button-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"></path></svg>Read current manual</button>",
+      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line,#d9e1eb); border-radius: 6px; font: 660 13px/1.3 \"DM Sans\", sans-serif; cursor: pointer; transition: background-color 130ms ease, border-color 130ms ease, transform 100ms ease; color: var(--ink,#172b45); background: white; } .ds-button-secondary:hover { background: #eef3fa; } .ds-button-secondary:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; } .ds-button-secondary:disabled { opacity: .55; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-secondary { transition: none; } } .ds-button-secondary:active:not(:disabled) { transform: scale(.975); }"
+    },
+    {
+      "name": "Panel link",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Opens the full inbox from the case panel.",
+      "html": "<button type=\"button\" class=\"ds-button-text\">View inbox<svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></button>",
+      "css": ".ds-button-text { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line,#d9e1eb); border-radius: 6px; font: 660 13px/1.3 \"DM Sans\", sans-serif; cursor: pointer; transition: background-color 130ms ease, border-color 130ms ease, transform 100ms ease; background: none; border: 0; color: var(--accent,#2458bd); font-size: 12px; padding: 4px; } .ds-button-text:hover { text-decoration: underline; } .ds-button-text:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; } .ds-button-text:disabled { opacity: .55; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-text { transition: none; } }"
+    },
+    {
+      "name": "Close control",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Closes an open dialog.",
+      "html": "<button type=\"button\" class=\"ds-button-icon\" aria-label=\"Close dialog\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18m0-12 12 12\"/></svg></button>",
+      "css": ".ds-button-icon { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line,#d9e1eb); border-radius: 6px; font: 660 13px/1.3 \"DM Sans\", sans-serif; cursor: pointer; transition: background-color 130ms ease, border-color 130ms ease, transform 100ms ease; background: transparent; border: 0; color: var(--ink,#172b45); padding: 6px; } .ds-button-icon:hover { background: #eef3fa; } .ds-button-icon:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; } .ds-button-icon:disabled { opacity: .55; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-icon { transition: none; } }"
+    },
+    {
+      "name": "First-review action",
+      "kind": "button",
+      "refersTo": "button-banner",
+      "description": "Opens the cases awaiting their first review.",
+      "html": "<button type=\"button\" class=\"ds-button-banner\">Review new cases<svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></button>",
+      "css": ".ds-button-banner { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line,#d9e1eb); border-radius: 6px; font: 660 13px/1.3 \"DM Sans\", sans-serif; cursor: pointer; transition: background 0.15s ease; background: white; border-color: #aabfe1; color: #1e4a91; font-size: 12px; padding: 7px 12px; gap: 11px; } .ds-button-banner:hover { background: white; } .ds-button-banner:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; } .ds-button-banner:disabled { opacity: .55; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-button-banner { transition: none; } } .ds-button-banner:active { transform: scale(.975); }"
+    },
+    {
+      "name": "Case search",
+      "kind": "input",
+      "refersTo": "case-filter",
+      "description": "Filters the inbox by case or agent.",
+      "html": "<label class=\"ds-search\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg><input aria-label=\"Search cases\" placeholder=\"Search cases or agents…\"></label>",
+      "css": ".ds-search { display: flex; align-items: center; position: relative; color: var(--ink,#172b45); } .ds-search svg { position: absolute; left: 10px; pointer-events: none; } .ds-search input { width: 100%; min-width: 0; border: 1px solid #bbc8d7; border-radius: 6px; background: white; color: var(--ink,#172b45); caret-color: var(--accent,#2458bd); padding: 9px 10px 9px 34px; font: 610 13px \"DM Sans\", sans-serif; } .ds-search input::placeholder { color: #67778a; } .ds-search input:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation item",
+      "kind": "nav",
+      "refersTo": "nav-item-selected",
+      "description": "Indicates the current dashboard destination.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#overview\" aria-current=\"page\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg>Overview</a><a href=\"#case-inbox\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/></svg>Case inbox</a></nav>",
+      "css": ".ds-nav { display: grid; gap: 3px; padding: 8px 13px; background: white; } .ds-nav a { display: flex; align-items: center; gap: 12px; padding: 10px 13px; border-radius: 8px; color: #3b4d66; font: 570 13px/19px \"DM Sans\", sans-serif; letter-spacing: .004em; text-decoration: none; } .ds-nav svg { color: #647792; } .ds-nav a:hover { background: #f3f6fa; } .ds-nav [aria-current=\"page\"] { background: var(--selection,#e9f0ff); color: #214fa3; font-weight: 710; } .ds-nav [aria-current=\"page\"] svg { color: #2354b6; } .ds-nav a:focus-visible { outline: 3px solid #3773d7; outline-offset: 3px; }"
+    },
+    {
+      "name": "Case status",
+      "kind": "chip",
+      "refersTo": "case-status-new",
+      "description": "Pairs the written case state with a small status dot.",
+      "html": "<span class=\"ds-status\"><i></i>New</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 6px; border-radius: 5px; padding: 4px 7px; background: #e8edf6; color: #4e6490; font: 650 10px \"DM Sans\", sans-serif; } .ds-status i { width: 5px; height: 5px; border-radius: 100%; background: currentColor; }"
+    },
+    {
+      "name": "Course card",
+      "kind": "card",
+      "refersTo": "course-card",
+      "description": "A catalog entry with its fallback clapperboard while a lesson's film is unavailable.",
+      "html": "<button type=\"button\" class=\"ds-course-card\"><span class=\"ds-course-still\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.296 3.464 3.02 3.956\"></path><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\"></path><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path><path d=\"m6.18 5.276 3.1 3.899\"></path></svg></span><span class=\"ds-course-info\"><small>GOV-01.07 · Shared resources</small><strong>Give urgent work an owner</strong></span><span class=\"ds-lesson-action\">Read scene <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"></path></svg></span></button>",
+      "css": ".ds-course-card {background:white;display:flex;flex-direction:column;color:var(--ink,#172b45);border:1px solid var(--line,#d9e1eb);border-radius:9px;overflow:hidden;text-align:left;padding:0}\n.ds-course-still {width:100%;aspect-ratio:3.3/1;background:#e0e9f6;display:grid;place-items:center}\n.ds-course-info {display:grid;gap:5px;padding:13px 14px 8px}\n.ds-course-info small {color:var(--muted,#526477);font-size:10px;line-height:1.4}\n.ds-course-info strong {font:700 15px/1.28 Manrope,sans-serif;letter-spacing:-.025em}\n.ds-course-card .ds-lesson-action {margin-top:auto;align-self:start;padding:6px 14px 14px;color:var(--accent,#2458bd);font-weight:650}\n @media(hover:hover) and (pointer:fine){.ds-course-card:hover {border-color:#8aa7d3;background:#f8faff}} .ds-course-card{width:100%;font:14px \"DM Sans\",sans-serif;cursor:pointer;transition:background-color 130ms ease, border-color 130ms ease, transform 100ms ease} .ds-lesson-action{display:flex;align-items:center;gap:7px;font-size:12px} .ds-course-card:focus-visible{outline:3px solid #3773d7;outline-offset:3px} @media(max-width:600px){.ds-course-still{aspect-ratio:3/1}.ds-course-info{padding:9px 9px 6px}.ds-course-info strong{font-size:13px}} @media(prefers-reduced-motion:reduce){.ds-course-card{transition:none}}"
+    },
+    {
+      "name": "Checkpoint responses",
+      "kind": "custom",
+      "refersTo": "response-row",
+      "description": "Radio, checkbox, classification and sequence controls showing their selected states.",
+      "html": "<div class=\"ds-examples\"><label class=\"ds-response-row\"><input type=\"radio\" name=\"ds-single\" checked><span>Choose a response</span></label><label class=\"ds-response-row\"><input type=\"checkbox\" checked><span>Select all that apply</span></label><div class=\"ds-rating-row\"><span>Review the actions</span><div role=\"group\" aria-label=\"Classify this action\"><button type=\"button\" aria-pressed=\"true\">Follows policy</button><button type=\"button\" aria-pressed=\"false\">Needs correction</button></div></div><button type=\"button\" class=\"ds-order-row\" aria-pressed=\"true\"><b>1</b><span>Put the steps in order</span></button></div>",
+      "css": ".ds-response-row,.ds-order-row,.ds-rating-row {border:1px solid #cdd7e4;border-radius:8px;background:white;color:var(--ink,#172b45);padding:12px;font-size:14px;font-weight:520;text-align:left;line-height:1.42}\n.ds-response-row,.ds-order-row{display:flex;align-items:flex-start;gap:11px}\n.ds-response-row {cursor:pointer}\n.ds-response-row input {appearance:auto;width:17px;height:17px;flex:none;margin:2px 0 0;padding:0;}\n.ds-response-row:has(input:checked),.ds-order-row[aria-pressed=true] {background:#eef4ff;border-color:#688bc7}\n.ds-order-row b {flex:none;display:grid;place-items:center;border-radius:4px;background:#e9eef6;width:22px;height:22px;color:#576b8b}\n.ds-order-row[aria-pressed=true] b{background:#2b5eae;color:white}\n.ds-rating-row {display:grid;gap:8px}\n.ds-rating-row>div {display:flex;flex-wrap:wrap;gap:5px}\n.ds-rating-row button {border:1px solid #c5d1df;border-radius:5px;padding:5px 8px;background:#f6f8fb;color:#475a74;font-size:12px}\n.ds-rating-row button[aria-pressed=true]{background:#2858a6;border-color:#2858a6;color:white}\n .ds-examples{display:grid;gap:9px;font-family:\"DM Sans\",sans-serif}.ds-examples button{font-family:inherit;cursor:pointer}.ds-response-row input{accent-color:var(--accent,#2458bd)}.ds-examples :focus-visible{outline:3px solid #3773d7;outline-offset:3px} @media(max-width:780px){.ds-response-row,.ds-order-row,.ds-rating-row{font-size:13px;padding:10px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The illustrated office",
+    "overview": "A glass-walled office atrium fills the right side of the overview banner. Two robots share a table beneath an open staircase. Blue linework, ivory walls and small orange details give the office a recognizable setting. Employee avatars retain their square pixels.\n\nThe dashboard puts the next decision beside the records it concerns. The lesson player does the same with a case film and its checkpoint, giving both enough room to remain visible.",
+    "keyCharacteristics": [
+      "White navigation and panels on a cool gray-blue canvas",
+      "Solid blue primary actions and pale blue selection",
+      "An illustrated atrium on the overview and film stills in the training catalog"
+    ],
+    "rules": [
+      {
+        "name": "The Status Label Rule",
+        "body": "Pair case status and priority indicators with written labels.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the first-review count and its action legible as the atrium crops on phones.",
+      "Do preserve keyboard operation for each answer format and announce feedback in words."
+    ],
+    "donts": [
+      "Don't require dragging to place steps in a sequence.",
+      "Don't let a long checkpoint push the film out of the mobile viewport."
+    ]
+  }
+}

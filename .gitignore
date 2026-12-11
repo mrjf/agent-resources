@@ -1,0 +1,19 @@
+node_modules/
+.data/
+.dist/
+.pages/
+.DS_Store
+films/target/
+
+# Project installations and private evidence belong to their local office.
+.agentday/
+.codex/
+.agents/
+.claude/
+.mcp.json
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+admin.key
+.impeccable/review/
