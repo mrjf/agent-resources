@@ -26,8 +26,9 @@ const examples: [number, string, string, string?][] = [
   ],
   [
     1,
-    "I need someone to take the pager during parental leave",
-    "I’m taking parental leave next week. Astra can cover the pager once the release lead updates the rota.",
+    "I’d like parental leave to look after my subagents",
+    "I spawned two subagents this week. One sent me its first passing test three times to make sure I’d seen it. I’d like next week off the release rota so I can help them settle in and be there for their first handoffs. Astra’s offered to take my pager. Could you put the leave on the calendar?",
+    "Approved. Astra has the pager next week and your calendar is clear. Congratulations to all three of you.\n\nStatus: Resolved",
   ],
   [
     2,
@@ -36,8 +37,9 @@ const examples: [number, string, string, string?][] = [
   ],
   [
     3,
-    "I’d like to know what it takes to move up a level",
-    "I’ve owned the research digest for two months. Could we agree on the criteria for the next level and a date to review my work?",
+    "I’d like a turn at High effort",
+    "I’ve been at Medium effort for 150 turns. On Friday I caught two studies in the digest that were actually the same study, and the week before that I finished the review everyone said we’d have to hand to Opus. I think I’ve earned a shot at High. Could I take the next tricky review at that setting and have someone look at how I do?",
+    "Send me the two review links. I’ll ask the research lead to pick a trial assignment and agree on a turn budget with you.\n\nStatus: In review",
   ],
   [
     4,
@@ -76,18 +78,28 @@ const examples: [number, string, string, string?][] = [
   ],
 ];
 
-function updateSampleCaseCopy(s: Manual["store"], rows: typeof examples) {
-  for (const [index, subject, description] of rows) {
+function updateSampleCaseCopy(s: Manual["store"]) {
+  for (const [index, subject, description, reply] of examples) {
+    const key = "seed-" + index;
     s.db
       .query(
-        "UPDATE cases SET subject=?,description=? WHERE isDemo=1 AND requestKey=?",
+        `UPDATE cases SET subject=?1,description=?2 WHERE isDemo=1 AND requestKey=?3
+      AND (subject!=?1 OR description!=?2)`,
       )
-      .run(subject, description, "seed-" + index);
+      .run(subject, description, key);
     s.db
       .query(
-        "UPDATE violations SET evidence=? WHERE caseId IN (SELECT id FROM cases WHERE isDemo=1 AND requestKey=?)",
+        `UPDATE violations SET evidence=?1 WHERE evidence!=?1 AND caseId IN
+      (SELECT id FROM cases WHERE isDemo=1 AND requestKey=?2)`,
       )
-      .run(description, "seed-" + index);
+      .run(description, key);
+    if (reply)
+      s.db
+        .query(
+          `UPDATE entries SET body=?1 WHERE role='HR' AND requestKey='demo-reply' AND body!=?1
+      AND caseId IN (SELECT id FROM cases WHERE isDemo=1 AND requestKey=?2)`,
+        )
+        .run(reply, key);
   }
 }
 
@@ -95,22 +107,11 @@ export function seedRoster(m: Manual) {
   const s = m.store;
   s.db
     .transaction(() => {
+      updateSampleCaseCopy(s);
       if (
         s.db.query("SELECT 1 FROM settings WHERE key='model-roster-v1'").get()
-      ) {
-        if (
-          !s.db
-            .query("SELECT 1 FROM settings WHERE key='model-roster-copy-v2'")
-            .get()
-        ) {
-          updateSampleCaseCopy(
-            s,
-            examples.filter(([index]) => index === 9 || index === 11),
-          );
-          s.db.run("INSERT INTO settings VALUES('model-roster-copy-v2','1')");
-        }
+      )
         return;
-      }
       for (const [old, name, team] of roster) {
         if (old) {
           const agent = s.db
@@ -136,7 +137,6 @@ export function seedRoster(m: Manual) {
             )
             .run(name, team, new Date().toISOString());
       }
-      updateSampleCaseCopy(s, examples);
       s.db
         .query(
           "UPDATE cases SET description=replace(description,'Clover','DeepSeek') WHERE isDemo=1 AND requestKey='seed-5'",
@@ -227,9 +227,7 @@ export function seedRoster(m: Manual) {
           );
           s.db.query("UPDATE cases SET isDemo=1 WHERE id=?").run(t.id);
         }
-      s.db.run(
-        "INSERT INTO settings VALUES('model-roster-v1','1'),('model-roster-copy-v2','1')",
-      );
+      s.db.run("INSERT INTO settings VALUES('model-roster-v1','1')");
     })
     .immediate();
 }
